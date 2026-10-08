@@ -117,7 +117,7 @@ const HOW_DROPDOWN = {
     },
     {
       title: "Real client results",
-      desc: "Rankings, leads, and reviews we've driven for businesses nationwide.",
+      desc: "Rankings, leads, and reviews we've driven for local businesses.",
       href: "/results",
       icon: "trending",
       mockKind: "stars",
@@ -134,6 +134,7 @@ const HOW_DROPDOWN = {
 const NAV_LINKS = [
   { label: "Services", href: "/services", key: "services", dropdown: SERVICES_DROPDOWN },
   { label: "How it works", href: "/how-it-works", key: "how-it-works", dropdown: HOW_DROPDOWN },
+  { label: "Champaign County", href: "/champaign", key: "champaign" },
   { label: "Pricing", href: "/pricing", key: "pricing" },
   { label: "Results", href: "/results", key: "results" },
   { label: "FAQ", href: "/faq", key: "faq" },
@@ -317,7 +318,7 @@ const CONTACT = {
   phoneLabel: "",
   phoneHref: "",
   email: "hello@piersondigitalmarketing.com",
-  location: "Champaign, IL · Serving all 50 states",
+  location: "Champaign, IL · Serving all of Champaign County",
 };
 // No public social profiles wired yet — add Instagram/Facebook/LinkedIn URLs here to show icons.
 const SOCIALS = [];
@@ -355,7 +356,7 @@ function Footer() {
               <BrandLogo />
             </a>
             <p style={{ fontSize: 14, color: "hsl(var(--muted-foreground))", lineHeight: 1.6, maxWidth: 320, margin: "12px 0 0" }}>
-              Full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — serving businesses nationwide. No contracts. Results-focused.
+              Champaign, IL digital marketing agency — SEO, Meta Ads, custom websites, and CRM — for businesses across Champaign County. No contracts. Results-focused.
             </p>
 
             {/* Contact */}
@@ -404,10 +405,20 @@ function Footer() {
         {/* Areas we serve — internal links to every localized landing page */}
         <div style={{ borderTop: "1px solid hsl(var(--border))", paddingTop: 24, marginTop: 8 }}>
           <h5 style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", fontWeight: 500 }}>
-            Areas we serve
+            Champaign County
+          </h5>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", marginBottom: 22 }}>
+            {["Champaign", "Urbana", "Savoy", "Mahomet", "Rantoul", "St. Joseph", "Tolono", "Fisher", "Thomasboro", "Philo", "Sidney", "Ogden"].map((t) => (
+              <a key={t} href="/champaign" style={{ fontSize: 13, color: "hsl(var(--foreground))", textDecoration: "none", whiteSpace: "nowrap", fontWeight: 500 }}>
+                {t}
+              </a>
+            ))}
+          </div>
+          <h5 style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", fontWeight: 500 }}>
+            Also serving
           </h5>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px" }}>
-            {LOCALES.map((l) => (
+            {LOCALES.filter((l) => l.slug !== "champaign").map((l) => (
               <a key={l.slug} href={`/${l.slug}`} style={{ fontSize: 13, color: "hsl(var(--muted-foreground))", textDecoration: "none", whiteSpace: "nowrap" }}>
                 {l.label}
               </a>
@@ -421,7 +432,7 @@ function Footer() {
             <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}>Privacy Policy</a>
             <a href="/terms" style={{ color: "inherit", textDecoration: "none" }}>Terms &amp; Conditions</a>
           </span>
-          <span>PIERSON DIGITAL · BUILT FOR BUSINESSES NATIONWIDE</span>
+          <span>PIERSON DIGITAL · CHAMPAIGN COUNTY, IL</span>
         </div>
       </div>
     </footer>

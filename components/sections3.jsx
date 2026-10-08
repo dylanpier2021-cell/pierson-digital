@@ -240,11 +240,11 @@ function Testimonials() {
             <div className="cc-eyebrow cc-eyebrow--muted">CUSTOMERS</div>
             <h2 className="cc-h2">Real businesses. Real results.</h2>
             <p className="cc-lede">
-              From contractors to law firms to local shops, businesses across all 50 states trust Pierson Digital to grow their traffic, leads, and revenue online.
+              From contractors to law firms to local shops, businesses in Champaign County and beyond trust Pierson Digital to grow their traffic, leads, and revenue online.
             </p>
             <div style={{ display: "flex", gap: 24, marginTop: 8, flexWrap: "wrap" }}>
               <Stat n="10,000+" l="companies" />
-              <Stat n="50" l="states served" />
+              <Stat n="C-U" l="home base" />
               <Stat n="5–7 day" l="site launch" />
             </div>
           </div>
@@ -348,7 +348,7 @@ function FAQ() {
     { q: "How fast can my website go live?", a: "Most custom websites are live in 5–7 days. Every site is SEO-optimized, mobile-first, and built to generate leads — hosting and maintenance included." },
     { q: "Am I locked into a contract?", a: "No. Everything is month-to-month. No contracts, cancel anytime. You get a dedicated account manager and we earn your business every month." },
     { q: "What's included in CRM & Automation?", a: "Missed-call text-back, an AI chat widget that answers 24/7, Google review automation, pipeline management, and your full CRM on your phone. Over 10,000 companies trust our CRM." },
-    { q: "Do you work with businesses in my area?", a: "Yes — we serve businesses across all 50 states. Whether you're a contractor, an attorney, or a local shop, the system works nationwide." },
+    { q: "Do you work with businesses in my area?", a: "If you're in Champaign County, absolutely. We're based in Champaign and serve Champaign, Urbana, Savoy, Mahomet, Rantoul, and every town in between. We also work with businesses in other states." },
   ];
   const [open, setOpen] = useState3(0);
   return (
@@ -435,7 +435,7 @@ function Footer() {
               <span>Pierson Digital</span>
             </div>
             <p style={{ fontSize: 14, color: "hsl(var(--muted-foreground))", lineHeight: 1.6, maxWidth: 280, margin: 0 }}>
-              Full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — serving businesses nationwide. No contracts. Results-focused.
+              Full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — headquartered in Champaign, IL and serving all of Champaign County. No contracts. Results-focused.
             </p>
           </div>
           {cols.map((c) => (
@@ -447,7 +447,7 @@ function Footer() {
         </div>
         <div className="cc-footer__bottom">
           <span>© 2026 Pierson Digital.</span>
-          <span>BUILT FOR BUSINESSES NATIONWIDE</span>
+          <span>BUILT IN CHAMPAIGN COUNTY, IL</span>
         </div>
       </div>
     </footer>

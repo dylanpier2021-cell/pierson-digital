@@ -5,12 +5,12 @@ import { Icon } from "@/components/icons";
 
 // ===== Hero orbital background — spinning ring of business artifacts =====
 const ORBIT_CARDS = [
-  { angle:   0, kind: "metric",  num: "50",       label: "States served" },
+  { angle:   0, kind: "metric",  num: "C-U",      label: "Home base" },
   { angle:  24, kind: "sms",     name: "Mike T.", body: "Yes — let's get started 👍", time: "9:42a" },
   { angle:  48, kind: "pill",    text: "New lead · reply sent", good: true },
   { angle:  72, kind: "review",  name: "Dana R.", text: "Showed up on time, great work.", stars: 5 },
   { angle:  96, kind: "metric",  num: "$997",     label: "Starting /mo" },
-  { angle: 120, kind: "notif",   icon: "📅", title: "New consult booked", body: "Strategy call · nationwide" },
+  { angle: 120, kind: "notif",   icon: "📅", title: "New consult booked", body: "Strategy call · Champaign" },
   { angle: 144, kind: "sms",     name: "Priya S.", body: "Tuesday at 2pm works", time: "11:08a" },
   { angle: 168, kind: "pill",    text: "12 new leads · today" },
   { angle: 192, kind: "metric",  num: "10,000+",  label: "Companies" },
@@ -176,8 +176,9 @@ function Hero({ variant }) {
         <span className="cc-hero-sky__cloud cc-hero-sky__cloud--3" />
       </div>
       <div className="cc-container cc-hero__center">
+        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CHAMPAIGN COUNTY'S DIGITAL MARKETING AGENCY</div>
         <h1 className="cc-h1">
-          Grow your business<br />
+          Grow your Champaign County business{" "}
           <span style={{ position: "relative", whiteSpace: "nowrap" }}>
             <span style={{ position: "relative", zIndex: 1 }}>online.</span>
             <svg style={{ position: "absolute", left: -4, right: -4, bottom: -4, width: "calc(100% + 8px)", height: 14, zIndex: 0 }} viewBox="0 0 220 14" preserveAspectRatio="none">
@@ -186,7 +187,7 @@ function Hero({ variant }) {
           </span>
         </h1>
         <p className="cc-lede" style={{ maxWidth: 560 }}>
-          SEO, Meta Ads, custom websites, and CRM — one team delivering real results for businesses across all 50 states.
+          SEO, Meta Ads, custom websites, and CRM for businesses in Champaign, Urbana, Savoy, Mahomet, Rantoul, and across the county, from a team based right here in Champaign.
         </p>
 
         <div className="cc-hero__cta" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
@@ -199,8 +200,8 @@ function Hero({ variant }) {
         </div>
 
         <div className="cc-hero__tags">
-          <span>10,000+ companies</span>
-          <span>All 50 states</span>
+          <span>Based in Champaign, IL</span>
+          <span>All of Champaign County</span>
           <span>No contracts</span>
           <span>5–7 day launch</span>
         </div>

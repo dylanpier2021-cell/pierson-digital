@@ -2,9 +2,10 @@
 import { Layout, CTABlock } from "@/components/shared";
 import { Sections1 } from "@/components/sections1";
 import { Sections2 } from "@/components/sections2";
-import { Sections3 } from "@/components/sections3";
 import { Icon } from "@/components/icons";
 import { Mock } from "@/components/mocks";
+import { HomeChampaignSection, PhotoCredits, HOME_PHOTO_IDS } from "@/components/champaign";
+import { GlossSpotTeaser } from "@/components/caseStudies";
 
 function ServiceTeaser({ icon, title, body, href }) {
   return (
@@ -36,6 +37,9 @@ function HomePage() {
   return (
     <Layout active="home">
       <Sections1.Hero variant="A" />
+
+      {/* Champaign County — photo band + towns, links to /champaign */}
+      <HomeChampaignSection />
 
       {/* Teaser grid linking to /services */}
       <section className="cc-section cc-section--dark" id="features">
@@ -102,7 +106,7 @@ function HomePage() {
               Built for any business that runs on new customers.
             </h2>
             <p className="cc-lede" style={{ margin: 0 }}>
-              Whatever your industry, the playbook is the same: get found with SEO and Meta Ads, convert visitors with a high-performing website, and never lose a lead with CRM automation. Here's how that plays out across the businesses we work with, in all 50 states.
+              Whatever your industry, the playbook is the same: get found with SEO and Meta Ads, convert visitors with a high-performing website, and never lose a lead with CRM automation. Here's how that plays out for the businesses we work with across Champaign County.
             </p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr" : window.innerWidth < 1000 ? "repeat(2, 1fr)" : "repeat(3, 1fr)", gap: 16 }}>
@@ -151,7 +155,7 @@ function HomePage() {
           <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
             {[
               { n: "10,000+", l: "companies on our CRM" },
-              { n: "50", l: "states served" },
+              { n: "25+", l: "Champaign County towns" },
               { n: "5–7d", l: "to launch a site" },
               { n: "$997/mo", l: "starting price" },
             ].map((s) => (
@@ -164,7 +168,8 @@ function HomePage() {
         </div>
       </section>
 
-      <Sections3.Testimonials />
+      {/* Real local case study (shared with permission) */}
+      <GlossSpotTeaser />
 
       {/* About — plain-language who/what/who-for/where for humans and crawlers */}
       <section className="cc-section cc-section--card" id="about">
@@ -190,14 +195,18 @@ function HomePage() {
                 We get you found with SEO and paid ads, convert visitors with a high-performing website, and make sure no lead slips through with CRM automation — missed-call text-back, 24/7 AI chat, and review automation trusted by 10,000+ companies. One point of contact, one bill, no long-term contracts.
               </p>
               <p style={{ margin: 0 }}>
-                Based in <strong style={{ color: "hsl(var(--foreground))" }}>Champaign, Illinois</strong>, serving businesses across all 50 states.
+                Headquartered in <strong style={{ color: "hsl(var(--foreground))" }}>Champaign, Illinois</strong>, serving Champaign, Urbana, Savoy, Mahomet, Rantoul, and every community in <a href="/champaign" style={{ color: "hsl(var(--accent))" }}>Champaign County</a>, plus clients in other states.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <CTABlock />
+      <CTABlock
+        title="Ready to grow your Champaign County business?"
+        sub="Book a free 15-minute strategy call. We'll review how you show up in local searches, spot quick wins, and outline exactly what we'd do for your business."
+      />
+      <PhotoCredits ids={HOME_PHOTO_IDS} />
     </Layout>
   );
 }

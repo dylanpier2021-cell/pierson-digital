@@ -132,7 +132,7 @@ function ServicesPage() {
       <PageHero
         eyebrow="SERVICES"
         title={<>Four services. <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>One growth engine.</span></>}
-        sub="SEO, Meta Ads, custom websites, and CRM — pick the one you need or stack them all. One team, one point of contact, real results for businesses nationwide."
+        sub="SEO, Meta Ads, custom websites, and CRM — pick the one you need or stack them all. One team, one point of contact, real results for businesses across Champaign County."
         cta="Book a free strategy call"
       />
 

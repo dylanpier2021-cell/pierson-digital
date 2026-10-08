@@ -10,8 +10,8 @@ const FAQ_GROUPS = [
     items: [
       { q: "What does Pierson Digital do?", a: "Pierson Digital is a full-service digital marketing agency. We help businesses grow online with four core services — SEO, Meta Ads, custom websites, and a CRM with marketing automation. You can start with a single service or bundle everything into The Full Growth System. No contracts, results-focused." },
       { q: "What services do you offer?", a: "Four core services: SEO (page-1 rankings plus a free custom website, $997/mo), Meta Ads (Facebook & Instagram campaigns that convert, $997/mo), custom websites (built to generate leads, live in 5–7 days, $97/mo or $1,000 outright), and CRM & Automation (missed-call text-back, AI chat, and review automation, $297/mo). Bundle all four in The Full Growth System for $2,000/mo." },
-      { q: "Do you work with any type of business?", a: "Yes. We work with businesses of all sizes across all 50 states, from solo providers to multi-location companies. Every engagement is tailored to your specific industry and market." },
-      { q: "Where is Pierson Digital based?", a: "We're based in Champaign, Illinois, and serve businesses nationwide across all 50 states." },
+      { q: "Do you work with any type of business?", a: "Yes. We work with businesses of all sizes, from solo providers to multi-location companies, mostly across Champaign County, with clients in other states too. Every engagement is tailored to your specific industry and market." },
+      { q: "Where is Pierson Digital based?", a: "We're headquartered in Champaign, Illinois. Champaign County is our focus: Champaign, Urbana, Savoy, Mahomet, Rantoul, and every town in between. We also work with businesses in other states." },
     ],
   },
   {

@@ -4,8 +4,9 @@ import { LOCALES, LOCALE_MAP } from "@/components/locales.data";
 import { notFound } from "next/navigation";
 
 // Only the ported locale slugs are valid; anything else 404s.
+// Champaign has its own dedicated page at app/champaign, so it's skipped here.
 export function generateStaticParams() {
-  return LOCALES.map((l) => ({ locale: l.slug }));
+  return LOCALES.filter((l) => l.slug !== "champaign").map((l) => ({ locale: l.slug }));
 }
 export const dynamicParams = false;
 

@@ -3,12 +3,16 @@ import "./globals.css";
 export const metadata = {
   metadataBase: new URL("https://piersondigitalmarketing.com"),
   title: {
-    default: "Digital Marketing Agency | SEO, Meta Ads, Websites & CRM | Pierson Digital",
+    default: "Champaign, IL Digital Marketing Agency | SEO, Meta Ads, Websites & CRM | Pierson Digital",
     template: "%s | Pierson Digital",
   },
   description:
-    "Pierson Digital is a full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — serving businesses nationwide. No contracts. Results-focused.",
+    "Pierson Digital is a Champaign, IL digital marketing agency — SEO, Meta Ads, custom websites, and CRM — serving Champaign, Urbana, Savoy, Mahomet, Rantoul, and all of Champaign County. No contracts. Results-focused.",
   keywords: [
+    "digital marketing agency Champaign IL",
+    "Champaign County marketing agency",
+    "SEO Champaign Illinois",
+    "web design Champaign-Urbana",
     "digital marketing agency",
     "SEO",
     "Meta Ads",
@@ -29,9 +33,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Pierson Digital",
-    title: "Digital Marketing Agency | SEO, Meta Ads, Websites & CRM | Pierson Digital",
+    title: "Champaign, IL Digital Marketing Agency | SEO, Meta Ads, Websites & CRM | Pierson Digital",
     description:
-      "Full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — serving businesses nationwide. No contracts. Results-focused.",
+      "Champaign-based digital marketing agency — SEO, Meta Ads, custom websites, and CRM — for businesses across Champaign County. No contracts. Results-focused.",
     url: "https://piersondigitalmarketing.com",
     images: ["/assets/favicon.png"],
   },
@@ -39,11 +43,14 @@ export const metadata = {
 
 const ORG_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   name: "Pierson Digital",
   url: "https://piersondigitalmarketing.com",
+  email: "hello@piersondigitalmarketing.com",
   description:
-    "Full-service digital marketing agency offering SEO, Meta Ads, websites, and CRM nationwide.",
+    "Champaign, Illinois digital marketing agency offering SEO, Meta Ads, websites, and CRM to businesses across Champaign County.",
+  address: { "@type": "PostalAddress", addressLocality: "Champaign", addressRegion: "IL", addressCountry: "US" },
+  areaServed: { "@type": "AdministrativeArea", name: "Champaign County, Illinois" },
   sameAs: [],
   contactPoint: {
     "@type": "ContactPoint",
