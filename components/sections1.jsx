@@ -9,7 +9,7 @@ const ORBIT_CARDS = [
   { angle:  24, kind: "sms",     name: "Mike T.", body: "Yes — let's get started 👍", time: "9:42a" },
   { angle:  48, kind: "pill",    text: "New lead · reply sent", good: true },
   { angle:  72, kind: "review",  name: "Dana R.", text: "Showed up on time, great work.", stars: 5 },
-  { angle:  96, kind: "metric",  num: "$997",     label: "Starting /mo" },
+  { angle:  96, kind: "metric",  num: "1:1",      label: "In-person pricing" },
   { angle: 120, kind: "notif",   icon: "📅", title: "New consult booked", body: "Strategy call · Champaign" },
   { angle: 144, kind: "sms",     name: "Priya S.", body: "Tuesday at 2pm works", time: "11:08a" },
   { angle: 168, kind: "pill",    text: "12 new leads · today" },

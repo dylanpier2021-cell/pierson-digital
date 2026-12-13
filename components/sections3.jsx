@@ -291,7 +291,7 @@ function Offer() {
               FREE WEBSITE INCLUDED
             </span>
             <h2 className="cc-h2" style={{ marginTop: 20, color: "white" }}>
-              One team. One price. <br />
+              One team. One plan. <br />
               Everything you need to grow online.
             </h2>
             <p style={{ fontSize: 17, lineHeight: 1.55, color: "hsla(0,0%,100%,0.7)", maxWidth: 480, marginTop: 16 }}>
@@ -343,7 +343,7 @@ function Offer() {
 // ===== FAQ =====
 function FAQ() {
   const items = [
-    { q: "How much does it cost?", a: "Services start at $997/mo. SEO and Meta Ads are $997/mo each, custom websites from $97/mo (or $1,000 outright), and CRM & Automation is $297/mo. The Full Growth System bundles all four for $2,000/mo — month-to-month, no contracts." },
+    { q: "How much does it cost?", a: "We go over pricing in person, because every business needs something a little different. Come in, tell us about your business, and we'll put together a plan and a price that fits. Everything is month-to-month with no contracts." },
     { q: "How long until I see SEO results?", a: "SEO typically starts showing movement in 60–90 days. Several of our clients reach page-1 rankings within 90 days. Your Meta Ads and CRM start generating leads much faster while SEO builds." },
     { q: "How fast can my website go live?", a: "Most custom websites are live in 5–7 days. Every site is SEO-optimized, mobile-first, and built to generate leads — hosting and maintenance included." },
     { q: "Am I locked into a contract?", a: "No. Everything is month-to-month. No contracts, cancel anytime. You get a dedicated account manager and we earn your business every month." },

@@ -101,7 +101,7 @@ const SERVICES_DROPDOWN = {
   items: [
     { title: "Meta Ads", desc: "Facebook & Instagram leads that convert.", href: "/services#meta-ads", icon: "trending" },
     { title: "Custom Websites", desc: "Lead-generating sites, live in 5–7 days.", href: "/services#websites", icon: "globe" },
-    { title: "The Full Growth System", desc: "SEO + Ads + Website + CRM — $2,000/mo.", href: "/pricing", icon: "bolt" },
+    { title: "The Full Growth System", desc: "SEO + Ads + Website + CRM, all in one.", href: "/pricing", icon: "bolt" },
     { title: "All services overview", desc: "Every service, side by side.", href: "/services", icon: "arrowRight" },
   ],
 };
@@ -496,7 +496,6 @@ function CTABlock({ title = "Ready to grow your business online?", sub = "Book a
             <p className="cc-lede" style={{ margin: "16px auto 32px" }}>{sub}</p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <a href="/book-a-call" className="cc-btn cc-btn--lg">{cta} <Icon.arrowUpRight size={14} /></a>
-              <a href="/pricing" className="cc-btn cc-btn--ghost cc-btn--lg">See pricing</a>
             </div>
           </div>
         </div>

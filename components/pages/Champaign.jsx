@@ -11,13 +11,13 @@ import { GlossSpotTeaser } from "@/components/caseStudies";
 const { useState } = React;
 
 const SERVICES = [
-  { icon: "search", title: "Local SEO", price: "$997/mo", href: "/services#seo",
+  { icon: "search", title: "Local SEO", price: "Pricing in person", href: "/services#seo",
     desc: "Rank in the Google map pack and on page 1 for searches like \"roofer Champaign IL\" or \"dentist Urbana.\" Google Business Profile, local pages for every town you serve, and a free custom website." },
-  { icon: "trending", title: "Meta Ads", price: "$997/mo", href: "/services#meta-ads",
+  { icon: "trending", title: "Meta Ads", price: "Pricing in person", href: "/services#meta-ads",
     desc: "Facebook & Instagram campaigns targeted to Champaign County zip codes, with creative that looks like it came from here — because it did." },
-  { icon: "globe", title: "Custom Websites", price: "$97/mo", href: "/services#websites",
-    desc: "Fast, mobile-first sites built to turn C-U searchers into calls and bookings. Live in 5–7 days, or buy it out for $1,000." },
-  { icon: "phoneMissed", title: "CRM & Automation", price: "$297/mo", href: "/services#crm",
+  { icon: "globe", title: "Custom Websites", price: "Pricing in person", href: "/services#websites",
+    desc: "Fast, mobile-first sites built to turn C-U searchers into calls and bookings. Live in 5–7 days." },
+  { icon: "phoneMissed", title: "CRM & Automation", price: "Pricing in person", href: "/services#crm",
     desc: "Missed-call text-back, a 24/7 AI chat, and automatic Google review requests, so the local reviews keep coming in." },
 ];
 
@@ -160,7 +160,7 @@ function ChampaignPage() {
             {SERVICES.map((s) => <ServiceCard key={s.title} {...s} />)}
           </div>
           <div style={{ textAlign: "center", marginTop: 28 }}>
-            <a href="/pricing" className="cc-btn cc-btn--ghost">See all pricing <Icon.arrowRight size={14} /></a>
+            <a href="/book-a-call" className="cc-btn cc-btn--ghost">Come in for pricing <Icon.arrowRight size={14} /></a>
           </div>
         </div>
       </section>

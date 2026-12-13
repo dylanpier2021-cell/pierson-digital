@@ -56,9 +56,9 @@ function HomePage() {
           <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "repeat(3, 1fr)", gap: 16 }}>
             <ServiceTeaser icon={<Icon.search size={20} stroke={1.8} />} title="SEO" body="Rank on page 1 for the terms your customers search — and get a custom, SEO-optimized website free with every plan." href="/services#seo" />
             <ServiceTeaser icon={<Icon.trending size={20} stroke={1.8} />} title="Meta Ads" body="Facebook & Instagram campaigns built to convert — precise targeting, tested creative, and full campaign management." href="/services#meta-ads" />
-            <ServiceTeaser icon={<Icon.globe size={20} stroke={1.8} />} title="Custom Websites" body="SEO-optimized, mobile-first sites that turn visitors into leads. Live in 5–7 days, or buy out for $1,000." href="/services#websites" />
+            <ServiceTeaser icon={<Icon.globe size={20} stroke={1.8} />} title="Custom Websites" body="SEO-optimized, mobile-first sites that turn visitors into leads. Live in 5–7 days." href="/services#websites" />
             <ServiceTeaser icon={<Icon.phoneMissed size={20} stroke={1.8} />} title="CRM & Automation" body="Missed-call text-back, 24/7 AI chat, and review automation — a full CRM in your pocket. Trusted by 10,000+ companies." href="/services#crm" />
-            <ServiceTeaser icon={<Icon.bolt size={20} stroke={1.8} />} title="The Full Growth System" body="All four services bundled for $2,000/mo — a $388/mo saving versus buying them separately." href="/pricing" />
+            <ServiceTeaser icon={<Icon.bolt size={20} stroke={1.8} />} title="The Full Growth System" body="All four services bundled together — our best value. Come in and we'll walk you through pricing in person." href="/book-a-call" />
             <ServiceTeaser icon={<Icon.sparkles size={20} stroke={1.8} />} title="A dedicated team" body="Not a freelancer — SEO, paid ads, design, and automation specialists, all focused on your results." href="/how-it-works" />
           </div>
         </div>
@@ -157,7 +157,7 @@ function HomePage() {
               { n: "10,000+", l: "companies on our CRM" },
               { n: "25+", l: "Champaign County towns" },
               { n: "5–7d", l: "to launch a site" },
-              { n: "$997/mo", l: "starting price" },
+              { n: "1:1", l: "pricing in person" },
             ].map((s) => (
               <div key={s.l} style={{ textAlign: "center", padding: "16px 8px" }}>
                 <div style={{ fontSize: 48, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.n}</div>

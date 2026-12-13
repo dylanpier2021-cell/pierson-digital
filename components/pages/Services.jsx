@@ -24,7 +24,7 @@ function ServiceRow({ id, idx, eyebrow, price, title, body, bullets, mock, rever
             <h2 className="cc-h2" style={{ fontSize: "clamp(28px, 3.4vw, 44px)" }}>{title}</h2>
             {price && (
               <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 30, letterSpacing: "-0.01em", color: "hsl(var(--accent))" }}>{price}</span>
+                <a href="/book-a-call" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22, letterSpacing: "-0.01em", color: "hsl(var(--accent))", display: "inline-flex", alignItems: "center", gap: 6 }}>{price} <Icon.arrowRight size={16} /></a>
               </div>
             )}
             <p className="cc-lede">{body}</p>
@@ -66,7 +66,7 @@ function ServicesPage() {
     {
       id: "seo",
       eyebrow: "SEARCH ENGINE OPTIMIZATION",
-      price: "$997/mo",
+      price: "Come in for pricing",
       title: "Rank on page 1 — and get a free website while you're at it.",
       body: "We optimize your site and Google Business Profile to rank for the terms your customers are already searching. Every SEO plan includes a custom, SEO-optimized website — free. Month-to-month, no contract.",
       bullets: [
@@ -81,7 +81,7 @@ function ServicesPage() {
     {
       id: "meta-ads",
       eyebrow: "META ADS",
-      price: "$997/mo",
+      price: "Come in for pricing",
       title: "Facebook & Instagram ads built to convert, not just get clicks.",
       body: "Precise targeting, tested creative, and full campaign management across Facebook and Instagram — so your ad spend turns into booked leads instead of vanity metrics. Month-to-month, no contract.",
       bullets: [
@@ -97,24 +97,24 @@ function ServicesPage() {
     {
       id: "websites",
       eyebrow: "CUSTOM WEBSITES",
-      price: "$97/mo or $1,000 outright",
+      price: "Come in for pricing",
       title: "A website engineered to turn visitors into leads.",
-      body: "SEO-optimized, mobile-first, and fast — custom-designed to generate leads and live in 5–7 days. $97/mo with hosting and updates included, or buy it outright for $1,000 anytime.",
+      body: "SEO-optimized, mobile-first, and fast — custom-designed to generate leads and live in 5–7 days. Hosting and updates are included, and you can buy it outright anytime.",
       bullets: [
         "Custom design & development",
         "SEO-optimized structure",
         "Mobile-first & fast-loading",
         "Hosting & maintenance included",
-        "Ongoing updates — buy out anytime for $1,000",
+        "Ongoing updates — buy it out anytime",
       ],
       mock: <Mock.Form />,
     },
     {
       id: "crm",
       eyebrow: "CRM & AUTOMATION",
-      price: "$297/mo + $750 setup",
+      price: "Come in for pricing",
       title: "Never lose another lead to a missed call.",
-      body: "Missed-call text-back, a 24/7 AI chat widget, Google review automation, and a full CRM in your pocket — the same system trusted by 10,000+ companies. $297/mo plus a one-time $750 startup fee.",
+      body: "Missed-call text-back, a 24/7 AI chat widget, Google review automation, and a full CRM in your pocket — the same system trusted by 10,000+ companies.",
       bullets: [
         "Missed-call text-back — auto-text every missed call",
         "AI chat widget, 24/7",
@@ -168,7 +168,7 @@ function ServicesPage() {
         </React.Fragment>
       ))}
 
-      <CTABlock title="Want the whole stack for one price?" sub="The Full Growth System bundles SEO, Meta Ads, a custom website, and CRM for $2,000/mo — a $388/mo saving versus buying them separately. One team, one bill." cta="See the Full Growth System" />
+      <CTABlock title="Want the whole stack?" sub="The Full Growth System bundles SEO, Meta Ads, a custom website, and CRM, and it's our best value. Come see us in person and we'll walk you through pricing. One team, one bill." cta="Come in for pricing" />
     </Layout>
   );
 }

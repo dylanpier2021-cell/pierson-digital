@@ -9,7 +9,7 @@ const FAQ_GROUPS = [
     cat: "Start here",
     items: [
       { q: "What does Pierson Digital do?", a: "Pierson Digital is a full-service digital marketing agency. We help businesses grow online with four core services — SEO, Meta Ads, custom websites, and a CRM with marketing automation. You can start with a single service or bundle everything into The Full Growth System. No contracts, results-focused." },
-      { q: "What services do you offer?", a: "Four core services: SEO (page-1 rankings plus a free custom website, $997/mo), Meta Ads (Facebook & Instagram campaigns that convert, $997/mo), custom websites (built to generate leads, live in 5–7 days, $97/mo or $1,000 outright), and CRM & Automation (missed-call text-back, AI chat, and review automation, $297/mo). Bundle all four in The Full Growth System for $2,000/mo." },
+      { q: "What services do you offer?", a: "Four core services: SEO (page-1 rankings plus a free custom website), Meta Ads (Facebook & Instagram campaigns that convert), custom websites (built to generate leads, live in 5–7 days), and CRM & Automation (missed-call text-back, AI chat, and review automation). Bundle all four in The Full Growth System. Come in and we'll go over pricing in person." },
       { q: "Do you work with any type of business?", a: "Yes. We work with businesses of all sizes, from solo providers to multi-location companies, mostly across Champaign County, with clients in other states too. Every engagement is tailored to your specific industry and market." },
       { q: "Where is Pierson Digital based?", a: "We're headquartered in Champaign, Illinois. Champaign County is our focus: Champaign, Urbana, Savoy, Mahomet, Rantoul, and every town in between. We also work with businesses in other states." },
     ],
@@ -17,10 +17,10 @@ const FAQ_GROUPS = [
   {
     cat: "Services",
     items: [
-      { q: "What's included in SEO?", a: "A custom SEO-optimized website (free), on-page and technical SEO, local SEO and Google Business Profile optimization, a monthly content strategy, backlink building, and a monthly rankings report. It's $997/mo with no contract." },
-      { q: "What do your Meta Ads plans include?", a: "Facebook and Instagram ad campaigns with audience research and targeting, ad creative and copywriting, A/B testing, and weekly performance reports. Meta Ads is $997/mo with no contract and no setup fee." },
-      { q: "What's included with a custom website?", a: "Custom design and development, an SEO-optimized structure, a mobile-first and fast build, plus hosting, maintenance, and ongoing updates. It's $97/mo, or buy it outright for $1,000 anytime. On our SEO plan, the website is included free." },
-      { q: "What does the CRM do?", a: "Our CRM is trusted by 10,000+ companies. It includes missed-call text-back, a 24/7 AI chat widget, automated Google review requests, pipeline management, and your full CRM on your phone — so no lead slips through the cracks. It's $297/mo." },
+      { q: "What's included in SEO?", a: "A custom SEO-optimized website (free), on-page and technical SEO, local SEO and Google Business Profile optimization, a monthly content strategy, backlink building, and a monthly rankings report. No contract." },
+      { q: "What do your Meta Ads plans include?", a: "Facebook and Instagram ad campaigns with audience research and targeting, ad creative and copywriting, A/B testing, and weekly performance reports. No contract and no setup fee." },
+      { q: "What's included with a custom website?", a: "Custom design and development, an SEO-optimized structure, a mobile-first and fast build, plus hosting, maintenance, and ongoing updates. You can also buy it outright anytime. On our SEO plan, the website is included free." },
+      { q: "What does the CRM do?", a: "Our CRM is trusted by 10,000+ companies. It includes missed-call text-back, a 24/7 AI chat widget, automated Google review requests, pipeline management, and your full CRM on your phone — so no lead slips through the cracks." },
     ],
   },
   {
@@ -33,10 +33,10 @@ const FAQ_GROUPS = [
   {
     cat: "Pricing & contracts",
     items: [
-      { q: "Is there a setup fee?", a: "For SEO and Meta Ads, there's no setup fee. The CRM has a one-time $750 startup fee that covers setup, onboarding, and configuration, then $297/mo after that." },
+      { q: "Is there a setup fee?", a: "For SEO and Meta Ads, there's no setup fee. The CRM has a one-time startup fee that covers setup, onboarding, and configuration. We'll go over the details in person." },
       { q: "Can I cancel anytime?", a: "Yes. All plans are month-to-month with no long-term contracts. You can cancel anytime." },
       { q: "Do I need to sign a contract?", a: "No. Everything is month-to-month with no long-term contracts. We earn your business every month with results, not paperwork." },
-      { q: "What is The Full Growth System bundle?", a: "The Full Growth System is our all-in-one bundle — SEO, Meta Ads, a custom website, and the CRM — for $2,000/mo. Purchased separately those services run $2,388/mo, so you save $388/mo. One team, one point of contact, one bill." },
+      { q: "What is The Full Growth System bundle?", a: "The Full Growth System is our all-in-one bundle — SEO, Meta Ads, a custom website, and the CRM — and it costs less than buying them separately. Come in and we'll walk you through pricing in person. One team, one point of contact, one bill." },
     ],
   },
 ];

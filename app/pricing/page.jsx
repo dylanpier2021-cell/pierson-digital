@@ -3,7 +3,7 @@ import Pricing from "@/components/pages/Pricing";
 
 export const metadata = {
   title: "Pricing — SEO, Meta Ads, Websites & CRM Plans",
-  description: "Simple, no-contract pricing from Pierson Digital: SEO at $997/mo, Meta Ads at $997/mo, custom websites from $97/mo, and CRM & automation at $297/mo — or the Full Growth System bundle at $2,000/mo. Month-to-month, cancel anytime.",
+  description: "Pricing for SEO, Meta Ads, custom websites, and CRM & automation from Pierson Digital in Champaign, IL. We go over pricing in person, so come in and we'll build a month-to-month plan that fits your business.",
   alternates: { canonical: "/pricing" },
 };
 

@@ -755,7 +755,7 @@ function ReviewStats() {
             { n: "10,000+", l: "companies trust our CRM" },
             { n: "50", l: "states served nationwide" },
             { n: "24/7", l: "AI chat + follow-up" },
-            { n: "$297", l: "/mo · CRM & automation" },
+            { n: "1:1", l: "pricing in person" },
           ].map((s) => (
             <div key={s.l} style={{ textAlign: window.innerWidth < 700 ? "left" : "center", padding: "20px 8px" }}>
               <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.n}</div>

@@ -23,9 +23,6 @@ const BUNDLE_FEATURES = [
 const SERVICES = [
   {
     name: "SEO",
-    price: "$997",
-    period: "/mo",
-    strike: "Regularly $1,497/mo",
     note: "Free website included",
     href: "/services#seo",
     cta: "Get started with SEO",
@@ -41,9 +38,6 @@ const SERVICES = [
   },
   {
     name: "Meta Ads",
-    price: "$997",
-    period: "/mo",
-    strike: "Regularly $1,497/mo",
     href: "/services#meta-ads",
     cta: "Get started with Meta Ads",
     features: [
@@ -57,9 +51,7 @@ const SERVICES = [
   },
   {
     name: "Custom Websites",
-    price: "$97",
-    period: "/mo",
-    note: "Or buy outright for $1,000",
+    note: "Option to own it outright",
     href: "/services#websites",
     cta: "Get a website",
     features: [
@@ -68,14 +60,11 @@ const SERVICES = [
       "Mobile-first & fast",
       "Hosting & maintenance",
       "Ongoing updates",
-      "Buy out anytime for $1,000",
+      "Option to buy it out anytime",
     ],
   },
   {
     name: "CRM & Automation",
-    price: "$297",
-    period: "/mo",
-    note: "+ one-time $750 startup fee",
     href: "/services#crm",
     cta: "Start with CRM",
     features: [
@@ -128,15 +117,11 @@ function BundleCard() {
         <h3 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: 800, letterSpacing: "-0.01em", margin: "0 0 8px", lineHeight: 1.02 }}>
           The Full Growth System
         </h3>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 10 }}>
-          <span style={{ fontFamily: "var(--font-display)", fontSize: 58, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1 }}>$2,000</span>
-          <span style={{ fontSize: 16, color: "hsla(0,0%,100%,0.6)", fontWeight: 500 }}>/month</span>
-        </div>
-        <div style={{ fontSize: 13.5, color: "hsla(0,0%,100%,0.55)", marginTop: 8, textDecoration: "line-through" }}>
-          Regularly $2,388/mo if purchased separately
+        <div style={{ fontSize: 16, color: "hsla(0,0%,100%,0.75)", marginTop: 12, lineHeight: 1.5, maxWidth: 380 }}>
+          Our best value. Come in and we'll walk you through pricing in person, built around your business.
         </div>
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: "hsl(var(--accent))", marginTop: 10, fontWeight: 600 }}>
-          Save $388/mo · SEO + Meta Ads + Website + CRM
+          SEO + Meta Ads + Website + CRM
         </div>
         <a href="/book-a-call" className="cc-btn cc-btn--lg" style={{
           marginTop: 24,
@@ -146,7 +131,7 @@ function BundleCard() {
           justifyContent: "center",
           width: "100%",
           maxWidth: 340,
-        }}>Get the Full Growth System <Icon.arrowUpRight size={14} /></a>
+        }}>Come in for pricing <Icon.arrowUpRight size={14} /></a>
       </div>
       <ul style={{
         position: "relative", zIndex: 1,
@@ -166,7 +151,7 @@ function BundleCard() {
   );
 }
 
-function ServiceCard({ name, price, period, strike, note, features, cta, href }) {
+function ServiceCard({ name, note, features, cta, href }) {
   return (
     <div style={{
       position: "relative",
@@ -185,15 +170,11 @@ function ServiceCard({ name, price, period, strike, note, features, cta, href })
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 11.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", marginBottom: 10 }}>
           {name}
         </div>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-          <span style={{ fontFamily: "var(--font-display)", fontSize: 46, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1 }}>{price}</span>
-          <span style={{ fontSize: 15, color: "hsl(var(--muted-foreground))", fontWeight: 500 }}>{period}</span>
+        <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 800, letterSpacing: "-0.01em", lineHeight: 1.1 }}>
+          Pricing in person
         </div>
-        {strike && (
-          <div style={{ fontSize: 13, color: "hsl(var(--muted-foreground))", marginTop: 6, textDecoration: "line-through" }}>{strike}</div>
-        )}
         {note && (
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.04em", textTransform: "uppercase", color: "hsl(var(--accent))", marginTop: strike ? 4 : 8, fontWeight: 600 }}>{note}</div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.04em", textTransform: "uppercase", color: "hsl(var(--accent))", marginTop: 8, fontWeight: 600 }}>{note}</div>
         )}
       </div>
 
@@ -202,7 +183,7 @@ function ServiceCard({ name, price, period, strike, note, features, cta, href })
         color: "hsl(var(--background))",
         borderColor: "hsl(var(--foreground))",
         justifyContent: "center",
-      }}>{cta} <Icon.arrowUpRight size={14} /></a>
+      }}>Come in for pricing <Icon.arrowUpRight size={14} /></a>
 
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
         {features.map((f, i) => (
@@ -229,8 +210,8 @@ function PricingPage() {
     <Layout active="pricing">
       <PageHero
         eyebrow="PRICING"
-        title={<>Transparent pricing. <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>No surprises.</span></>}
-        sub="Every plan is month-to-month with no long-term contracts. Pick one service or bundle them all — no setup fees unless noted."
+        title={<>Let's talk pricing. <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>In person.</span></>}
+        sub="Every business is different, so we go over pricing face to face. Come in, tell us about your business, and we'll build a plan that fits. Every plan is month-to-month with no long-term contracts."
       />
 
       {/* Featured bundle */}
@@ -299,7 +280,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <CTABlock title="Not sure which plan fits?" sub="Book a free 15-minute strategy call. We'll look at your business and tell you exactly what makes sense — even if it's just one service." cta="Book a free strategy call" />
+      <CTABlock title="Come in and let's talk pricing." sub="Set up a time to meet with us in person. We'll look at your business and tell you exactly what makes sense, and what it costs, even if it's just one service." cta="Schedule an in-person visit" />
     </Layout>
   );
 }

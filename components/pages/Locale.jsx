@@ -7,10 +7,10 @@ import { Sections3 } from "@/components/sections3";
 import { Icon } from "@/components/icons";
 
 const SERVICES = [
-  { icon: "search", title: "SEO", desc: "Rank on page 1 — free custom website included with every plan.", price: "$997/mo", href: "/services#seo" },
-  { icon: "trending", title: "Meta Ads", desc: "Facebook & Instagram campaigns built to convert into booked leads.", price: "$997/mo", href: "/services#meta-ads" },
-  { icon: "globe", title: "Custom Websites", desc: "SEO-optimized, mobile-first sites that turn visitors into leads.", price: "$97/mo", href: "/services#websites" },
-  { icon: "phoneMissed", title: "CRM & Automation", desc: "Missed-call text-back, 24/7 AI chat, and review automation.", price: "$297/mo", href: "/services#crm" },
+  { icon: "search", title: "SEO", desc: "Rank on page 1 — free custom website included with every plan.", price: "Pricing in person", href: "/services#seo" },
+  { icon: "trending", title: "Meta Ads", desc: "Facebook & Instagram campaigns built to convert into booked leads.", price: "Pricing in person", href: "/services#meta-ads" },
+  { icon: "globe", title: "Custom Websites", desc: "SEO-optimized, mobile-first sites that turn visitors into leads.", price: "Pricing in person", href: "/services#websites" },
+  { icon: "phoneMissed", title: "CRM & Automation", desc: "Missed-call text-back, 24/7 AI chat, and review automation.", price: "Pricing in person", href: "/services#crm" },
 ];
 
 function ServiceCard({ icon, title, desc, price, href }) {
@@ -68,7 +68,7 @@ function LocalePage({ locale }) {
             {SERVICES.map((s) => <ServiceCard key={s.title} {...s} />)}
           </div>
           <div style={{ textAlign: "center", marginTop: 28 }}>
-            <a href="/pricing" className="cc-btn cc-btn--ghost">See all pricing <Icon.arrowRight size={14} /></a>
+            <a href="/book-a-call" className="cc-btn cc-btn--ghost">Come in for pricing <Icon.arrowRight size={14} /></a>
           </div>
         </div>
       </section>
