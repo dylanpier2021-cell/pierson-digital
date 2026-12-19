@@ -472,7 +472,7 @@ function PageHero({ eyebrow, title, sub, cta, ctaHref = "/book-a-call", children
 }
 
 // Small "in-page CTA" block reused on every subpage
-function CTABlock({ title = "Ready to grow your business online?", sub = "Book a free 15-minute strategy call. We'll review your current digital presence, spot quick wins, and outline exactly what we'd do for your business.", cta = "Book a free strategy call" }) {
+function CTABlock({ title = "Ready to grow your business online?", sub = "Book a free 15-minute strategy call. We'll review your current digital presence, spot quick wins, and outline exactly what we'd do for your business.", cta = "Book a free strategy call", href = "/book-a-call" }) {
   return (
     <section className="cc-section" style={{ padding: "32px 0 96px" }}>
       <div style={{ margin: "0 14px" }}>
@@ -495,7 +495,7 @@ function CTABlock({ title = "Ready to grow your business online?", sub = "Book a
             <h2 className="cc-h2" style={{ maxWidth: 720, margin: "0 auto" }}>{title}</h2>
             <p className="cc-lede" style={{ margin: "16px auto 32px" }}>{sub}</p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/book-a-call" className="cc-btn cc-btn--lg">{cta} <Icon.arrowUpRight size={14} /></a>
+              <a href={href} className="cc-btn cc-btn--lg">{cta} <Icon.arrowUpRight size={14} /></a>
             </div>
           </div>
         </div>

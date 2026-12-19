@@ -47,10 +47,10 @@ function HomePage() {
           <div style={{ textAlign: "center", marginBottom: 56 }}>
             <div className="cc-eyebrow cc-eyebrow--muted" style={{ marginBottom: 16 }}>WHAT WE DO</div>
             <h2 className="cc-h2" style={{ maxWidth: 720, margin: "0 auto" }}>
-              Four services that work together. One team behind them all.
+              Get found. Get the call. Get the job booked.
             </h2>
             <p className="cc-lede" style={{ margin: "16px auto 0" }}>
-              Pick one or stack them all — built, managed, and optimized for your growth.
+              Ads and SEO bring the leads in, your website turns them into calls, and the CRM makes sure every one gets answered. We do the work. You answer the phone.
             </p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "repeat(3, 1fr)", gap: 16 }}>
@@ -157,7 +157,7 @@ function HomePage() {
               { n: "10,000+", l: "companies on our CRM" },
               { n: "25+", l: "Champaign County towns" },
               { n: "5–7d", l: "to launch a site" },
-              { n: "1:1", l: "pricing in person" },
+              { n: "$6.01", l: "per lead · The Gloss Spot" },
             ].map((s) => (
               <div key={s.l} style={{ textAlign: "center", padding: "16px 8px" }}>
                 <div style={{ fontSize: 48, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.n}</div>
@@ -203,8 +203,10 @@ function HomePage() {
       </section>
 
       <CTABlock
-        title="Ready to grow your Champaign County business?"
-        sub="Book a free 15-minute strategy call. We'll review how you show up in local searches, spot quick wins, and outline exactly what we'd do for your business."
+        title="Find out what your business is leaking. Free."
+        sub="One hour with Dylan at our Champaign office. We go through your Google profile, reviews, ads, website, and lead response time, and put a dollar number on the leak. You leave with a scorecard and a 12-month plan either way. At the end we show you what working together looks like, and you decide."
+        cta="Get my free audit"
+        href="/audit"
       />
       <PhotoCredits ids={HOME_PHOTO_IDS} />
     </Layout>

@@ -194,7 +194,7 @@ export function GlossSpotTeaser() {
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
               <a href="/results#the-gloss-spot" className="cc-btn">See the full case study <Icon.arrowRight size={14} /></a>
-              <a href="/book-a-call" className="cc-btn cc-btn--ghost">Get results like this</a>
+              <a href="/audit" className="cc-btn cc-btn--ghost">Get my free audit</a>
             </div>
           </div>
         </div>

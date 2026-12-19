@@ -176,34 +176,37 @@ function Hero({ variant }) {
         <span className="cc-hero-sky__cloud cc-hero-sky__cloud--3" />
       </div>
       <div className="cc-container cc-hero__center">
-        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CHAMPAIGN COUNTY'S DIGITAL MARKETING AGENCY</div>
+        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CHAMPAIGN COUNTY BUSINESS OWNERS</div>
         <h1 className="cc-h1">
-          Grow your Champaign County business{" "}
+          Find where your business is leaking{" "}
           <span style={{ position: "relative", whiteSpace: "nowrap" }}>
-            <span style={{ position: "relative", zIndex: 1 }}>online.</span>
+            <span style={{ position: "relative", zIndex: 1 }}>customers.</span>
             <svg style={{ position: "absolute", left: -4, right: -4, bottom: -4, width: "calc(100% + 8px)", height: 14, zIndex: 0 }} viewBox="0 0 220 14" preserveAspectRatio="none">
               <path d="M2 10 C 60 2, 160 2, 218 8" stroke="hsl(var(--accent))" strokeWidth="3" fill="none" strokeLinecap="round" />
             </svg>
           </span>
         </h1>
         <p className="cc-lede" style={{ maxWidth: 560 }}>
-          SEO, Meta Ads, custom websites, and CRM for businesses in Champaign, Urbana, Savoy, Mahomet, Rantoul, and across the county, from a team based right here in Champaign.
+          Sit down with Dylan for a free one-hour Lead Leak Audit. We check your Google profile, reviews, ads, website, and how fast new leads get answered, then put a dollar number on what's leaking. You leave with a scorecard and a 12-month plan. Yours to keep, hire us or not.
         </p>
 
         <div className="cc-hero__cta" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-          <a href="/book-a-call" className="cc-btn cc-btn--lg">
-            Book a Free Call <Icon.arrowUpRight size={14} />
+          <a href="/audit" className="cc-btn cc-btn--lg">
+            Get My Free Audit <Icon.arrowUpRight size={14} />
           </a>
-          <a href="/services" className="cc-btn cc-btn--ghost cc-btn--lg">
-            Our Services <Icon.arrowRight size={14} />
+          <a href="/results#the-gloss-spot" className="cc-btn cc-btn--ghost cc-btn--lg">
+            See 100 leads in 30 days <Icon.arrowRight size={14} />
           </a>
         </div>
+        <p style={{ margin: "14px 0 0", fontSize: 13.5, color: "hsl(var(--muted-foreground))" }}>
+          Yes, at the end we'll show you what working together looks like. You decide.
+        </p>
 
         <div className="cc-hero__tags">
-          <span>Based in Champaign, IL</span>
-          <span>All of Champaign County</span>
-          <span>No contracts</span>
-          <span>5–7 day launch</span>
+          <span>Free · about 60 minutes</span>
+          <span>In person in Champaign</span>
+          <span>Ranked #1 on Google in Champaign (Oct 2026)</span>
+          <span>Scorecard + 12-month plan</span>
         </div>
       </div>
 
