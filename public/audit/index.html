@@ -294,14 +294,17 @@ function play(url, phText, onEnd){
   return vid;
 }
 tap.addEventListener('click',()=>{tap.classList.remove('on');if(vid)vid.play().catch(()=>{});});
+let curQ=-1;
 function askQ(i){
+  curQ=i;
   if(i>=QUESTIONS.length) return finishQuiz();
   $('qcount').textContent=(i+1)+" of "+QUESTIONS.length;
   const q=QUESTIONS[i];
   const showAsk=()=>{
+    if(curQ!==i||ask.classList.contains('on'))return;
     ask.innerHTML=`<p></p>`+q.opts.map(()=>`<button type="button"></button>`).join('');
     ask.querySelector('p').textContent=q.text;
-    ask.querySelectorAll('button').forEach((b,j)=>{b.textContent=q.opts[j];b.addEventListener('click',()=>{ans[q.key]=q.opts[j];askQ(i+1);});});
+    ask.querySelectorAll('button').forEach((b,j)=>{b.textContent=q.opts[j];b.addEventListener('click',()=>{if(curQ!==i)return;ans[q.key]=q.opts[j];askQ(i+1);});});
     ask.classList.add('on');
   };
   const nm=(ans.first_name||"").replace(/[<>&"']/g,"");
@@ -319,7 +322,9 @@ function finishQuiz(){
 const marks=[25,50,75,95], hit={};
 function progress(pct){ marks.forEach(m=>{ if(pct>=m&&!hit[m]){hit[m]=1;const done=m>=95;send(done?"vsl_complete":"vsl_progress",{vsl_percent:done?100:m});
   if(done){$('watched').textContent="✓ Watched";if(window.fbq)fbq('trackCustom','VSLComplete');}}}); }
+let vslStarted=false;
 function startVsl(){
+  if(vslStarted)return; vslStarted=true;
   if(vid){vid.pause();}
   view('v3');
   const b=$('book');
