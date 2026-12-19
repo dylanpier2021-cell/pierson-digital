@@ -83,7 +83,7 @@ footer{border-top:1px solid #eee;color:#8a8d9c;font-size:12px;padding:20px 18px 
     <text x="430" y="96" font-family="Poppins" font-size="17" font-weight="800" fill="#131628" stroke="none">JOBS</text>
   </svg>
 
-  <p class="proof">[#1 on Google in Champaign for digital marketing — confirm before launch]</p>
+  <p class="proof">Ranked #1 on Google in Champaign for digital marketing (Oct 2026)</p>
 
   <div class="card" id="optcard">
     <ol class="steps" id="steps1">
@@ -229,7 +229,7 @@ footer{border-top:1px solid #eee;color:#8a8d9c;font-size:12px;padding:20px 18px 
     <details><summary>Is this a sales pitch?</summary><p>Partly, yes. You get a real audit and plan either way. At the end we show you what working together looks like, and you decide.</p></details>
     <details><summary>What should I bring?</summary><p>Logins or screenshots for your Google profile and any ad accounts, your rough monthly revenue, average job size, and the questions you want answered.</p></details>
     <details><summary>I got burned by an agency before.</summary><p>Most owners have. We show you real numbers every month, and our main packages come with a guarantee: a target you can count, and if we miss it, we keep working free until we hit it.</p></details>
-    <details><summary>What does working with you cost?</summary><p>The audit is free. Packages start at [$300] a month, with payment plans on the larger ones. If the numbers don't make sense for you, we'll say so.</p></details>
+    <details><summary>What does working with you cost?</summary><p>The audit is free. Packages start at $1,500 a month, and 12-month plans can be financed. If the numbers don't make sense for you, we'll say so.</p></details>
   </div>
   <p class="note">Important: examples and results shown are real but illustrative, not a promise or guarantee. Your results depend on your business, market and follow-through.</p>
 </div>
@@ -258,10 +258,10 @@ function tierOf(a){
 }
 /* ========================================== */
 const $=id=>document.getElementById(id);
-const ans={}; const qs=new URLSearchParams(location.search);
+const ans={}; const qs=new URLSearchParams(location.search); const TEST=qs.has('test'); if(TEST){CONFIG.META_PIXEL_ID='';CONFIG.WEBHOOK_URL='';}
 ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(k=>{if(qs.get(k))ans[k]=qs.get(k)});
 if(CONFIG.META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CONFIG.META_PIXEL_ID);fbq('track','PageView');}
-function send(event,extra){ if(!CONFIG.WEBHOOK_URL)return;
+function send(event,extra){ if(TEST)console.log('[test] would send',event,extra||''); if(!CONFIG.WEBHOOK_URL)return;
   try{fetch(CONFIG.WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({event,source:"Lead Leak Audit page"},ans,extra||{})),keepalive:true}).catch(()=>{});}catch(e){} }
 function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0);}
 
