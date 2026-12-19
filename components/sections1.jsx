@@ -176,9 +176,9 @@ function Hero({ variant }) {
         <span className="cc-hero-sky__cloud cc-hero-sky__cloud--3" />
       </div>
       <div className="cc-container cc-hero__center">
-        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CHAMPAIGN COUNTY BUSINESS OWNERS</div>
+        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CHAMPAIGN COUNTY'S DIGITAL MARKETING AGENCY</div>
         <h1 className="cc-h1">
-          Find where your business is leaking{" "}
+          Find where your Champaign County business is leaking{" "}
           <span style={{ position: "relative", whiteSpace: "nowrap" }}>
             <span style={{ position: "relative", zIndex: 1 }}>customers.</span>
             <svg style={{ position: "absolute", left: -4, right: -4, bottom: -4, width: "calc(100% + 8px)", height: 14, zIndex: 0 }} viewBox="0 0 220 14" preserveAspectRatio="none">
@@ -187,7 +187,7 @@ function Hero({ variant }) {
           </span>
         </h1>
         <p className="cc-lede" style={{ maxWidth: 560 }}>
-          Sit down with Dylan for a free one-hour Lead Leak Audit. We check your Google profile, reviews, ads, website, and how fast new leads get answered, then put a dollar number on what's leaking. You leave with a scorecard and a 12-month plan. Yours to keep, hire us or not.
+          Sit down with Dylan in Champaign for a free one-hour Lead Leak Audit. We check your Google profile, reviews, ads, website, and how fast new leads get answered, then put a dollar number on what's leaking. You leave with a scorecard and a 12-month plan. Yours to keep, hire us or not.
         </p>
 
         <div className="cc-hero__cta" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>

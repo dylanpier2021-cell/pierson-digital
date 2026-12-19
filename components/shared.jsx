@@ -274,8 +274,8 @@ function Nav({ active }) {
           </div>
         )}
         <div className="cc-nav__cta">
-          <a href="/book-a-call" className="cc-btn cc-btn--sm">
-            Book a Call <Icon.arrowUpRight size={14} />
+          <a href="/audit" className="cc-btn cc-btn--sm">
+            Free Audit <Icon.arrowUpRight size={14} />
           </a>
           {isMobile && (
             <button className="cc-btn cc-btn--ghost cc-btn--sm" style={{ width: 36, height: 36, padding: 0, justifyContent: "center", borderRadius: "50%" }} onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
@@ -504,6 +504,44 @@ function CTABlock({ title = "Ready to grow your business online?", sub = "Book a
   );
 }
 
+// Site-wide slide-up bar offering the free audit. Shows after some scrolling,
+// can be dismissed for the session, hidden on booking and legal pages.
+function AuditBar({ active }) {
+  const [show, setShow] = useStateL(false);
+  const [closed, setClosed] = useStateL(false);
+  useEffectL(() => {
+    try { if (sessionStorage.getItem("pd-audit-bar") === "x") setClosed(true); } catch (e) {}
+    const onScroll = () => setShow(window.scrollY > 700);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (active === "book" || active === null || closed || !show) return null;
+  const close = () => { setClosed(true); try { sessionStorage.setItem("pd-audit-bar", "x"); } catch (e) {} };
+  return (
+    <div role="complementary" aria-label="Free Lead Leak Audit" style={{
+      position: "fixed", left: 12, right: 12, bottom: 12, zIndex: 60,
+      display: "flex", justifyContent: "center", pointerEvents: "none",
+    }}>
+      <div style={{
+        pointerEvents: "auto", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", justifyContent: "center",
+        maxWidth: 760, padding: "10px 12px 10px 18px",
+        background: "hsl(var(--card))", border: "1px solid hsl(var(--border-strong))",
+        borderRadius: 18, boxShadow: "0 16px 40px -12px hsl(230 40% 20% / 0.35)",
+      }}>
+        <div style={{ fontSize: 14, lineHeight: 1.35 }}>
+          <strong>Free Lead Leak Audit for Champaign businesses.</strong>{" "}
+          <span style={{ color: "hsl(var(--muted-foreground))" }}>About an hour with Dylan. Keep the plan either way.</span>
+        </div>
+        <a href="/audit" className="cc-btn cc-btn--sm">Get my free audit <Icon.arrowUpRight size={14} /></a>
+        <button onClick={close} aria-label="Close" className="cc-btn cc-btn--ghost cc-btn--sm" style={{ width: 32, height: 32, padding: 0, justifyContent: "center", borderRadius: "50%" }}>
+          <Icon.x size={14} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // Layout wrapper: nav + page + footer + tweaks (accent/dark only — variant is per page)
 const TWEAK_DEFAULTS_SHARED = /*EDITMODE-BEGIN*/{
   "dark": false,
@@ -533,6 +571,7 @@ function Layout({ active, children }) {
       <Nav active={active} />
       <main>{children}</main>
       <Footer />
+      <AuditBar active={active} />
       <TweaksPanel title="Tweaks">
         <TweakSection label="Look & feel">
           <TweakColor

@@ -35,7 +35,7 @@ function ResultsPage() {
       <GlossSpotCaseStudy />
       <PrivateClients />
 
-      <CTABlock title="Want to be the next case study?" sub="A free 15-minute strategy call. We'll show you exactly how we'd grow your business online — in your own numbers." />
+      <CTABlock title="Want to be the next case study?" sub="Start with a free Lead Leak Audit: about an hour with Dylan in Champaign, your own numbers, and a 12-month plan you keep either way." cta="Get my free audit" href="/audit" />
     </Layout>
   );
 }
