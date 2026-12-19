@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A three-step opt-in funnel for a free local marketing audit: a clean white page with a bold headline, a sketch illustration and a step-by-step form, then an interactive video where each tapped answer plays the next clip, then a dark video page with the full sales video, booking calendar and FAQ. Similar to an application funnel or VSL quiz page.">
 <link rel="canonical" href="https://piersondigitalmarketing.com/audit">
 <meta property="og:title" content="Free Lead Leak Audit | Pierson Digital">
-<meta property="og:image" content="https://piersondigitalmarketing.com/audit/media/vsl-poster.jpg">
+<meta property="og:image" content="https://piersondigitalmarketing.com/audit/media/vsl-poster-v3.jpg">
 <meta name="description" content="Free Lead Leak Audit for Champaign-Urbana business owners.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -83,7 +83,7 @@ footer{border-top:1px solid #eee;color:#8a8d9c;font-size:12px;padding:20px 18px 
     <text x="430" y="96" font-family="Poppins" font-size="17" font-weight="800" fill="#131628" stroke="none">JOBS</text>
   </svg>
 
-  <p class="proof">Ranked #1 on Google in Champaign for digital marketing (Oct 2026)</p>
+  <p class="proof">Ranked #1 in Champaign for digital marketing (Oct 2026)</p>
 
   <div class="card" id="optcard">
     <ol class="steps" id="steps1">
@@ -115,7 +115,7 @@ footer{border-top:1px solid #eee;color:#8a8d9c;font-size:12px;padding:20px 18px 
   </div>
 
   <ul class="trust">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><b>About an hour</b>In person, with Dylan</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><b>30 to 60 minutes</b>In person, with Dylan</li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Local</b>606 N Country Fair, Champaign</li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Private</b>We never sell your info</li>
   </ul>
@@ -136,6 +136,15 @@ footer{border-top:1px solid #eee;color:#8a8d9c;font-size:12px;padding:20px 18px 
 .ask p{font-weight:800;font-size:18px;color:#fff;margin-bottom:8px}
 .ask button{display:block;width:100%;margin-top:8px;padding:13px 14px;border-radius:12px;border:0;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}
 .ask button:hover{background:var(--btn)}
+.ask p{opacity:0}.ask button{opacity:0;transform:translateY(16px) scale(.96);transition:background .2s,transform .15s}
+.ask.on p{animation:askin .4s cubic-bezier(.2,.8,.2,1) forwards}
+.ask.on button{animation:askpop .5s cubic-bezier(.2,.9,.3,1.25) forwards}
+.ask.on button:nth-child(2){animation-delay:.08s}.ask.on button:nth-child(3){animation-delay:.16s}.ask.on button:nth-child(4){animation-delay:.24s}.ask.on button:nth-child(5){animation-delay:.32s}.ask.on button:nth-child(6){animation-delay:.40s}
+.ask button:active{transform:scale(.97)}
+@keyframes askin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes askpop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ask p,.ask button{opacity:1!important;transform:none!important}}
+
 .tap{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-weight:800;font-size:18px;cursor:pointer}
 .tap.on{display:grid}
 </style>
@@ -201,9 +210,9 @@ footer{border-top:1px solid #eee;color:#8a8d9c;font-size:12px;padding:20px 18px 
   <div class="sec3">
     <p class="eyebrow">SHORT ANSWER</p>
     <h3>What happens at the Lead Leak Audit?</h3>
-    <p style="color:var(--mute)">You sit down with Dylan for about an hour. We go through your Google profile, reviews, ads, website and how fast new leads get answered, and put a dollar number on what's leaking. You leave with a scorecard and a 12-month plan. At the end we show you what working together looks like, and you decide.</p>
+    <p style="color:var(--mute)">You sit down with Dylan for 30 minutes to an hour. We go through your Google profile, reviews, ads, website and how fast new leads get answered, and put a dollar number on what's leaking. You leave with a scorecard and a 12-month plan. At the end we show you what working together looks like, and you decide.</p>
     <div class="facts" style="margin-top:14px">
-      <div><small>LENGTH</small><b>About 60 minutes</b></div>
+      <div><small>LENGTH</small><b>30 to 60 minutes</b></div>
       <div><small>WHERE</small><b>606 N Country Fair</b></div>
       <div><small>COST</small><b>Free</b></div>
       <div><small>YOU LEAVE WITH</small><b>Scorecard + 12-month plan</b></div>
@@ -242,8 +251,8 @@ const CONFIG = {
   WEBHOOK_URL: "",   // GHL Inbound Webhook (branch on "event"), set once the workflow exists
   CALENDAR_URL: "https://api.leadconnectorhq.com/widget/booking/EKEshS1RYDo80Mibozfg",  // GHL "Lead Leak Audit (60 min, in person)"
   META_PIXEL_ID: "1478279757334117",
-  CLIPS: { revenue:"/audit/media/q1-revenue.mp4", goal:"/audit/media/q2-goal.mp4", niche:"/audit/media/q3-niche.mp4", owner:"/audit/media/q4-owner.mp4", bridge:"/audit/media/q5-bridge.mp4" },
-  VSL_URL: "/audit/media/vsl.mp4"
+  CLIPS: { revenue:"/audit/media/q1-revenue-v2.mp4", goal:"/audit/media/q2-goal-v2.mp4", niche:"/audit/media/q3-niche-v2.mp4", owner:"/audit/media/q4-owner-v2.mp4", bridge:"/audit/media/q5-bridge-v2.mp4" },
+  VSL_URL: "/audit/media/vsl-v3.mp4"
 };
 const QUESTIONS = [
   {key:"revenue", text:"Roughly how much does your business bring in a month?", opts:["Under $10K","$10K–$30K","$30K–$80K","$80K+"]},
@@ -309,7 +318,7 @@ function askQ(i){
   };
   const nm=(ans.first_name||"").replace(/[<>&"']/g,"");
   const v=play(CONFIG.CLIPS[q.key], i===0?`Hey ${nm}, I'm Dylan.<small>Thanks for filling that out. A few quick questions so I can prep your audit.</small>`:`<small>(clip of Dylan asking question ${i+1})</small>`, showAsk);
-  if(v) setTimeout(()=>{ if(!ask.classList.contains('on')) showAsk(); }, 4000);
+  if(v){ v.addEventListener('loadedmetadata',()=>setTimeout(showAsk,(v.duration+0.8)*1000)); v.addEventListener('error',showAsk); }
 }
 function finishQuiz(){
   ans.tier=tierOf(ans); send("quiz_complete");
@@ -330,7 +339,7 @@ function startVsl(){
   const b=$('book');
   if(ans.tier==="C"){ b.innerHTML=`<p class="eyebrow">NEXT STEP</p><h3>Thanks, we'll be in touch.</h3><p>Dylan reads every answer himself and will reach out within one business day with the best next step for where your business is right now.</p>`; $('toBook').textContent="See next step ↓"; }
   else{
-    b.innerHTML=`<p class="eyebrow">YOU QUALIFY</p><h3>Pick a time for your free Lead Leak Audit</h3><p>About 60 minutes at 606 N Country Fair, Champaign. Bring your questions and your numbers.</p><iframe class="cal" id="cal" title="Book your audit" loading="lazy"></iframe>`;
+    b.innerHTML=`<p class="eyebrow">YOU QUALIFY</p><h3>Pick a time for your free Lead Leak Audit</h3><p>30 to 60 minutes at 606 N Country Fair, Champaign. Bring your questions and your numbers.</p><iframe class="cal" id="cal" title="Book your audit" loading="lazy"></iframe>`;
     const cal=$('cal');
     if(CONFIG.CALENDAR_URL){const u=new URL(CONFIG.CALENDAR_URL);["first_name","last_name","email","phone"].forEach(k=>u.searchParams.set(k,ans[k]||""));cal.src=u.toString();}
     else{cal.srcdoc='<p style="font:16px system-ui;padding:24px;color:#333">Calendar goes here (set CALENDAR_URL).</p>';cal.style.minHeight="140px";}
@@ -338,7 +347,7 @@ function startVsl(){
   $('toBook').onclick=()=>b.scrollIntoView({behavior:'smooth'});
   if(CONFIG.VSL_URL){
     $('vslph').remove();
-    const v=document.createElement('video'); v.src=CONFIG.VSL_URL; v.poster='/audit/media/vsl-poster.jpg'; v.controls=true; v.playsInline=true; v.setAttribute('playsinline','');
+    const v=document.createElement('video'); v.src=CONFIG.VSL_URL; v.poster='/audit/media/vsl-poster-v3.jpg'; v.controls=true; v.playsInline=true; v.setAttribute('playsinline','');
     $('vsl').appendChild(v); v.play().catch(()=>{});
     v.addEventListener('timeupdate',()=>{if(v.duration)progress(v.currentTime/v.duration*100)}); v.addEventListener('ended',()=>progress(100));
   }
