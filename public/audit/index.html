@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Lead Leak Audit | Pierson Digital, Champaign IL</title>
+<meta name="claude:search" content="A three-step opt-in funnel for a free local marketing audit: a clean white page with a bold headline, a sketch illustration and a step-by-step form, then an interactive video where each tapped answer plays the next clip, then a dark video page with the full sales video, booking calendar and FAQ. Similar to an application funnel or VSL quiz page.">
+<link rel="canonical" href="https://piersondigitalmarketing.com/audit">
+<meta property="og:title" content="Free Lead Leak Audit | Pierson Digital">
+<meta property="og:image" content="https://piersondigitalmarketing.com/audit/media/vsl-poster.jpg">
+<meta name="description" content="Free Lead Leak Audit for Champaign-Urbana business owners.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Pattern from Acquisition.com's roadmap funnel; Pierson's own words and colors. Change --accent to the brand color. */
+:root{--ink:#131628;--mute:#5d6072;--bg:#fff;--accent:#1f5eff;--tint:#f2f6ff;--tint2:#f8faff;--tline:#dde6fb;--btn:#f6d234;--ok:#22c55e;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Poppins,Helvetica,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.top{background:var(--ink);color:#fff;text-align:center;padding:12px;font-weight:800;letter-spacing:.5px;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- ================= STEP 1: OPT-IN ================= -->
+<section class="view on" id="v1">
+<style>
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--tint);color:var(--accent);font-weight:700;font-size:12px;padding:5px 12px;border-radius:99px;margin:22px 0 12px}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+h1{font-weight:800;font-size:clamp(32px,6.4vw,52px);line-height:1.08;letter-spacing:-.5px}
+.sub{color:var(--mute);font-size:clamp(15px,2.4vw,17px);max-width:560px;margin:12px auto 0}
+.center{text-align:center}
+.sketch{display:block;width:100%;max-width:520px;height:auto;margin:18px auto 8px}
+.proof{font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px;margin:4px 0 12px}
+.proof:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.card{border:1.5px solid var(--tline);border-radius:var(--r);overflow:hidden;max-width:520px;margin:0 auto;background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--tint);padding:12px 14px;list-style:none}
+.steps li{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.25;color:var(--mute)}
+.steps li b{display:block;color:var(--ink);font-size:12.5px}
+.steps li i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #c7cbe0;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px}
+.steps li.on i{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps li.off b{color:var(--accent)}
+.fbody{padding:22px 20px 20px}
+.fstep{display:none}.fstep.on{display:block;animation:in .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fq{font-weight:800;font-size:22px;margin-bottom:14px}
+input{display:block;width:100%;height:55px;margin-bottom:12px;padding:0 16px;font:inherit;font-size:16px;background:#efefef;border:1px solid #9a9a9a;border-radius:8px;color:var(--ink)}
+input::placeholder{text-transform:uppercase;letter-spacing:.3px;color:#8a8a8a;font-size:14px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px;background:#fff}
+.go{display:block;width:86%;margin:8px auto 0;height:58px;border:0;border-radius:50px;background:var(--btn);color:#000;font:inherit;font-weight:900;font-size:19px;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;transition:transform .1s}
+.go:active{transform:scale(.98)}
+.small{font-size:12.5px;color:var(--mute);text-align:center;margin-top:10px}
+.legal{font-size:11px;color:#8a8d9c;margin-top:12px;line-height:1.45}
+.trust{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;margin:22px auto 40px}
+.trust li{background:var(--tint2);border:1px solid var(--tline);border-radius:14px;padding:14px 8px;text-align:center;font-size:12.5px;color:var(--mute)}
+.trust b{display:block;color:var(--ink);font-size:13.5px}
+.trust svg{width:22px;height:22px;color:var(--accent);margin-bottom:4px}
+@media(max-width:520px){.steps li span{display:none}.trust{grid-template-columns:1fr}}
+footer{border-top:1px solid #eee;color:#8a8d9c;font-size:12px;padding:20px 18px 34px;text-align:center}
+</style>
+<div class="top">PIERSON DIGITAL</div>
+<div class="wrap center">
+  <span class="pill">FREE LEAD LEAK AUDIT · CHAMPAIGN-URBANA</span>
+  <h1>Find the One Leak Costing Your Business Customers</h1>
+  <p class="sub">Answer a few quick questions in 30 seconds. If you qualify, Dylan walks you through your audit in person at our Champaign office.</p>
+
+  <!-- hand-drawn style sketch: leaky pipe → booked jobs -->
+  <svg class="sketch" viewBox="0 0 520 150" fill="none" stroke="#131628" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Sketch of leads flowing through a leaky pipe into booked jobs">
+    <text x="8" y="70" font-family="Poppins" font-size="15" font-weight="700" fill="#131628" stroke="none">LEADS</text>
+    <path d="M70 58 h120 M70 82 h120"/><path d="M190 52 v36 M196 52 v36"/>
+    <path d="M196 58 h40 M196 82 h40"/>
+    <circle cx="258" cy="70" r="24" stroke="#22c55e" stroke-width="3"/>
+    <path d="M236 58 h0 M280 58 h96 M280 82 h96" />
+    <path d="M250 64 l6 6 -6 6 M262 62 l-5 8 5 8" stroke-width="2"/>
+    <path d="M258 98 q-4 10 0 14 q4 -4 0 -14z M244 104 q-3 8 0 11 q3 -3 0 -11z M272 104 q-3 8 0 11 q3 -3 0 -11z" fill="#131628" stroke-width="1.5"/>
+    <text x="222" y="28" font-family="Poppins" font-size="12" font-weight="700" fill="#131628" stroke="none">THE LEAK</text>
+    <path d="M250 32 l6 12" stroke-width="1.8"/><path d="M252 44 l4 1 1 -4" stroke-width="1.8"/>
+    <text x="214" y="140" font-family="Poppins" font-size="11" fill="#5d6072" stroke="none">missed calls · slow replies · no reviews</text>
+    <path d="M376 58 v-6 l40 18 -40 18 v-6"/>
+    <text x="424" y="76" font-family="Poppins" font-size="17" font-weight="800" fill="#131628" stroke="none">BOOKED</text>
+    <text x="430" y="96" font-family="Poppins" font-size="17" font-weight="800" fill="#131628" stroke="none">JOBS</text>
+  </svg>
+
+  <p class="proof">[#1 on Google in Champaign for digital marketing — confirm before launch]</p>
+
+  <div class="card" id="optcard">
+    <ol class="steps" id="steps1">
+      <li class="on"><i>1</i><div><b>Your info</b><span>30 seconds</span></div></li>
+      <li><i>2</i><div><b>Quick questions</b><span>Short video</span></div></li>
+      <li class="off"><i>3</i><div><b>Free audit with Dylan</b><span>If you qualify</span></div></li>
+    </ol>
+    <form class="fbody" id="cform" novalidate>
+      <div class="fstep on" data-s="0">
+        <p class="fq">What's your name?</p>
+        <input id="fn" name="first_name" placeholder="First name" autocomplete="given-name" required>
+        <input id="ln" name="last_name" placeholder="Last name" autocomplete="family-name" required>
+        <button class="go" type="button" data-next>Let's start</button>
+        <p class="small">Free. Takes about 30 seconds.</p>
+      </div>
+      <div class="fstep" data-s="1">
+        <p class="fq">What's your business called?</p>
+        <input id="bn" name="business_name" placeholder="Business name" autocomplete="organization" required>
+        <button class="go" type="button" data-next>Next</button>
+      </div>
+      <div class="fstep" data-s="2">
+        <p class="fq">Where should we send your audit details?</p>
+        <input id="em" name="email" type="email" placeholder="Email" autocomplete="email" required>
+        <input id="tel" name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel" required>
+        <button class="go" type="submit" id="go">Continue</button>
+        <p class="legal">By submitting, you agree Pierson Digital may contact you by phone, text or email about your audit, including automated texts. Msg &amp; data rates may apply. Reply STOP to opt out. We never sell your info. Consent is not a condition of purchase.</p>
+      </div>
+    </form>
+  </div>
+
+  <ul class="trust">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><b>About an hour</b>In person, with Dylan</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Local</b>606 N Country Fair, Champaign</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Private</b>We never sell your info</li>
+  </ul>
+</div>
+<footer>Pierson Digital Marketing LLC · 606 N Country Fair, Champaign, IL · Results vary by business; examples are illustrative, not guarantees.</footer>
+</section>
+
+<!-- ================= STEP 2: INTERACTIVE VIDEO ================= -->
+<section class="view" id="v2">
+<style>
+#v2{min-height:100vh;background:#fff;padding-bottom:30px}
+.stage{position:relative;max-width:420px;margin:16px auto 0;aspect-ratio:9/16;max-height:78vh;background:#000;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(19,22,40,.18)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding:28px;text-align:center;color:#fff;font-size:22px;font-weight:800;line-height:1.25;background:radial-gradient(circle at 50% 30%,#2b2f4d,#131628)}
+.ph small{display:block;font-size:13px;font-weight:500;color:#aab;margin-top:10px}
+.ask{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(19,22,40,.9) 28%);opacity:0;transform:translateY(12px);transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ask.on{opacity:1;transform:none;pointer-events:auto}
+.ask p{font-weight:800;font-size:18px;color:#fff;margin-bottom:8px}
+.ask button{display:block;width:100%;margin-top:8px;padding:13px 14px;border-radius:12px;border:0;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}
+.ask button:hover{background:var(--btn)}
+.tap{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-weight:800;font-size:18px;cursor:pointer}
+.tap.on{display:grid}
+</style>
+<div class="top">PIERSON DIGITAL</div>
+<div class="wrap">
+  <div class="card" style="margin-top:16px;border-radius:14px">
+    <ol class="steps" id="steps2">
+      <li><i>✓</i><div><b>Your info</b><span>Done</span></div></li>
+      <li class="on"><i>2</i><div><b>Quick questions</b><span id="qcount">1 of 4</span></div></li>
+      <li class="off"><i>3</i><div><b>Free audit with Dylan</b><span>If you qualify</span></div></li>
+    </ol>
+  </div>
+  <div class="stage" id="stage"><div class="ph" id="vph"></div><div class="tap" id="tap">▶ Tap to play with sound</div><div class="ask" id="ask"></div></div>
+</div>
+</section>
+
+<!-- ================= STEP 3: VSL + BOOKING (training-page pattern) ================= -->
+<section class="view" id="v3">
+<style>
+.hero3{background:radial-gradient(120% 90% at 50% 0%,#2a2470 0%,#131628 60%);color:#fff;padding:26px 0 70px;text-align:center}
+.eyebrow{color:#9db6ff;font-weight:700;font-size:12px;letter-spacing:.6px}
+.hero3 h2{font-weight:800;text-transform:uppercase;font-size:clamp(26px,5.4vw,44px);line-height:1.08;margin:8px 0 8px}
+.hero3 p{color:#c9cbe0;font-size:15px}
+.vsl{position:relative;max-width:860px;margin:-50px auto 0;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(19,22,40,.35)}
+.vsl video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.vrow{max-width:860px;margin:10px auto 0;display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;padding:0 4px}
+.cta3{display:block;max-width:860px;margin:18px auto 0;height:56px;border:0;border-radius:50px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;width:100%}
+.book{max-width:860px;margin:22px auto 0;background:var(--ink);color:#fff;border-radius:16px;padding:22px 18px}
+.book .eyebrow{color:var(--btn)}
+.book h3{font-weight:800;font-size:clamp(20px,3.6vw,26px);margin:4px 0 6px}
+.book p{color:#c9cbe0}
+.cal{width:100%;min-height:720px;border:0;border-radius:12px;background:#fff;margin-top:14px}
+.sec3{max-width:860px;margin:34px auto 0}
+.sec3 .eyebrow{color:var(--accent)}
+.sec3 h3{font-weight:800;font-size:clamp(20px,3.4vw,26px);margin:4px 0 12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.facts div{background:var(--tint2);border:1px solid var(--tline);border-radius:12px;padding:12px 14px}
+.facts small{display:block;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.5px}
+.facts b{font-size:15px}
+.kp{list-style:none;display:grid;gap:12px}
+.kp li{padding-left:26px;position:relative}
+.kp li:before{content:"";position:absolute;left:4px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.faq details{border-top:1px solid #e8e8ef;padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";float:right;color:var(--accent);font-weight:900}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mute);margin-top:8px}
+.note{font-size:12px;color:#8a8d9c;border:1px solid #eee;border-radius:12px;padding:12px;margin:30px auto 40px;max-width:860px}
+</style>
+<div class="top">PIERSON DIGITAL</div>
+<div class="hero3"><div class="wrap">
+  <p class="eyebrow">STEP 3 · BEFORE YOUR AUDIT</p>
+  <h2>How We'd Plug Your Leaks: Start Here</h2>
+  <p>Lock in for a few minutes. This is exactly who we are, what we do, and what to expect when you come in.</p>
+</div></div>
+<div class="wrap">
+  <div class="vsl" id="vsl"><div class="ph" id="vslph">▶ Full education VSL plays here<small>(set VSL_URL)</small></div></div>
+  <div class="vrow"><span>From Dylan Pierson, Pierson Digital</span><span id="watched"></span></div>
+  <button class="cta3" type="button" id="toBook">Pick a time for my free audit ↓</button>
+  <div class="book" id="book"></div>
+
+  <div class="sec3">
+    <p class="eyebrow">SHORT ANSWER</p>
+    <h3>What happens at the Lead Leak Audit?</h3>
+    <p style="color:var(--mute)">You sit down with Dylan for about an hour. We go through your Google profile, reviews, ads, website and how fast new leads get answered, and put a dollar number on what's leaking. You leave with a scorecard and a 12-month plan. At the end we show you what working together looks like, and you decide.</p>
+    <div class="facts" style="margin-top:14px">
+      <div><small>LENGTH</small><b>About 60 minutes</b></div>
+      <div><small>WHERE</small><b>606 N Country Fair</b></div>
+      <div><small>COST</small><b>Free</b></div>
+      <div><small>YOU LEAVE WITH</small><b>Scorecard + 12-month plan</b></div>
+      <div><small>WITH</small><b>Dylan Pierson</b></div>
+    </div>
+  </div>
+
+  <div class="sec3">
+    <p class="eyebrow">KEY POINTS</p>
+    <h3>What we look at</h3>
+    <ul class="kp">
+      <li><b>Speed to lead.</b> How fast calls, forms and messages get answered, and what slow answers cost you.</li>
+      <li><b>Google.</b> Your profile, reviews and map ranking against your top 3 competitors.</li>
+      <li><b>Facebook &amp; Instagram.</b> What you and your competitors are running, and what a booked job should cost.</li>
+      <li><b>Website.</b> Whether it turns visitors into calls on a phone.</li>
+      <li><b>Your plan.</b> The steps, in order, with the numbers. Yours to keep.</li>
+    </ul>
+  </div>
+
+  <div class="sec3 faq">
+    <p class="eyebrow">QUESTIONS</p>
+    <h3>Questions owners ask</h3>
+    <details><summary>Is this a sales pitch?</summary><p>Partly, yes. You get a real audit and plan either way. At the end we show you what working together looks like, and you decide.</p></details>
+    <details><summary>What should I bring?</summary><p>Logins or screenshots for your Google profile and any ad accounts, your rough monthly revenue, average job size, and the questions you want answered.</p></details>
+    <details><summary>I got burned by an agency before.</summary><p>Most owners have. We show you real numbers every month, and our main packages come with a guarantee: a target you can count, and if we miss it, we keep working free until we hit it.</p></details>
+    <details><summary>What does working with you cost?</summary><p>The audit is free. Packages start at [$300] a month, with payment plans on the larger ones. If the numbers don't make sense for you, we'll say so.</p></details>
+  </div>
+  <p class="note">Important: examples and results shown are real but illustrative, not a promise or guarantee. Your results depend on your business, market and follow-through.</p>
+</div>
+</section>
+
+<script>
+{
+/* ================= CONFIG ================= */
+const CONFIG = {
+  WEBHOOK_URL: "",   // GHL Inbound Webhook (branch on "event"), set once the workflow exists
+  CALENDAR_URL: "https://api.leadconnectorhq.com/widget/booking/EKEshS1RYDo80Mibozfg",  // GHL "Lead Leak Audit (60 min, in person)"
+  META_PIXEL_ID: "1478279757334117",
+  CLIPS: { revenue:"/audit/media/q1-revenue.mp4", goal:"/audit/media/q2-goal.mp4", niche:"/audit/media/q3-niche.mp4", owner:"/audit/media/q4-owner.mp4", bridge:"/audit/media/q5-bridge.mp4" },
+  VSL_URL: "/audit/media/vsl.mp4"
+};
+const QUESTIONS = [
+  {key:"revenue", text:"Roughly how much does your business bring in a month?", opts:["Under $10K","$10K–$30K","$30K–$80K","$80K+"]},
+  {key:"goal",    text:"How much MORE a month do you want to be making?",        opts:["+$10K","+$20K","+$40K","+$80K or more"]},
+  {key:"niche",   text:"What kind of business do you run?",                       opts:["Home services","Cleaning","Auto / detailing","Restaurant / food","Something else"]},
+  {key:"owner",   text:"Are you the owner, the one who makes the call?",          opts:["Yes, that's me","No, but I'd bring them"]}
+];
+function tierOf(a){
+  if (a.revenue==="Under $10K") return "C";
+  if ((a.revenue==="$30K–$80K"||a.revenue==="$80K+") && a.owner==="Yes, that's me") return "A";
+  return "B";
+}
+/* ========================================== */
+const $=id=>document.getElementById(id);
+const ans={}; const qs=new URLSearchParams(location.search);
+["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(k=>{if(qs.get(k))ans[k]=qs.get(k)});
+if(CONFIG.META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CONFIG.META_PIXEL_ID);fbq('track','PageView');}
+function send(event,extra){ if(!CONFIG.WEBHOOK_URL)return;
+  try{fetch(CONFIG.WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({event,source:"Lead Leak Audit page"},ans,extra||{})),keepalive:true}).catch(()=>{});}catch(e){} }
+function view(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0);}
+
+/* ---- step 1: multi-step form ---- */
+const fsteps=[...document.querySelectorAll('.fstep')]; let fs=0;
+function valid(step){return [...step.querySelectorAll('input')].every(i=>i.reportValidity());}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{
+  if(!valid(fsteps[fs]))return;
+  if(fs===0){ ans.first_name=$('fn').value.trim(); ans.last_name=$('ln').value.trim(); }
+  fsteps[fs].classList.remove('on'); fs++; fsteps[fs].classList.add('on'); const i=fsteps[fs].querySelector('input'); if(i)i.focus();
+}));
+$('cform').addEventListener('keydown',e=>{if(e.key==="Enter"&&fs<2){e.preventDefault();fsteps[fs].querySelector('[data-next]').click();}});
+$('cform').addEventListener('submit',e=>{
+  e.preventDefault(); if(!valid(fsteps[2]))return;
+  Object.assign(ans,Object.fromEntries(new FormData(e.target)));
+  send("lead"); if(window.fbq)fbq('track','Lead',{content_name:'Lead Leak Audit'});
+  view('v2'); askQ(0);
+});
+
+/* ---- step 2: interactive video ---- */
+const stage=$('stage'), ask=$('ask'), ph=$('vph'), tap=$('tap'); let vid=null;
+function play(url, phText, onEnd){
+  if(vid){vid.remove();vid=null;}
+  ask.classList.remove('on'); ask.innerHTML="";
+  if(!url){ ph.style.display="grid"; ph.innerHTML=phText; setTimeout(onEnd,900); return null; }
+  ph.style.display="none";
+  vid=document.createElement('video'); vid.src=url; vid.playsInline=true; vid.setAttribute('playsinline',''); vid.preload="auto";
+  stage.insertBefore(vid,tap); vid.addEventListener('ended',onEnd);
+  const p=vid.play(); if(p&&p.catch)p.catch(()=>tap.classList.add('on'));
+  return vid;
+}
+tap.addEventListener('click',()=>{tap.classList.remove('on');if(vid)vid.play().catch(()=>{});});
+function askQ(i){
+  if(i>=QUESTIONS.length) return finishQuiz();
+  $('qcount').textContent=(i+1)+" of "+QUESTIONS.length;
+  const q=QUESTIONS[i];
+  const showAsk=()=>{
+    ask.innerHTML=`<p></p>`+q.opts.map(()=>`<button type="button"></button>`).join('');
+    ask.querySelector('p').textContent=q.text;
+    ask.querySelectorAll('button').forEach((b,j)=>{b.textContent=q.opts[j];b.addEventListener('click',()=>{ans[q.key]=q.opts[j];askQ(i+1);});});
+    ask.classList.add('on');
+  };
+  const nm=(ans.first_name||"").replace(/[<>&"']/g,"");
+  const v=play(CONFIG.CLIPS[q.key], i===0?`Hey ${nm}, I'm Dylan.<small>Thanks for filling that out. A few quick questions so I can prep your audit.</small>`:`<small>(clip of Dylan asking question ${i+1})</small>`, showAsk);
+  if(v) setTimeout(()=>{ if(!ask.classList.contains('on')) showAsk(); }, 4000);
+}
+function finishQuiz(){
+  ans.tier=tierOf(ans); send("quiz_complete");
+  if(window.fbq)fbq('trackCustom','QuizComplete',{tier:ans.tier});
+  $('qcount').textContent="Done";
+  play(CONFIG.CLIPS.bridge,"Thank you. We're excited to reach out.<small>Now lock in: next I'll show you exactly who we are and what to expect at your audit.</small>", startVsl);
+}
+
+/* ---- step 3: VSL + booking ---- */
+const marks=[25,50,75,95], hit={};
+function progress(pct){ marks.forEach(m=>{ if(pct>=m&&!hit[m]){hit[m]=1;const done=m>=95;send(done?"vsl_complete":"vsl_progress",{vsl_percent:done?100:m});
+  if(done){$('watched').textContent="✓ Watched";if(window.fbq)fbq('trackCustom','VSLComplete');}}}); }
+function startVsl(){
+  if(vid){vid.pause();}
+  view('v3');
+  const b=$('book');
+  if(ans.tier==="C"){ b.innerHTML=`<p class="eyebrow">NEXT STEP</p><h3>Thanks, we'll be in touch.</h3><p>Dylan reads every answer himself and will reach out within one business day with the best next step for where your business is right now.</p>`; $('toBook').textContent="See next step ↓"; }
+  else{
+    b.innerHTML=`<p class="eyebrow">YOU QUALIFY</p><h3>Pick a time for your free Lead Leak Audit</h3><p>About 60 minutes at 606 N Country Fair, Champaign. Bring your questions and your numbers.</p><iframe class="cal" id="cal" title="Book your audit" loading="lazy"></iframe>`;
+    const cal=$('cal');
+    if(CONFIG.CALENDAR_URL){const u=new URL(CONFIG.CALENDAR_URL);["first_name","last_name","email","phone"].forEach(k=>u.searchParams.set(k,ans[k]||""));cal.src=u.toString();}
+    else{cal.srcdoc='<p style="font:16px system-ui;padding:24px;color:#333">Calendar goes here (set CALENDAR_URL).</p>';cal.style.minHeight="140px";}
+  }
+  $('toBook').onclick=()=>b.scrollIntoView({behavior:'smooth'});
+  if(CONFIG.VSL_URL){
+    $('vslph').remove();
+    const v=document.createElement('video'); v.src=CONFIG.VSL_URL; v.poster='/audit/media/vsl-poster.jpg'; v.controls=true; v.playsInline=true; v.setAttribute('playsinline','');
+    $('vsl').appendChild(v); v.play().catch(()=>{});
+    v.addEventListener('timeupdate',()=>{if(v.duration)progress(v.currentTime/v.duration*100)}); v.addEventListener('ended',()=>progress(100));
+  }
+}
+}
+</script>
+</body>
+</html>

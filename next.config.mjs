@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async rewrites() {
+    // Lead Leak Audit funnel (static page in public/audit)
+    return [{ source: "/audit", destination: "/audit/index.html" }];
+  },
   async redirects() {
     return [
       // Legacy standalone service URLs → the consolidated Services page sections.
