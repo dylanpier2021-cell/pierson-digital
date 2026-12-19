@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A three-step opt-in funnel for a free local marketing audit: a clean white page with a bold headline, a sketch illustration and a step-by-step form, then an interactive video where each tapped answer plays the next clip, then a dark video page with the full sales video, booking calendar and FAQ. Similar to an application funnel or VSL quiz page.">
 <link rel="canonical" href="https://piersondigitalmarketing.com/audit">
 <meta property="og:title" content="Free Lead Leak Audit | Pierson Digital">
-<meta property="og:image" content="https://piersondigitalmarketing.com/audit/media/vsl-poster-v9.jpg">
+<meta property="og:image" content="https://piersondigitalmarketing.com/audit/media/vsl-poster-v10.jpg">
 <meta name="description" content="Free Lead Leak Audit for Champaign-Urbana business owners.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -252,7 +252,7 @@ const CONFIG = {
   CALENDAR_URL: "https://api.leadconnectorhq.com/widget/booking/EKEshS1RYDo80Mibozfg",  // GHL "Lead Leak Audit (60 min, in person)"
   META_PIXEL_ID: "1478279757334117",
   CLIPS: { revenue:"/audit/media/q1-revenue-v3.mp4", goal:"/audit/media/q2-goal-v3.mp4", niche:"/audit/media/q3-niche-v3.mp4", owner:"/audit/media/q4-owner-v3.mp4", bridge:"/audit/media/q5-bridge-v3.mp4" },
-  VSL_URL: "/audit/media/vsl-v9.mp4"
+  VSL_URL: "/audit/media/vsl-v10.mp4"
 };
 const QUESTIONS = [
   {key:"revenue", text:"Roughly how much does your business bring in a month?", opts:["Under $10K","$10K–$30K","$30K–$80K","$80K+"]},
@@ -347,7 +347,7 @@ function startVsl(){
   $('toBook').onclick=()=>b.scrollIntoView({behavior:'smooth'});
   if(CONFIG.VSL_URL){
     $('vslph').remove();
-    const v=document.createElement('video'); v.src=CONFIG.VSL_URL; v.poster='/audit/media/vsl-poster-v9.jpg'; v.controls=true; v.playsInline=true; v.setAttribute('playsinline','');
+    const v=document.createElement('video'); v.src=CONFIG.VSL_URL; v.poster='/audit/media/vsl-poster-v10.jpg'; v.controls=true; v.playsInline=true; v.setAttribute('playsinline','');
     $('vsl').appendChild(v); v.play().catch(()=>{});
     v.addEventListener('timeupdate',()=>{if(v.duration)progress(v.currentTime/v.duration*100)}); v.addEventListener('ended',()=>progress(100));
   }
