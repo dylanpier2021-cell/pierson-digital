@@ -2,7 +2,6 @@
 import React from "react";
 import { Layout } from "@/components/shared";
 import { Icon } from "@/components/icons";
-import { GHL_WEBHOOK_URL } from "@/components/leadConfig";
 
 const KEY = "pd-playbook-unlocked";
 
@@ -73,65 +72,74 @@ const LEAKS = [
   },
 ];
 
-const field = {
-  width: "100%", padding: "13px 14px", fontSize: 16, borderRadius: 12,
-  border: "1px solid hsl(var(--border-strong))", background: "hsl(var(--background))",
-  color: "hsl(var(--foreground))", fontFamily: "inherit",
-};
+// Free GoHighLevel form "Lead Leak Playbook (website)". Submissions create the
+// contact in the CRM directly, with no paid webhook trigger.
+const GHL_FORM_ID = "nmXfnpr9D3N57nJJzNkT";
+const GHL_FORM_URL = "https://api.leadconnectorhq.com/widget/form/" + GHL_FORM_ID;
+const GHL_ORIGINS = ["https://api.leadconnectorhq.com", "https://link.msgsndr.com"];
+
+// The form is a cross-origin iframe, so the only sign of a submit is the
+// message GHL's embed posts to the parent window. Match loosely on purpose.
+function isFormSubmit(data) {
+  let text = "";
+  try { text = typeof data === "string" ? data : JSON.stringify(data); } catch (e) { return false; }
+  return /set-sticky-contacts|form-submit|form_submit|formSubmitted|submission/i.test(text);
+}
 
 function OptInForm({ onDone }) {
-  const [v, setV] = React.useState({ first_name: "", business: "", email: "", phone: "" });
-  const [err, setErr] = React.useState("");
-  const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
-
-  function submit(e) {
-    e.preventDefault();
-    if (!v.first_name.trim() || !/^\S+@\S+\.\S+$/.test(v.email.trim()) || v.phone.replace(/\D/g, "").length < 10) {
-      setErr("Please add your name, a valid email, and a 10-digit phone number.");
-      return;
+  React.useEffect(() => {
+    const id = "ghl-form-embed-js";
+    if (!document.getElementById(id)) {
+      const s = document.createElement("script");
+      s.id = id; s.src = "https://link.msgsndr.com/js/form_embed.js"; s.async = true;
+      document.body.appendChild(s);
     }
-    const test = new URLSearchParams(window.location.search).has("test");
-    const eventID = "playbook-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
-    if (!test) {
-      if (GHL_WEBHOOK_URL) {
-        try {
-          fetch(GHL_WEBHOOK_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ event: "playbook_lead", source: "Lead Leak Playbook page", event_id: eventID, ...v }),
-            keepalive: true,
-          }).catch(() => {});
-        } catch (e2) {}
-      }
-      if (typeof window.fbq === "function") {
+    const qs = new URLSearchParams(window.location.search);
+    const debug = qs.has("pixeldebug");
+    const test = qs.has("test");
+    let fired = false;
+    function onMessage(event) {
+      if (!GHL_ORIGINS.includes(event.origin)) return;
+      if (debug) console.log("[playbook] message from GHL:", JSON.stringify(event.data));
+      if (fired || !isFormSubmit(event.data)) return;
+      fired = true;
+      const eventID = "playbook-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+      if (!test && typeof window.fbq === "function") {
         window.fbq("track", "Lead", { content_name: "Lead Leak Playbook", content_category: "playbook" }, { eventID });
       }
-    } else {
-      console.log("[test] would send playbook_lead", v);
+      if (debug) console.log("[playbook] Lead fired:", eventID);
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      onDone();
     }
-    try { localStorage.setItem(KEY, "1"); } catch (e3) {}
-    onDone();
-  }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
 
   return (
-    <form onSubmit={submit} noValidate style={{
-      display: "grid", gap: 12, padding: 24, textAlign: "left",
-      background: "hsl(var(--card))", border: "1px solid hsl(var(--border))",
+    <div style={{
+      padding: "20px 12px 16px", textAlign: "left",
+      background: "#fff", border: "1px solid hsl(var(--border))",
       borderRadius: 20, boxShadow: "var(--shadow-card)",
     }}>
-      <div style={{ fontWeight: 650, fontSize: 18, letterSpacing: "-0.01em" }}>Where should we send you?</div>
-      <input style={field} placeholder="First name" autoComplete="given-name" value={v.first_name} onChange={set("first_name")} aria-label="First name" />
-      <input style={field} placeholder="Business name" autoComplete="organization" value={v.business} onChange={set("business")} aria-label="Business name" />
-      <input style={field} type="email" placeholder="Email" autoComplete="email" value={v.email} onChange={set("email")} aria-label="Email" />
-      <input style={field} type="tel" placeholder="Mobile phone" autoComplete="tel" value={v.phone} onChange={set("phone")} aria-label="Mobile phone" />
-      {err && <div role="alert" style={{ fontSize: 13.5, color: "hsl(0 72% 45%)" }}>{err}</div>}
-      <button type="submit" className="cc-btn cc-btn--lg" style={{ justifyContent: "center" }}>
-        Show me the playbook <Icon.arrowRight size={14} />
-      </button>
-      <p style={{ margin: 0, fontSize: 11.5, lineHeight: 1.5, color: "hsl(var(--muted-foreground))" }}>
+      <div style={{ fontWeight: 650, fontSize: 18, letterSpacing: "-0.01em", padding: "0 12px 4px", color: "#111" }}>Where should we send you?</div>
+      <iframe
+        src={GHL_FORM_URL}
+        id={"inline-" + GHL_FORM_ID}
+        title="Lead Leak Playbook form"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-activation-type="alwaysActivated"
+        data-deactivation-type="neverDeactivate"
+        data-form-name="Lead Leak Playbook (website)"
+        data-height="430"
+        data-layout-iframe-id={"inline-" + GHL_FORM_ID}
+        data-form-id={GHL_FORM_ID}
+        style={{ width: "100%", height: 430, border: "none", borderRadius: 8 }}
+      />
+      <p style={{ margin: "6px 12px 0", fontSize: 11.5, lineHeight: 1.5, color: "#666" }}>
         Free. Opens on this page right away. By submitting, you agree Pierson Digital may contact you by phone, text or email about the playbook and our services, including automated texts. Msg &amp; data rates may apply. Reply STOP to opt out. We never sell your info. Consent is not a condition of purchase. <a href="/privacy" style={{ textDecoration: "underline" }}>Privacy Policy</a>.
       </p>
-    </form>
+    </div>
   );
 }
 
