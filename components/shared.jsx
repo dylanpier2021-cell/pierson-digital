@@ -127,7 +127,7 @@ const HOW_DROPDOWN = {
     { title: "SEO in 60–90 days", desc: "How we get you to page 1.", href: "/how-it-works", icon: "search" },
     { title: "Websites live in 5–7 days", desc: "From kickoff to launch.", href: "/how-it-works", icon: "calendar" },
     { title: "Why one team wins", desc: "SEO, ads, web & CRM together.", href: "/how-it-works", icon: "trending" },
-    { title: "Book a strategy call", desc: "15 min, no pressure.", href: "/book-a-call", icon: "arrowUpRight" },
+    { title: "Free Lead Leak Playbook", desc: "7 leaks, fixes you can do yourself.", href: "/playbook", icon: "arrowUpRight" },
   ],
 };
 
@@ -331,6 +331,8 @@ function Footer() {
       { l: "Pricing", href: "/pricing" },
       { l: "Results", href: "/results" },
       { l: "FAQ", href: "/faq" },
+      { l: "Free playbook", href: "/playbook" },
+      { l: "Free Lead Leak Audit", href: "/audit" },
     ]},
     { h: "Services", links: [
       { l: "SEO", href: "/services#seo" },
@@ -516,7 +518,7 @@ function AuditBar({ active }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  if (active === "book" || active === null || closed || !show) return null;
+  if (active === "book" || active === "playbook" || active === null || closed || !show) return null;
   const close = () => { setClosed(true); try { sessionStorage.setItem("pd-audit-bar", "x"); } catch (e) {} };
   return (
     <div role="complementary" aria-label="Free Lead Leak Audit" style={{

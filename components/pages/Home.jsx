@@ -202,6 +202,18 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Lower-commitment offer for visitors not ready to sit down yet */}
+      <section className="cc-section cc-section--dark" id="free-playbook">
+        <div className="cc-container" style={{ textAlign: "center", maxWidth: 760 }}>
+          <div className="cc-eyebrow cc-eyebrow--muted" style={{ marginBottom: 14 }}>NOT READY TO SIT DOWN YET?</div>
+          <h2 className="cc-h2" style={{ fontSize: "clamp(28px, 3.2vw, 42px)" }}>Start with the free Lead Leak Playbook.</h2>
+          <p className="cc-lede" style={{ margin: "14px auto 26px" }}>
+            The 7 places local businesses lose customers, and the steps to fix each one yourself this week. A 10-minute read.
+          </p>
+          <a href="/playbook" className="cc-btn cc-btn--lg">Get the free playbook <Icon.arrowRight size={14} /></a>
+        </div>
+      </section>
+
       <CTABlock
         title="Find out what your business is leaking. Free."
         sub="One hour with Dylan at our Champaign office. We go through your Google profile, reviews, ads, website, and lead response time, and put a dollar number on the leak. You leave with a scorecard and a 12-month plan either way. At the end we show you what working together looks like, and you decide."
