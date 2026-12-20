@@ -30,7 +30,7 @@ export function LeadHero({ eyebrow, title, sub, ticks, magnet = "playbook", form
             )}
           </div>
           <div id="get-it">
-            <OptInForm magnet={magnet} title={formTitle || "Where should we send it?"} defaultBusinessType={defaultBusinessType} />
+            <OptInForm magnet={magnet} title={formTitle || "Yes, send me the free playbook"} defaultBusinessType={defaultBusinessType} />
           </div>
         </div>
       </div>
@@ -72,12 +72,13 @@ export function FreeCards() {
       <div className="cc-container">
         <div className="pd-head">
           <div className="cc-eyebrow cc-eyebrow--muted">WHAT YOU GET FREE</div>
-          <h2 className="cc-h2">Three free things. Pick one. Keep it.</h2>
+          <h2 className="cc-h2"><span className="pd-hl">Free</span> stuff to grow your business</h2>
+          <p className="cc-lede">A playbook, an audit and a calculator. Pick one. Keep it.</p>
         </div>
         <div className="pd-grid pd-grid--3">
           {cards.map((c) => (
-            <div className="pd-card" key={c.t}>
-              <div className="pd-card__kicker">{c.k}</div>
+            <div className="pd-card pd-card--center" key={c.t}>
+              <div className="pd-tag">It's free</div>
               <h3>{c.t}</h3>
               <p>{c.d}</p>
               <a href={c.href} className="cc-btn" style={{ marginTop: 14 }}>{c.cta} <Icon.arrowRight size={14} /></a>
@@ -103,7 +104,7 @@ export function HowWeWork() {
       <div className="cc-container">
         <div className="pd-head">
           <div className="cc-eyebrow cc-eyebrow--muted">HOW WE WORK</div>
-          <h2 className="cc-h2">Every channel. Full capacity.</h2>
+          <h2 className="cc-h2">Every channel. <span className="pd-hl">Full capacity.</span></h2>
           <p className="cc-lede">Most owners have one channel working and four leaking. We run all five as one system. You answer the phone. We do the rest.</p>
         </div>
         <ol className="pd-grid pd-grid--5" style={{ listStyle: "none", padding: 0, margin: 0 }}>
@@ -115,9 +116,10 @@ export function HowWeWork() {
             </li>
           ))}
         </ol>
-        <p style={{ textAlign: "center", marginTop: 28 }}>
+        <div className="pd-cta-row">
+          <a href="#get-it" className="cc-btn cc-btn--lg">Get the free playbook <Icon.arrowRight size={16} /></a>
           <a href="/how-it-works" className="cc-link">See the full process <Icon.arrowRight size={14} /></a>
-        </p>
+        </div>
       </div>
     </section>
   );
@@ -134,7 +136,7 @@ export function CaseStudies() {
           <div>
             <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CASE STUDY · SHARED WITH PERMISSION</div>
             <h2 className="cc-h2" style={{ fontSize: "clamp(30px, 3.4vw, 48px)" }}>
-              The Gloss Spot: {a.leads} leads in 30 days at {a.cpl} each.
+              The Gloss Spot: <span className="pd-hl">{a.leads} leads</span> in 30 days at {a.cpl} each.
             </h2>
             <p className="cc-lede" style={{ marginTop: 16 }}>
               An auto detailing shop in Champaign, IL. {FILL_IN.glossSpotStartingPoint ? FILL_IN.glossSpotStartingPoint + " " : ""}We built the website, set up local SEO and ran the video ad you see here: the owner on camera, in the shop. {a.spend} in ad spend, {a.period}.
@@ -145,7 +147,8 @@ export function CaseStudies() {
               <div className="gs-stat"><div className="gs-stat__n">{a.spend}</div><div className="gs-stat__l">total ad spend</div></div>
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
-              <a href="/results#the-gloss-spot" className="cc-btn">See the full case study <Icon.arrowRight size={14} /></a>
+              <a href="#get-it" className="cc-btn">I want leads like this <Icon.arrowRight size={14} /></a>
+              <a href="/results#the-gloss-spot" className="cc-btn cc-btn--ghost">See the full case study</a>
             </div>
           </div>
         </div>
@@ -195,6 +198,9 @@ export function ForNotFor({ trade = "home-service or local" }) {
             <h3>It's not for you if</h3>
             <ul className="pd-list pd-no">{no.map((t) => <li key={t}><Icon.x size={17} /><span>{t}</span></li>)}</ul>
           </div>
+        </div>
+        <div className="pd-cta-row">
+          <a href="#get-it" className="cc-btn cc-btn--lg">That's me. Send the playbook <Icon.arrowRight size={16} /></a>
         </div>
       </div>
     </section>
@@ -253,10 +259,10 @@ export function FinalOptIn({ defaultBusinessType }) {
       <div className="cc-container">
         <div className="pd-final">
           <div style={{ display: "grid", gap: 14 }}>
-            <h2 className="cc-h2">Get the free {PB}.</h2>
+            <h2 className="cc-h2">Get the <span className="pd-hl">free</span> {PB}.</h2>
             <p className="cc-lede">Seven leaks. Three fixes each. In your inbox and on your phone in a minute.</p>
           </div>
-          <OptInForm magnet="playbook" title="Where should we send it?" defaultBusinessType={defaultBusinessType} />
+          <OptInForm magnet="playbook" title="Yes, send me the free playbook" defaultBusinessType={defaultBusinessType} />
         </div>
       </div>
     </section>

@@ -5,7 +5,9 @@
 // Variables). Without them a live deploy returns an error instead of silently
 // dropping leads:
 //   GHL_API_TOKEN    a GoHighLevel Private Integration token with contacts.write
-//   GHL_LOCATION_ID  the sub-account (location) id
+//   GHL_LOCATION_ID  optional; defaults to the Pierson Digital sub-account
+// Until the token is set, the form on the page falls back to the embedded
+// GoHighLevel form, so opt-ins still land in the CRM.
 import { NextResponse } from "next/server";
 import { MAGNETS, BUSINESS_TYPES, REVENUE_BANDS } from "@/components/site.config";
 
@@ -13,6 +15,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const GHL = "https://services.leadconnectorhq.com";
+// The "Pierson Digital" sub-account. An id, not a secret; the token is the secret.
+const DEFAULT_LOCATION_ID = "xbWRB6dunUVALzKIgbMB";
 
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -97,10 +101,10 @@ export async function POST(request) {
   ].filter(Boolean).join("\n");
 
   const token = process.env.GHL_API_TOKEN;
-  const locationId = process.env.GHL_LOCATION_ID;
+  const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION_ID;
 
   if (!token || !locationId) {
-    if (process.env.NODE_ENV !== "production") {
+    if (process.env.NODE_ENV !== "production" && !clean(data.forceNotConfigured)) {
       console.log("[lead] GHL not configured. Would send:", { firstName, email, phone, website, tags, note });
       return NextResponse.json({ ok: true, dev: true });
     }

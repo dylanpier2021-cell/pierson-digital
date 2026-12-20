@@ -2,7 +2,7 @@
 // so the only thing to do on the page is the form (or the calendar).
 export default function LandingShell({ children, logoLink = false }) {
   const logo = (
-    <img src="/assets/logo-pd.png" alt="Pierson Digital" width="44" height="44" style={{ width: 44, height: 44, objectFit: "contain" }} />
+    <img src="/assets/logo-pd-new.png" alt="Pierson Digital" width="53" height="48" className="pd-logo__mark" />
   );
   return (
     <>

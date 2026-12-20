@@ -93,7 +93,7 @@ export default function Roofers() {
 
       {/* ── Top bar: logo + one CTA. No nav. ── */}
       <header className="rf-topbar">
-        <img src="/assets/logo-pd.png" alt="Pierson Digital" className="rf-logo" width="40" height="40" />
+        <img src="/assets/logo-pd-new.png" alt="Pierson Digital" className="rf-logo" width="40" height="40" />
         <a className="rf-cta rf-cta--small" href="#rf-book">
           Get My Roofing Plan
         </a>

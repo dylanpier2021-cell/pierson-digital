@@ -30,8 +30,8 @@ export const metadata = {
     "lead generation",
   ],
   icons: {
-    icon: "/assets/favicon.png",
-    apple: "/assets/favicon.png",
+    icon: "/assets/favicon-v2.png",
+    apple: "/assets/favicon-v2.png",
   },
   openGraph: {
     type: "website",
@@ -40,7 +40,7 @@ export const metadata = {
     description:
       "SEO, Google and Meta ads, short-form content, websites and CRM follow-up for home-service and local businesses across the US. Start with the free Lead Leak Playbook.",
     url: "https://piersondigitalmarketing.com",
-    images: ["/assets/favicon.png"],
+    images: ["/assets/favicon-v2.png"],
   },
 };
 
@@ -70,7 +70,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <script

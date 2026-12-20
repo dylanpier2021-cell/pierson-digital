@@ -21,64 +21,14 @@ const GOLD_TEXT = {
 };
 
 function BrandLogo({ compact }) {
-  if (compact) {
-    return (
-      <img
-        src="/assets/logo-pd.png"
-        alt="Pierson Digital logo"
-        width="36"
-        height="36"
-        className="cc-brand__icon"
-        style={{ width: 36, height: 36, objectFit: "contain" }}
-      />
-    );
-  }
+  const mark = (
+    <img src="/assets/logo-pd-new.png" alt="Pierson Digital logo" width="53" height="48" className="pd-logo__mark" />
+  );
+  if (compact) return mark;
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 13 }}>
-      <img
-        src="/assets/logo-pd.png"
-        alt="Pierson Digital logo"
-        width="38"
-        height="38"
-        style={{ width: 38, height: 38, objectFit: "contain" }}
-      />
-      {/* brushed-gold hairline divider */}
-      <span
-        aria-hidden="true"
-        style={{
-          width: 1,
-          height: 32,
-          background: "linear-gradient(180deg, transparent, rgba(201,169,78,0.85) 22%, rgba(201,169,78,0.85) 78%, transparent)",
-        }}
-      />
-      <span style={{ display: "flex", flexDirection: "column", gap: 4, lineHeight: 1 }}>
-        <span
-          style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 700,
-            fontSize: 21,
-            letterSpacing: "0.17em",
-            textTransform: "uppercase",
-            whiteSpace: "nowrap",
-          }}
-        >
-          Pierson Digital
-        </span>
-        <span
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 8,
-            fontWeight: 600,
-            letterSpacing: "0.44em",
-            textTransform: "uppercase",
-            whiteSpace: "nowrap",
-            paddingLeft: "0.12em",
-            ...GOLD_TEXT,
-          }}
-        >
-          Marketing · Web · Growth
-        </span>
-      </span>
+    <span className="pd-logo">
+      {mark}
+      <span className="pd-logo__word">Pierson Digital</span>
     </span>
   );
 }
@@ -270,6 +220,14 @@ function Nav({ active }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
+    <>
+    {active !== "book" && active !== null && (
+      <a href="/playbook" className="pd-announce">
+        <span className="pd-announce__tag">FREE</span>
+        <span><strong>The Lead Leak Playbook is live:</strong> 7 places you're losing customers.</span>
+        <span className="pd-announce__go">Get the playbook free <Icon.arrowRight size={16} /></span>
+      </a>
+    )}
     <nav className="cc-nav" data-scrolled={scrolled ? "true" : "false"}>
       <div className="cc-container cc-nav__inner">
         <a href="/" className="cc-nav__brand cc-brand">
@@ -313,6 +271,7 @@ function Nav({ active }) {
         </div>
       )}
     </nav>
+    </>
   );
 }
 
@@ -527,10 +486,11 @@ function MobileBar({ active }) {
 // Layout wrapper: nav + page + footer + tweaks (accent/dark only — variant is per page)
 const TWEAK_DEFAULTS_SHARED = /*EDITMODE-BEGIN*/{
   "dark": false,
-  "accent": "#2563EB"
+  "accent": "#5A1EE6"
 }/*EDITMODE-END*/;
 
 const ACCENT_PRESETS = {
+  "#5A1EE6": { h: 258, s: 80, l: 51, soft_l: 96 },
   "#2563EB": { h: 217, s: 91, l: 60, soft_l: 96 },
   "#219045": { h: 142, s: 63, l: 35, soft_l: 94 },
   "#0F172A": { h: 222, s: 47, l: 11, soft_l: 96 },
@@ -541,7 +501,7 @@ function Layout({ active, children }) {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS_SHARED);
   useEffectL(() => {
     const root = document.documentElement;
-    const preset = ACCENT_PRESETS[t.accent] || ACCENT_PRESETS["#2563EB"];
+    const preset = ACCENT_PRESETS[t.accent] || ACCENT_PRESETS["#5A1EE6"];
     root.style.setProperty("--accent", `${preset.h} ${preset.s}% ${preset.l}%`);
     root.style.setProperty("--accent-soft", `${preset.h} ${preset.s}% ${preset.soft_l}%`);
     root.style.setProperty("--ring", `${preset.h} ${preset.s}% ${preset.l}%`);
@@ -560,7 +520,7 @@ function Layout({ active, children }) {
           <TweakColor
             label="Accent color"
             value={t.accent}
-            options={["#2563EB", "#219045", "#0F172A", "#059669"]}
+            options={["#5A1EE6", "#2563EB", "#219045", "#0F172A"]}
             onChange={(v) => setTweak("accent", v)}
           />
           <TweakToggle
