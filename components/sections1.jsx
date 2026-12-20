@@ -176,26 +176,26 @@ function Hero({ variant }) {
         <span className="cc-hero-sky__cloud cc-hero-sky__cloud--3" />
       </div>
       <div className="cc-container cc-hero__center">
-        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CHAMPAIGN COUNTY'S DIGITAL MARKETING AGENCY</div>
+        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>DALLAS, TX · CHAMPAIGN, IL · NASHVILLE, TN</div>
         <h1 className="cc-h1">
-          Find where your Champaign County business is leaking{" "}
+          More leads. More booked jobs.{" "}
           <span style={{ position: "relative", whiteSpace: "nowrap" }}>
-            <span style={{ position: "relative", zIndex: 1 }}>customers.</span>
+            <span style={{ position: "relative", zIndex: 1 }}>One team.</span>
             <svg style={{ position: "absolute", left: -4, right: -4, bottom: -4, width: "calc(100% + 8px)", height: 14, zIndex: 0 }} viewBox="0 0 220 14" preserveAspectRatio="none">
               <path d="M2 10 C 60 2, 160 2, 218 8" stroke="hsl(var(--accent))" strokeWidth="3" fill="none" strokeLinecap="round" />
             </svg>
           </span>
         </h1>
         <p className="cc-lede" style={{ maxWidth: 560 }}>
-          Sit down with Dylan in Champaign for a free one-hour Lead Leak Audit. We check your Google profile, reviews, ads, website, and how fast new leads get answered, then put a dollar number on what's leaking. You leave with a scorecard and a 12-month plan. Yours to keep, hire us or not.
+          SEO, Meta Ads, websites, and CRM. Every channel, run at full capacity. Headquartered in Champaign, Illinois, with teams in Dallas and Nashville.
         </p>
 
         <div className="cc-hero__cta" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
           <a href="/audit" className="cc-btn cc-btn--lg">
-            Get My Free Audit <Icon.arrowUpRight size={14} />
+            Get Your Free Marketing Audit <Icon.arrowUpRight size={14} />
           </a>
-          <a href="/results#the-gloss-spot" className="cc-btn cc-btn--ghost cc-btn--lg">
-            See 100 leads in 30 days <Icon.arrowRight size={14} />
+          <a href="/book-a-call" className="cc-btn cc-btn--ghost cc-btn--lg">
+            Book a Free Call <Icon.arrowRight size={14} />
           </a>
         </div>
         <p style={{ margin: "14px 0 0", fontSize: 13.5, color: "hsl(var(--muted-foreground))" }}>
@@ -203,10 +203,10 @@ function Hero({ variant }) {
         </p>
 
         <div className="cc-hero__tags">
-          <span>Free · about 60 minutes</span>
-          <span>In person in Champaign</span>
-          <span>Ranked #1 on Google in Champaign (Oct 2026)</span>
-          <span>Scorecard + 12-month plan</span>
+          <span>3 locations</span>
+          <span>Dallas · Champaign · Nashville</span>
+          <span>Clients nationwide</span>
+          <span>5–7 day launch</span>
         </div>
       </div>
 

@@ -326,7 +326,7 @@ function Footer() {
               <BrandLogo />
             </a>
             <p style={{ fontSize: 14, color: "hsl(var(--muted-foreground))", lineHeight: 1.6, maxWidth: 320, margin: "12px 0 0" }}>
-              Marketing for home-service and local businesses across the US. SEO, Google and Meta ads, short-form content, websites and CRM follow-up, run by one team.
+              Marketing for home-service and local businesses across the US. SEO, Google and Meta ads, short-form content, websites and CRM follow-up, run by one team. Headquartered in Champaign, IL, with teams in Dallas, TX and Nashville, TN.
             </p>
 
             {/* Contact */}
