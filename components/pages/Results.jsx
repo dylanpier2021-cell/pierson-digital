@@ -8,7 +8,7 @@ function ResultsPage() {
       <PageHero
         eyebrow="RESULTS"
         title={<>Real businesses. <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>Real results.</span></>}
-        sub="No vanity metrics. No cherry-picked screenshots. Here's what Pierson Digital is actually doing for businesses in Champaign County and beyond right now."
+        sub="No vanity metrics. No cherry-picked screenshots. Here's what Pierson Digital is actually doing for a real client right now."
         cta="See if we can do this for you"
       />
 
@@ -35,7 +35,7 @@ function ResultsPage() {
       <GlossSpotCaseStudy />
       <PrivateClients />
 
-      <CTABlock title="Want to be the next case study?" sub="Start with a free Lead Leak Audit: about an hour with Dylan in Champaign, your own numbers, and a 12-month plan you keep either way." cta="Get my free audit" href="/audit" />
+      <CTABlock title="Want to be the next case study?" sub="Start with the free Lead Leak Playbook: the 7 places local businesses lose customers, and how to fix each one this week." cta="Get the free playbook" href="/playbook" />
     </Layout>
   );
 }

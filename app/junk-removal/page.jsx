@@ -1,0 +1,32 @@
+import IndustryPage from "@/components/pages/Industry";
+import { INDUSTRY_MAP } from "@/components/industries.data";
+import { FAQS, faqSchema } from "@/components/sectionsLead";
+
+const industry = INDUSTRY_MAP["junk-removal"];
+
+export const metadata = {
+  title: { absolute: industry.title + " | Pierson Digital" },
+  description: industry.description,
+  alternates: { canonical: "/junk-removal" },
+  openGraph: { title: industry.title, description: industry.description, url: "/junk-removal" },
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: industry.title.split(" | ")[0],
+  serviceType: "Digital marketing for " + industry.trade + " businesses",
+  description: industry.description,
+  url: "https://piersondigitalmarketing.com/junk-removal",
+  areaServed: { "@type": "Country", name: "United States" },
+  provider: { "@type": "Organization", name: "Pierson Digital", url: "https://piersondigitalmarketing.com" },
+};
+
+export default function Page() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceSchema, faqSchema(FAQS)]) }} />
+      <IndustryPage industry={industry} />
+    </>
+  );
+}

@@ -1,16 +1,11 @@
-import ClientOnly from "@/components/ClientOnly";
-import Playbook from "@/components/pages/Playbook";
+import { PlaybookLanding } from "@/components/pages/Landing";
 
 export const metadata = {
-  title: "Free Lead Leak Playbook for Champaign County Businesses",
-  description: "Free playbook from Pierson Digital in Champaign, IL: the 7 places local businesses lose customers (missed calls, slow replies, Google profile, reviews, website, follow-up, ads) and how to fix each one this week.",
+  title: "Free Lead Leak Playbook: The 7 Places Local Businesses Lose Customers",
+  description: "Free playbook for home-service and local business owners: the 7 places you lose customers (missed calls, slow replies, Google listing, reviews, website, follow-up, ads) and three fixes for each.",
   alternates: { canonical: "/playbook" },
 };
 
 export default function Page() {
-  return (
-    <ClientOnly>
-      <Playbook />
-    </ClientOnly>
-  );
+  return <PlaybookLanding />;
 }

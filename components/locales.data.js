@@ -27,7 +27,7 @@ export const LOCALES = [
       "Tuscaloosa"
     ],
     "title": "Digital Marketing Agency in Alabama | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Birmingham, Montgomery, Huntsville, Mobile, and Tuscaloosa with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Alabama."
+    "description": "Pierson Digital serves businesses in Birmingham, Montgomery, Huntsville, Mobile, and Tuscaloosa with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Alabama."
   },
   {
     "slug": "alaska",
@@ -42,7 +42,7 @@ export const LOCALES = [
       "Kenai"
     ],
     "title": "Digital Marketing Agency in Alaska | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Anchorage, Fairbanks, Juneau, Sitka, and Kenai with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Alaska."
+    "description": "Pierson Digital serves businesses in Anchorage, Fairbanks, Juneau, Sitka, and Kenai with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Alaska."
   },
   {
     "slug": "arizona",
@@ -57,7 +57,7 @@ export const LOCALES = [
       "Scottsdale"
     ],
     "title": "Digital Marketing Agency in Arizona | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Phoenix, Tucson, Mesa, Chandler, and Scottsdale with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Arizona."
+    "description": "Pierson Digital serves businesses in Phoenix, Tucson, Mesa, Chandler, and Scottsdale with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Arizona."
   },
   {
     "slug": "arkansas",
@@ -72,7 +72,7 @@ export const LOCALES = [
       "Rogers"
     ],
     "title": "Digital Marketing Agency in Arkansas | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Little Rock, Fort Smith, Fayetteville, Springdale, and Rogers with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Arkansas."
+    "description": "Pierson Digital serves businesses in Little Rock, Fort Smith, Fayetteville, Springdale, and Rogers with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Arkansas."
   },
   {
     "slug": "california",
@@ -87,7 +87,7 @@ export const LOCALES = [
       "Sacramento"
     ],
     "title": "Digital Marketing Agency in California | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Los Angeles, San Francisco, San Diego, San Jose, and Sacramento with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in California."
+    "description": "Pierson Digital serves businesses in Los Angeles, San Francisco, San Diego, San Jose, and Sacramento with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in California."
   },
   {
     "slug": "colorado",
@@ -102,7 +102,7 @@ export const LOCALES = [
       "Boulder"
     ],
     "title": "Digital Marketing Agency in Colorado | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Denver, Colorado Springs, Aurora, Fort Collins, and Boulder with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Colorado."
+    "description": "Pierson Digital serves businesses in Denver, Colorado Springs, Aurora, Fort Collins, and Boulder with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Colorado."
   },
   {
     "slug": "connecticut",
@@ -117,7 +117,7 @@ export const LOCALES = [
       "Waterbury"
     ],
     "title": "Digital Marketing Agency in Connecticut | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Hartford, Bridgeport, New Haven, Stamford, and Waterbury with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Connecticut."
+    "description": "Pierson Digital serves businesses in Hartford, Bridgeport, New Haven, Stamford, and Waterbury with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Connecticut."
   },
   {
     "slug": "delaware",
@@ -132,7 +132,7 @@ export const LOCALES = [
       "Smyrna"
     ],
     "title": "Digital Marketing Agency in Delaware | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Wilmington, Dover, Newark, Middletown, and Smyrna with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Delaware."
+    "description": "Pierson Digital serves businesses in Wilmington, Dover, Newark, Middletown, and Smyrna with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Delaware."
   },
   {
     "slug": "florida",
@@ -147,7 +147,7 @@ export const LOCALES = [
       "Fort Lauderdale"
     ],
     "title": "Digital Marketing Agency in Florida | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Miami, Orlando, Tampa, Jacksonville, and Fort Lauderdale with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Florida."
+    "description": "Pierson Digital serves businesses in Miami, Orlando, Tampa, Jacksonville, and Fort Lauderdale with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Florida."
   },
   {
     "slug": "georgia",
@@ -162,7 +162,7 @@ export const LOCALES = [
       "Macon"
     ],
     "title": "Digital Marketing Agency in Georgia | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Atlanta, Augusta, Savannah, Columbus, and Macon with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Georgia."
+    "description": "Pierson Digital serves businesses in Atlanta, Augusta, Savannah, Columbus, and Macon with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Georgia."
   },
   {
     "slug": "hawaii",
@@ -177,7 +177,7 @@ export const LOCALES = [
       "Pearl City"
     ],
     "title": "Digital Marketing Agency in Hawaii | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Honolulu, Hilo, Kailua, Kona, and Pearl City with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Hawaii."
+    "description": "Pierson Digital serves businesses in Honolulu, Hilo, Kailua, Kona, and Pearl City with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Hawaii."
   },
   {
     "slug": "idaho",
@@ -192,7 +192,7 @@ export const LOCALES = [
       "Pocatello"
     ],
     "title": "Digital Marketing Agency in Idaho | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Boise, Meridian, Nampa, Idaho Falls, and Pocatello with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Idaho."
+    "description": "Pierson Digital serves businesses in Boise, Meridian, Nampa, Idaho Falls, and Pocatello with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Idaho."
   },
   {
     "slug": "illinois",
@@ -207,7 +207,7 @@ export const LOCALES = [
       "Rockford"
     ],
     "title": "Digital Marketing Agency in Illinois | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Chicago, Aurora, Naperville, Joliet, and Rockford with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Illinois."
+    "description": "Pierson Digital serves businesses in Chicago, Aurora, Naperville, Joliet, and Rockford with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Illinois."
   },
   {
     "slug": "indiana",
@@ -222,7 +222,7 @@ export const LOCALES = [
       "Carmel"
     ],
     "title": "Digital Marketing Agency in Indiana | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Indianapolis, Fort Wayne, Evansville, South Bend, and Carmel with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Indiana."
+    "description": "Pierson Digital serves businesses in Indianapolis, Fort Wayne, Evansville, South Bend, and Carmel with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Indiana."
   },
   {
     "slug": "iowa",
@@ -237,7 +237,7 @@ export const LOCALES = [
       "Iowa City"
     ],
     "title": "Digital Marketing Agency in Iowa | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Des Moines, Cedar Rapids, Davenport, Sioux City, and Iowa City with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Iowa."
+    "description": "Pierson Digital serves businesses in Des Moines, Cedar Rapids, Davenport, Sioux City, and Iowa City with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Iowa."
   },
   {
     "slug": "kansas",
@@ -252,7 +252,7 @@ export const LOCALES = [
       "Olathe"
     ],
     "title": "Digital Marketing Agency in Kansas | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Wichita, Overland Park, Kansas City, Topeka, and Olathe with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Kansas."
+    "description": "Pierson Digital serves businesses in Wichita, Overland Park, Kansas City, Topeka, and Olathe with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Kansas."
   },
   {
     "slug": "kentucky",
@@ -267,7 +267,7 @@ export const LOCALES = [
       "Covington"
     ],
     "title": "Digital Marketing Agency in Kentucky | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Louisville, Lexington, Bowling Green, Owensboro, and Covington with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Kentucky."
+    "description": "Pierson Digital serves businesses in Louisville, Lexington, Bowling Green, Owensboro, and Covington with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Kentucky."
   },
   {
     "slug": "louisiana",
@@ -282,7 +282,7 @@ export const LOCALES = [
       "Lake Charles"
     ],
     "title": "Digital Marketing Agency in Louisiana | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in New Orleans, Baton Rouge, Shreveport, Lafayette, and Lake Charles with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Louisiana."
+    "description": "Pierson Digital serves businesses in New Orleans, Baton Rouge, Shreveport, Lafayette, and Lake Charles with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Louisiana."
   },
   {
     "slug": "maine",
@@ -297,7 +297,7 @@ export const LOCALES = [
       "Biddeford"
     ],
     "title": "Digital Marketing Agency in Maine | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Portland, Lewiston, Bangor, Auburn, and Biddeford with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Maine."
+    "description": "Pierson Digital serves businesses in Portland, Lewiston, Bangor, Auburn, and Biddeford with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Maine."
   },
   {
     "slug": "maryland",
@@ -312,7 +312,7 @@ export const LOCALES = [
       "Waldorf"
     ],
     "title": "Digital Marketing Agency in Maryland | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Baltimore, Columbia, Germantown, Silver Spring, and Waldorf with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Maryland."
+    "description": "Pierson Digital serves businesses in Baltimore, Columbia, Germantown, Silver Spring, and Waldorf with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Maryland."
   },
   {
     "slug": "massachusetts",
@@ -327,7 +327,7 @@ export const LOCALES = [
       "Lowell"
     ],
     "title": "Digital Marketing Agency in Massachusetts | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Boston, Worcester, Springfield, Cambridge, and Lowell with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Massachusetts."
+    "description": "Pierson Digital serves businesses in Boston, Worcester, Springfield, Cambridge, and Lowell with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Massachusetts."
   },
   {
     "slug": "michigan",
@@ -342,7 +342,7 @@ export const LOCALES = [
       "Ann Arbor"
     ],
     "title": "Digital Marketing Agency in Michigan | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Detroit, Grand Rapids, Warren, Lansing, and Ann Arbor with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Michigan."
+    "description": "Pierson Digital serves businesses in Detroit, Grand Rapids, Warren, Lansing, and Ann Arbor with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Michigan."
   },
   {
     "slug": "minnesota",
@@ -357,7 +357,7 @@ export const LOCALES = [
       "Bloomington"
     ],
     "title": "Digital Marketing Agency in Minnesota | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Minneapolis, Saint Paul, Rochester, Duluth, and Bloomington with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Minnesota."
+    "description": "Pierson Digital serves businesses in Minneapolis, Saint Paul, Rochester, Duluth, and Bloomington with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Minnesota."
   },
   {
     "slug": "mississippi",
@@ -372,7 +372,7 @@ export const LOCALES = [
       "Southaven"
     ],
     "title": "Digital Marketing Agency in Mississippi | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Jackson, Gulfport, Biloxi, Hattiesburg, and Southaven with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Mississippi."
+    "description": "Pierson Digital serves businesses in Jackson, Gulfport, Biloxi, Hattiesburg, and Southaven with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Mississippi."
   },
   {
     "slug": "missouri",
@@ -387,7 +387,7 @@ export const LOCALES = [
       "Independence"
     ],
     "title": "Digital Marketing Agency in Missouri | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Kansas City, St. Louis, Springfield, Columbia, and Independence with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Missouri."
+    "description": "Pierson Digital serves businesses in Kansas City, St. Louis, Springfield, Columbia, and Independence with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Missouri."
   },
   {
     "slug": "montana",
@@ -402,7 +402,7 @@ export const LOCALES = [
       "Butte"
     ],
     "title": "Digital Marketing Agency in Montana | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Billings, Missoula, Great Falls, Bozeman, and Butte with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Montana."
+    "description": "Pierson Digital serves businesses in Billings, Missoula, Great Falls, Bozeman, and Butte with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Montana."
   },
   {
     "slug": "nebraska",
@@ -417,7 +417,7 @@ export const LOCALES = [
       "Kearney"
     ],
     "title": "Digital Marketing Agency in Nebraska | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Omaha, Lincoln, Bellevue, Grand Island, and Kearney with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Nebraska."
+    "description": "Pierson Digital serves businesses in Omaha, Lincoln, Bellevue, Grand Island, and Kearney with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Nebraska."
   },
   {
     "slug": "nevada",
@@ -432,7 +432,7 @@ export const LOCALES = [
       "Sparks"
     ],
     "title": "Digital Marketing Agency in Nevada | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Las Vegas, Henderson, Reno, North Las Vegas, and Sparks with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Nevada."
+    "description": "Pierson Digital serves businesses in Las Vegas, Henderson, Reno, North Las Vegas, and Sparks with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Nevada."
   },
   {
     "slug": "new-hampshire",
@@ -447,7 +447,7 @@ export const LOCALES = [
       "Dover"
     ],
     "title": "Digital Marketing Agency in New Hampshire | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Manchester, Nashua, Concord, Derry, and Dover with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in New Hampshire."
+    "description": "Pierson Digital serves businesses in Manchester, Nashua, Concord, Derry, and Dover with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in New Hampshire."
   },
   {
     "slug": "new-jersey",
@@ -462,7 +462,7 @@ export const LOCALES = [
       "Edison"
     ],
     "title": "Digital Marketing Agency in New Jersey | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Newark, Jersey City, Paterson, Trenton, and Edison with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in New Jersey."
+    "description": "Pierson Digital serves businesses in Newark, Jersey City, Paterson, Trenton, and Edison with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in New Jersey."
   },
   {
     "slug": "new-mexico",
@@ -477,7 +477,7 @@ export const LOCALES = [
       "Roswell"
     ],
     "title": "Digital Marketing Agency in New Mexico | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Albuquerque, Las Cruces, Rio Rancho, Santa Fe, and Roswell with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in New Mexico."
+    "description": "Pierson Digital serves businesses in Albuquerque, Las Cruces, Rio Rancho, Santa Fe, and Roswell with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in New Mexico."
   },
   {
     "slug": "new-york",
@@ -492,7 +492,7 @@ export const LOCALES = [
       "Syracuse"
     ],
     "title": "Digital Marketing Agency in New York | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in New York City, Buffalo, Rochester, Yonkers, and Syracuse with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in New York."
+    "description": "Pierson Digital serves businesses in New York City, Buffalo, Rochester, Yonkers, and Syracuse with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in New York."
   },
   {
     "slug": "north-carolina",
@@ -507,7 +507,7 @@ export const LOCALES = [
       "Winston-Salem"
     ],
     "title": "Digital Marketing Agency in North Carolina | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Charlotte, Raleigh, Greensboro, Durham, and Winston-Salem with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in North Carolina."
+    "description": "Pierson Digital serves businesses in Charlotte, Raleigh, Greensboro, Durham, and Winston-Salem with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in North Carolina."
   },
   {
     "slug": "north-dakota",
@@ -522,7 +522,7 @@ export const LOCALES = [
       "West Fargo"
     ],
     "title": "Digital Marketing Agency in North Dakota | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Fargo, Bismarck, Grand Forks, Minot, and West Fargo with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in North Dakota."
+    "description": "Pierson Digital serves businesses in Fargo, Bismarck, Grand Forks, Minot, and West Fargo with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in North Dakota."
   },
   {
     "slug": "ohio",
@@ -537,7 +537,7 @@ export const LOCALES = [
       "Akron"
     ],
     "title": "Digital Marketing Agency in Ohio | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Columbus, Cleveland, Cincinnati, Toledo, and Akron with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Ohio."
+    "description": "Pierson Digital serves businesses in Columbus, Cleveland, Cincinnati, Toledo, and Akron with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Ohio."
   },
   {
     "slug": "oklahoma",
@@ -552,7 +552,7 @@ export const LOCALES = [
       "Broken Arrow"
     ],
     "title": "Digital Marketing Agency in Oklahoma | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Oklahoma City, Tulsa, Norman, Edmond, and Broken Arrow with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Oklahoma."
+    "description": "Pierson Digital serves businesses in Oklahoma City, Tulsa, Norman, Edmond, and Broken Arrow with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Oklahoma."
   },
   {
     "slug": "oregon",
@@ -567,7 +567,7 @@ export const LOCALES = [
       "Hillsboro"
     ],
     "title": "Digital Marketing Agency in Oregon | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Portland, Eugene, Salem, Gresham, and Hillsboro with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Oregon."
+    "description": "Pierson Digital serves businesses in Portland, Eugene, Salem, Gresham, and Hillsboro with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Oregon."
   },
   {
     "slug": "pennsylvania",
@@ -582,7 +582,7 @@ export const LOCALES = [
       "Reading"
     ],
     "title": "Digital Marketing Agency in Pennsylvania | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Philadelphia, Pittsburgh, Allentown, Erie, and Reading with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Pennsylvania."
+    "description": "Pierson Digital serves businesses in Philadelphia, Pittsburgh, Allentown, Erie, and Reading with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Pennsylvania."
   },
   {
     "slug": "rhode-island",
@@ -597,7 +597,7 @@ export const LOCALES = [
       "East Providence"
     ],
     "title": "Digital Marketing Agency in Rhode Island | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Providence, Cranston, Warwick, Pawtucket, and East Providence with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Rhode Island."
+    "description": "Pierson Digital serves businesses in Providence, Cranston, Warwick, Pawtucket, and East Providence with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Rhode Island."
   },
   {
     "slug": "south-carolina",
@@ -612,7 +612,7 @@ export const LOCALES = [
       "Spartanburg"
     ],
     "title": "Digital Marketing Agency in South Carolina | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Columbia, Charleston, North Charleston, Greenville, and Spartanburg with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in South Carolina."
+    "description": "Pierson Digital serves businesses in Columbia, Charleston, North Charleston, Greenville, and Spartanburg with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in South Carolina."
   },
   {
     "slug": "south-dakota",
@@ -627,7 +627,7 @@ export const LOCALES = [
       "Watertown"
     ],
     "title": "Digital Marketing Agency in South Dakota | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Sioux Falls, Rapid City, Aberdeen, Brookings, and Watertown with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in South Dakota."
+    "description": "Pierson Digital serves businesses in Sioux Falls, Rapid City, Aberdeen, Brookings, and Watertown with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in South Dakota."
   },
   {
     "slug": "tennessee",
@@ -642,7 +642,7 @@ export const LOCALES = [
       "Clarksville"
     ],
     "title": "Digital Marketing Agency in Tennessee | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Nashville, Memphis, Knoxville, Chattanooga, and Clarksville with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Tennessee."
+    "description": "Pierson Digital serves businesses in Nashville, Memphis, Knoxville, Chattanooga, and Clarksville with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Tennessee."
   },
   {
     "slug": "texas",
@@ -657,7 +657,7 @@ export const LOCALES = [
       "Fort Worth"
     ],
     "title": "Digital Marketing Agency in Texas | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Houston, San Antonio, Dallas, Austin, and Fort Worth with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Texas."
+    "description": "Pierson Digital serves businesses in Houston, San Antonio, Dallas, Austin, and Fort Worth with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Texas."
   },
   {
     "slug": "utah",
@@ -672,7 +672,7 @@ export const LOCALES = [
       "Orem"
     ],
     "title": "Digital Marketing Agency in Utah | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Salt Lake City, West Valley City, Provo, Ogden, and Orem with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Utah."
+    "description": "Pierson Digital serves businesses in Salt Lake City, West Valley City, Provo, Ogden, and Orem with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Utah."
   },
   {
     "slug": "vermont",
@@ -687,7 +687,7 @@ export const LOCALES = [
       "Montpelier"
     ],
     "title": "Digital Marketing Agency in Vermont | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Burlington, South Burlington, Rutland, Barre, and Montpelier with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Vermont."
+    "description": "Pierson Digital serves businesses in Burlington, South Burlington, Rutland, Barre, and Montpelier with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Vermont."
   },
   {
     "slug": "virginia",
@@ -702,7 +702,7 @@ export const LOCALES = [
       "Arlington"
     ],
     "title": "Digital Marketing Agency in Virginia | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Virginia Beach, Norfolk, Chesapeake, Richmond, and Arlington with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Virginia."
+    "description": "Pierson Digital serves businesses in Virginia Beach, Norfolk, Chesapeake, Richmond, and Arlington with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Virginia."
   },
   {
     "slug": "washington",
@@ -717,7 +717,7 @@ export const LOCALES = [
       "Bellevue"
     ],
     "title": "Digital Marketing Agency in Washington | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Seattle, Spokane, Tacoma, Vancouver, and Bellevue with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Washington."
+    "description": "Pierson Digital serves businesses in Seattle, Spokane, Tacoma, Vancouver, and Bellevue with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Washington."
   },
   {
     "slug": "west-virginia",
@@ -732,7 +732,7 @@ export const LOCALES = [
       "Wheeling"
     ],
     "title": "Digital Marketing Agency in West Virginia | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Charleston, Huntington, Parkersburg, Morgantown, and Wheeling with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in West Virginia."
+    "description": "Pierson Digital serves businesses in Charleston, Huntington, Parkersburg, Morgantown, and Wheeling with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in West Virginia."
   },
   {
     "slug": "wisconsin",
@@ -747,7 +747,7 @@ export const LOCALES = [
       "Racine"
     ],
     "title": "Digital Marketing Agency in Wisconsin | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Milwaukee, Madison, Green Bay, Kenosha, and Racine with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Wisconsin."
+    "description": "Pierson Digital serves businesses in Milwaukee, Madison, Green Bay, Kenosha, and Racine with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Wisconsin."
   },
   {
     "slug": "wyoming",
@@ -762,7 +762,7 @@ export const LOCALES = [
       "Rock Springs"
     ],
     "title": "Digital Marketing Agency in Wyoming | SEO, Ads & Websites | Pierson Digital",
-    "description": "Pierson Digital serves businesses in Cheyenne, Casper, Laramie, Gillette, and Rock Springs with SEO, Meta Ads, custom websites, and CRM automation. No contracts. Results-driven digital marketing in Wyoming."
+    "description": "Pierson Digital serves businesses in Cheyenne, Casper, Laramie, Gillette, and Rock Springs with SEO, Meta Ads, custom websites, and CRM automation. Results-driven digital marketing in Wyoming."
   }
 ];
 

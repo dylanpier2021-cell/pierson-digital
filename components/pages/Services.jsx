@@ -68,7 +68,7 @@ function ServicesPage() {
       eyebrow: "SEARCH ENGINE OPTIMIZATION",
       price: "Come in for pricing",
       title: "Rank on page 1 — and get a free website while you're at it.",
-      body: "We optimize your site and Google Business Profile to rank for the terms your customers are already searching. Every SEO plan includes a custom, SEO-optimized website — free. Month-to-month, no contract.",
+      body: "We optimize your site and Google Business Profile to rank for the terms your customers are already searching. Every SEO plan includes a custom, SEO-optimized website — free. Available on 3, 6 and 12-month plans.",
       bullets: [
         "Custom SEO-optimized website included — free",
         "On-page & technical SEO",
@@ -83,7 +83,7 @@ function ServicesPage() {
       eyebrow: "META ADS",
       price: "Come in for pricing",
       title: "Facebook & Instagram ads built to convert, not just get clicks.",
-      body: "Precise targeting, tested creative, and full campaign management across Facebook and Instagram — so your ad spend turns into booked leads instead of vanity metrics. Month-to-month, no contract.",
+      body: "Precise targeting, tested creative, and full campaign management across Facebook and Instagram — so your ad spend turns into booked leads instead of vanity metrics. Available on 3, 6 and 12-month plans.",
       bullets: [
         "Facebook & Instagram campaign management",
         "Audience research & targeting",
@@ -114,7 +114,7 @@ function ServicesPage() {
       eyebrow: "CRM & AUTOMATION",
       price: "Come in for pricing",
       title: "Never lose another lead to a missed call.",
-      body: "Missed-call text-back, a 24/7 AI chat widget, Google review automation, and a full CRM in your pocket — the same system trusted by 10,000+ companies.",
+      body: "Missed-call text-back, a 24/7 AI chat widget, Google review automation, and a full CRM in your pocket.",
       bullets: [
         "Missed-call text-back — auto-text every missed call",
         "AI chat widget, 24/7",
@@ -132,7 +132,7 @@ function ServicesPage() {
       <PageHero
         eyebrow="SERVICES"
         title={<>Four services. <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>One growth engine.</span></>}
-        sub="SEO, Meta Ads, custom websites, and CRM — pick the one you need or stack them all. One team, one point of contact, real results for businesses across Champaign County."
+        sub="SEO, Meta Ads, custom websites, and CRM — pick the one you need or stack them all. One team, one point of contact, built for home-service and local businesses across the US."
         cta="Book a free strategy call"
       />
 
@@ -168,7 +168,7 @@ function ServicesPage() {
         </React.Fragment>
       ))}
 
-      <CTABlock title="Want the whole stack?" sub="The Full Growth System bundles SEO, Meta Ads, a custom website, and CRM, and it's our best value. Come see us in person and we'll walk you through pricing. One team, one bill." cta="Come in for pricing" />
+      <CTABlock title="Want the whole stack?" sub="The Full Growth System bundles SEO, Meta Ads, a custom website, and CRM, and it's our best value. Book a call and we'll walk you through pricing. One team, one bill." cta="Book a pricing call" href="/book-a-call" />
     </Layout>
   );
 }

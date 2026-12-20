@@ -37,7 +37,7 @@ function HowItWorksPage() {
               { d: "Day 1", t: "Discovery call", b: "A free 15-minute strategy call. We learn your business and goals, then map which services fit — SEO, Meta Ads, website, CRM, or the full system." },
               { d: "Days 2–5", t: "Build & set up", b: "We design and build your custom, SEO-optimized website, configure your CRM and automations, and prepare your ad campaigns." },
               { d: "Days 5–7", t: "Launch", b: "Your new website goes live — most sites launch within 5–7 business days — and your campaigns and follow-up automations switch on." },
-              { d: "Ongoing", t: "Optimize & grow", b: "We track rankings, ads, and leads and refine every month. SEO results typically show within 60–90 days. No contract — cancel anytime." },
+              { d: "Ongoing", t: "Optimize & grow", b: "We track rankings, ads, and leads and refine every month. SEO results typically show within 60–90 days." },
             ].map((s, i) => (
               <div key={i} className="cc-step">
                 <div className="cc-step__num">{s.d}</div>

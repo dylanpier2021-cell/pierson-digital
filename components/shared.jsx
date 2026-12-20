@@ -4,6 +4,7 @@ import React from "react";
 import { Icon } from "./icons";
 import { TweaksPanel, useTweaks, TweakSection, TweakRadio, TweakToggle, TweakColor } from "./tweaks";
 import { LOCALES } from "./locales.data";
+import OptInPrompt from "./OptInPrompt";
 const { useState: useStateL, useEffect: useEffectL, useRef: useRefL } = React;
 
 // Premium brand lockup — the PD monogram paired with a refined, letter-spaced
@@ -85,21 +86,21 @@ const SERVICES_DROPDOWN = {
   features: [
     {
       title: "SEO",
-      desc: "Page-1 rankings for the terms your customers search — plus a free custom website with every plan.",
+      desc: "Show up when someone nearby searches for what you do. A custom website comes with every SEO plan.",
       href: "/services#seo",
       icon: "search",
       mockKind: "steps",
     },
     {
       title: "CRM & Automation",
-      desc: "Missed-call text-back, AI chat, and Google review automation — trusted by 10,000+ companies.",
+      desc: "Missed-call text-back, follow-up and review requests, all automatic.",
       href: "/services#crm",
       icon: "phoneMissed",
       mockKind: "sms",
     },
   ],
   items: [
-    { title: "Meta Ads", desc: "Facebook & Instagram leads that convert.", href: "/services#meta-ads", icon: "trending" },
+    { title: "Google & Meta Ads", desc: "Paid leads from search, Facebook and Instagram.", href: "/services#meta-ads", icon: "trending" },
     { title: "Custom Websites", desc: "Lead-generating sites, live in 5–7 days.", href: "/services#websites", icon: "globe" },
     { title: "The Full Growth System", desc: "SEO + Ads + Website + CRM, all in one.", href: "/pricing", icon: "bolt" },
     { title: "All services overview", desc: "Every service, side by side.", href: "/services", icon: "arrowRight" },
@@ -110,7 +111,7 @@ const HOW_DROPDOWN = {
   features: [
     {
       title: "Our process, end to end",
-      desc: "From strategy call to live campaigns — see exactly how we get you growing.",
+      desc: "Every channel at full capacity, step by step.",
       href: "/how-it-works",
       icon: "bolt",
       mockKind: "steps",
@@ -127,16 +128,25 @@ const HOW_DROPDOWN = {
     { title: "SEO in 60–90 days", desc: "How we get you to page 1.", href: "/how-it-works", icon: "search" },
     { title: "Websites live in 5–7 days", desc: "From kickoff to launch.", href: "/how-it-works", icon: "calendar" },
     { title: "Why one team wins", desc: "SEO, ads, web & CRM together.", href: "/how-it-works", icon: "trending" },
-    { title: "Free Lead Leak Playbook", desc: "7 leaks, fixes you can do yourself.", href: "/playbook", icon: "arrowUpRight" },
+    { title: "Free marketing audit", desc: "A short video of what we found.", href: "/audit", icon: "arrowUpRight" },
   ],
 };
+
+const INDUSTRIES = [
+  { slug: "cleaning", label: "Cleaning" },
+  { slug: "landscaping", label: "Landscaping" },
+  { slug: "epoxy-flooring", label: "Epoxy & flooring" },
+  { slug: "remodeling", label: "Remodeling" },
+  { slug: "junk-removal", label: "Junk removal" },
+  { slug: "window-cleaning", label: "Window cleaning" },
+  { slug: "auto-detailing", label: "Auto detailing" },
+];
 
 const NAV_LINKS = [
   { label: "Services", href: "/services", key: "services", dropdown: SERVICES_DROPDOWN },
   { label: "How it works", href: "/how-it-works", key: "how-it-works", dropdown: HOW_DROPDOWN },
-  { label: "Champaign County", href: "/champaign", key: "champaign" },
-  { label: "Pricing", href: "/pricing", key: "pricing" },
   { label: "Results", href: "/results", key: "results" },
+  { label: "Pricing", href: "/pricing", key: "pricing" },
   { label: "FAQ", href: "/faq", key: "faq" },
 ];
 
@@ -259,33 +269,29 @@ function Nav({ active }) {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 900;
   return (
     <nav className="cc-nav" data-scrolled={scrolled ? "true" : "false"}>
       <div className="cc-container cc-nav__inner">
         <a href="/" className="cc-nav__brand cc-brand">
-          <BrandLogo compact={isMobile} />
+          <span className="pd-only-desktop"><BrandLogo /></span>
+          <span className="pd-only-mobile"><BrandLogo compact /></span>
         </a>
-        {!isMobile && (
-          <div className="cc-nav__links">
-            {NAV_LINKS.map((l) => (
-              <NavItem key={l.key} link={l} active={active} />
-            ))}
-          </div>
-        )}
+        <div className="cc-nav__links pd-only-desktop">
+          {NAV_LINKS.map((l) => (
+            <NavItem key={l.key} link={l} active={active} />
+          ))}
+        </div>
         <div className="cc-nav__cta">
-          <a href="/audit" className="cc-btn cc-btn--sm">
-            Free Audit <Icon.arrowUpRight size={14} />
+          <a href="/playbook" className="cc-btn cc-btn--blue cc-btn--sm">
+            Get the free playbook
           </a>
-          {isMobile && (
-            <button className="cc-btn cc-btn--ghost cc-btn--sm" style={{ width: 36, height: 36, padding: 0, justifyContent: "center", borderRadius: "50%" }} onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
-              {mobileOpen ? <Icon.x size={16} /> : <Icon.menu size={16} />}
-            </button>
-          )}
+          <button className="cc-btn cc-btn--ghost cc-btn--sm pd-only-mobile pd-flex" style={{ width: 44, height: 44, padding: 0, justifyContent: "center", borderRadius: "50%" }} onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu" aria-expanded={mobileOpen ? "true" : "false"}>
+            {mobileOpen ? <Icon.x size={16} /> : <Icon.menu size={16} />}
+          </button>
         </div>
       </div>
-      {isMobile && mobileOpen && (
-        <div style={{ borderTop: "1px solid hsl(var(--border))", background: "hsl(var(--background))" }}>
+      {mobileOpen && (
+        <div className="pd-only-mobile" style={{ borderTop: "1px solid hsl(var(--border))", background: "hsl(var(--background))" }}>
           <div className="cc-container" style={{ padding: "12px 24px" }}>
             {NAV_LINKS.map((l) => (
               <React.Fragment key={l.key}>
@@ -318,7 +324,7 @@ const CONTACT = {
   phoneLabel: "",
   phoneHref: "",
   email: "hello@piersondigitalmarketing.com",
-  location: "Champaign, IL · Serving all of Champaign County",
+  location: "Based in Champaign, IL · Working with owners across the US",
 };
 // No public social profiles wired yet — add Instagram/Facebook/LinkedIn URLs here to show icons.
 const SOCIALS = [];
@@ -331,16 +337,19 @@ function Footer() {
       { l: "Pricing", href: "/pricing" },
       { l: "Results", href: "/results" },
       { l: "FAQ", href: "/faq" },
-      { l: "Free playbook", href: "/playbook" },
-      { l: "Free Lead Leak Audit", href: "/audit" },
+    ]},
+    { h: "Free stuff", links: [
+      { l: "Lead Leak Playbook", href: "/playbook" },
+      { l: "Free marketing audit", href: "/audit" },
+      { l: "Missed-call calculator", href: "/missed-call-calculator" },
     ]},
     { h: "Services", links: [
       { l: "SEO", href: "/services#seo" },
-      { l: "Meta Ads", href: "/services#meta-ads" },
+      { l: "Google & Meta Ads", href: "/services#meta-ads" },
       { l: "Custom Websites", href: "/services#websites" },
       { l: "CRM & Automation", href: "/services#crm" },
-      { l: "The Full Growth System", href: "/pricing" },
     ]},
+    { h: "Industries", links: INDUSTRIES.map((i) => ({ l: i.label, href: "/" + i.slug })).concat([{ l: "Roofing", href: "/roofers" }]) },
     { h: "Company", links: [
       { l: "Book a call", href: "/book-a-call" },
       { l: "Contact", href: "/book-a-call" },
@@ -358,7 +367,7 @@ function Footer() {
               <BrandLogo />
             </a>
             <p style={{ fontSize: 14, color: "hsl(var(--muted-foreground))", lineHeight: 1.6, maxWidth: 320, margin: "12px 0 0" }}>
-              Champaign, IL digital marketing agency — SEO, Meta Ads, custom websites, and CRM — for businesses across Champaign County. No contracts. Results-focused.
+              Marketing for home-service and local businesses across the US. SEO, Google and Meta ads, short-form content, websites and CRM follow-up, run by one team.
             </p>
 
             {/* Contact */}
@@ -407,14 +416,12 @@ function Footer() {
         {/* Areas we serve — internal links to every localized landing page */}
         <div style={{ borderTop: "1px solid hsl(var(--border))", paddingTop: 24, marginTop: 8 }}>
           <h5 style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", fontWeight: 500 }}>
-            Champaign County
+            Home base
           </h5>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", marginBottom: 22 }}>
-            {["Champaign", "Urbana", "Savoy", "Mahomet", "Rantoul", "St. Joseph", "Tolono", "Fisher", "Thomasboro", "Philo", "Sidney", "Ogden"].map((t) => (
-              <a key={t} href="/champaign" style={{ fontSize: 13, color: "hsl(var(--foreground))", textDecoration: "none", whiteSpace: "nowrap", fontWeight: 500 }}>
-                {t}
-              </a>
-            ))}
+            <a href="/champaign" style={{ fontSize: 13, color: "hsl(var(--foreground))", textDecoration: "none", whiteSpace: "nowrap", fontWeight: 500 }}>
+              Champaign, IL digital marketing
+            </a>
           </div>
           <h5 style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", fontWeight: 500 }}>
             Also serving
@@ -434,7 +441,7 @@ function Footer() {
             <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}>Privacy Policy</a>
             <a href="/terms" style={{ color: "inherit", textDecoration: "none" }}>Terms &amp; Conditions</a>
           </span>
-          <span>PIERSON DIGITAL · CHAMPAIGN COUNTY, IL</span>
+          <span>PIERSON DIGITAL · CHAMPAIGN, IL · SERVING THE US</span>
         </div>
       </div>
     </footer>
@@ -474,7 +481,7 @@ function PageHero({ eyebrow, title, sub, cta, ctaHref = "/book-a-call", children
 }
 
 // Small "in-page CTA" block reused on every subpage
-function CTABlock({ title = "Ready to grow your business online?", sub = "Book a free 15-minute strategy call. We'll review your current digital presence, spot quick wins, and outline exactly what we'd do for your business.", cta = "Book a free strategy call", href = "/book-a-call" }) {
+function CTABlock({ title = "Get the free Lead Leak Playbook.", sub = "The 7 places local businesses lose customers, and how to fix each one this week. A ten-minute read.", cta = "Get the free playbook", href = "/playbook" }) {
   return (
     <section className="cc-section" style={{ padding: "32px 0 96px" }}>
       <div style={{ margin: "0 14px" }}>
@@ -506,40 +513,13 @@ function CTABlock({ title = "Ready to grow your business online?", sub = "Book a
   );
 }
 
-// Site-wide slide-up bar offering the free audit. Shows after some scrolling,
-// can be dismissed for the session, hidden on booking and legal pages.
-function AuditBar({ active }) {
-  const [show, setShow] = useStateL(false);
-  const [closed, setClosed] = useStateL(false);
-  useEffectL(() => {
-    try { if (sessionStorage.getItem("pd-audit-bar") === "x") setClosed(true); } catch (e) {}
-    const onScroll = () => setShow(window.scrollY > 700);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  if (active === "book" || active === "playbook" || active === null || closed || !show) return null;
-  const close = () => { setClosed(true); try { sessionStorage.setItem("pd-audit-bar", "x"); } catch (e) {} };
+// Fixed bottom bar on phones, on every page with the menu (not on the booking
+// page, where the calendar is the one thing to do).
+function MobileBar({ active }) {
+  if (active === "book" || active === null) return null;
   return (
-    <div role="complementary" aria-label="Free Lead Leak Audit" style={{
-      position: "fixed", left: 12, right: 12, bottom: 12, zIndex: 60,
-      display: "flex", justifyContent: "center", pointerEvents: "none",
-    }}>
-      <div style={{
-        pointerEvents: "auto", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", justifyContent: "center",
-        maxWidth: 760, padding: "10px 12px 10px 18px",
-        background: "hsl(var(--card))", border: "1px solid hsl(var(--border-strong))",
-        borderRadius: 18, boxShadow: "0 16px 40px -12px hsl(230 40% 20% / 0.35)",
-      }}>
-        <div style={{ fontSize: 14, lineHeight: 1.35 }}>
-          <strong>Free Lead Leak Audit for Champaign businesses.</strong>{" "}
-          <span style={{ color: "hsl(var(--muted-foreground))" }}>About an hour with Dylan. Keep the plan either way.</span>
-        </div>
-        <a href="/audit" className="cc-btn cc-btn--sm">Get my free audit <Icon.arrowUpRight size={14} /></a>
-        <button onClick={close} aria-label="Close" className="cc-btn cc-btn--ghost cc-btn--sm" style={{ width: 32, height: 32, padding: 0, justifyContent: "center", borderRadius: "50%" }}>
-          <Icon.x size={14} />
-        </button>
-      </div>
+    <div className="pd-mbar pd-only-mobile">
+      <a href="/playbook">Get the free playbook <Icon.arrowRight size={16} /></a>
     </div>
   );
 }
@@ -573,7 +553,8 @@ function Layout({ active, children }) {
       <Nav active={active} />
       <main>{children}</main>
       <Footer />
-      <AuditBar active={active} />
+      <MobileBar active={active} />
+      {active !== "book" && active !== null && <OptInPrompt />}
       <TweaksPanel title="Tweaks">
         <TweakSection label="Look & feel">
           <TweakColor
@@ -593,4 +574,4 @@ function Layout({ active, children }) {
   );
 }
 
-export { Nav, Footer, Layout, PageHero, CTABlock, NAV_LINKS };
+export { Nav, Footer, Layout, PageHero, CTABlock, NAV_LINKS, INDUSTRIES };

@@ -752,10 +752,10 @@ function ReviewStats() {
       <div className="cc-container">
         <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
           {[
-            { n: "10,000+", l: "companies trust our CRM" },
+            { n: "3 · 6 · 12", l: "month plans" },
             { n: "50", l: "states served nationwide" },
             { n: "24/7", l: "AI chat + follow-up" },
-            { n: "1:1", l: "pricing in person" },
+            { n: "1:1", l: "pricing on a call" },
           ].map((s) => (
             <div key={s.l} style={{ textAlign: window.innerWidth < 700 ? "left" : "center", padding: "20px 8px" }}>
               <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.n}</div>

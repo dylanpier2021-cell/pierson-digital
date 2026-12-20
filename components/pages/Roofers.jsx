@@ -32,7 +32,9 @@ const GUIDE_PAGES = "59";
 const GUIDE_FILENAME = "Easier-To-Find-Roofing-Field-Guide.pdf"; // the filename the browser saves it as
 
 // The social-proof stat shown where testimonials used to be.
-const PROOF_STAT = "10,000+";
+// Left empty on purpose: the old "10,000+" figure was not our own number.
+// Put a real, checkable stat here to bring the block back.
+const PROOF_STAT = "";
 const PROOF_LINE = "people have run through our system.";
 
 /* ═══════════════════════════════ END CONFIG ═══════════════════════════════ */
@@ -124,10 +126,12 @@ export default function Roofers() {
       </section>
 
       {/* ── 3. Social proof ── */}
-      <section className="rf-section rf-section--tight rf-section--center">
-        <div className="rf-stat-number">{PROOF_STAT}</div>
-        <p className="rf-stat-line">{PROOF_LINE}</p>
-      </section>
+      {PROOF_STAT && (
+        <section className="rf-section rf-section--tight rf-section--center">
+          <div className="rf-stat-number">{PROOF_STAT}</div>
+          <p className="rf-stat-line">{PROOF_LINE}</p>
+        </section>
+      )}
 
       {/* ── 4. What You Get ── */}
       <section className="rf-section rf-section--tight">

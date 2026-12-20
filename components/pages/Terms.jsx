@@ -2,6 +2,7 @@
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 
 const TERMS_EFFECTIVE = "May 31, 2026";
+const TERMS_UPDATED = "December 20, 2026";
 
 const TERMS_TOC = [
   ["acceptance", "Agreement to these terms"],
@@ -9,6 +10,7 @@ const TERMS_TOC = [
   ["acceptable-use", "Acceptable use of the site"],
   ["intellectual-property", "Intellectual property"],
   ["third-party", "Third-party services & links"],
+  ["text-messages", "Text message terms"],
   ["disclaimers", "Disclaimers"],
   ["liability", "Limitation of liability"],
   ["indemnification", "Indemnification"],
@@ -29,7 +31,7 @@ function TermsPage() {
       <section className="cc-section cc-section--card">
         <div className="cc-container">
           <div className="cc-legal">
-            <p className="cc-legal__meta">Effective date: {TERMS_EFFECTIVE} · Last updated: {TERMS_EFFECTIVE}</p>
+            <p className="cc-legal__meta">Effective date: {TERMS_EFFECTIVE} · Last updated: {TERMS_UPDATED}</p>
 
             <nav className="cc-legal__toc" aria-label="On this page">
               <div className="cc-legal__toc-h">On this page</div>
@@ -95,6 +97,18 @@ function TermsPage() {
                 Our booking form is provided by <strong>GoHighLevel</strong>, a third-party platform, and the Site may contain links to
                 other third-party websites or tools. We don't control those third parties and aren't responsible for their content,
                 products, or practices. Your use of a third-party service is governed by that party's own terms and privacy policy.
+              </p>
+            </section>
+
+            <section id="text-messages">
+              <h2>Text message terms</h2>
+              <p>
+                By submitting a form on this site with your mobile number, you agree to receive calls, texts and emails
+                from Pierson Digital about what you requested and about our services, including texts sent by an
+                automated system. Consent is not a condition of purchase. Message frequency varies. Message and data
+                rates may apply. Reply <strong>STOP</strong> to opt out at any time and <strong>HELP</strong> for help.
+                Carriers are not liable for delayed or undelivered messages. See our <a href="/privacy#text-messages">Privacy Policy</a> for
+                how we handle your number.
               </p>
             </section>
 

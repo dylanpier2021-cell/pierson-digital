@@ -2,11 +2,13 @@
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 
 const PRIVACY_EFFECTIVE = "May 31, 2026";
+const PRIVACY_UPDATED = "December 20, 2026";
 
 const PRIVACY_TOC = [
   ["who-we-are", "Who we are"],
   ["info-we-collect", "Information we collect"],
   ["booking-form", "Our booking form & GoHighLevel"],
+  ["text-messages", "Text messages (SMS)"],
   ["cookies", "Cookies"],
   ["how-we-use", "How we use your information"],
   ["how-we-share", "How we share information"],
@@ -25,13 +27,13 @@ function PrivacyPage() {
       <PageHero
         eyebrow="Legal"
         title={<>Privacy Policy</>}
-        sub="Plain-English version: we only collect what you type into our booking form, we use it to get back to you and schedule a time, and you can ask us to delete it any time."
+        sub="Plain-English version: we only collect what you type into our forms, we use it to send what you asked for and get back to you, and you can ask us to delete it any time."
       />
 
       <section className="cc-section cc-section--card">
         <div className="cc-container">
           <div className="cc-legal">
-            <p className="cc-legal__meta">Effective date: {PRIVACY_EFFECTIVE} · Last updated: {PRIVACY_EFFECTIVE}</p>
+            <p className="cc-legal__meta">Effective date: {PRIVACY_EFFECTIVE} · Last updated: {PRIVACY_UPDATED}</p>
 
             {/* TOC */}
             <nav className="cc-legal__toc" aria-label="On this page">
@@ -89,6 +91,22 @@ function PrivacyPage() {
                 handling of that information is also governed by GoHighLevel's own privacy practices. We encourage you to
                 review GoHighLevel's privacy policy if you'd like more detail on how they operate as our processor.
               </p>
+            </section>
+
+            <section id="text-messages">
+              <h2>Text messages (SMS)</h2>
+              <p>
+                When you submit a form on this site (for the Lead Leak Playbook, the free marketing audit, the
+                missed-call calculator, or a booking), you give us your mobile number and agree that Pierson Digital
+                may call, text and email you about what you asked for and about our services. Some texts are sent by
+                an automated system. Consent is not a condition of buying anything.
+              </p>
+              <ul>
+                <li>Message frequency varies. Message and data rates may apply.</li>
+                <li>Reply <strong>STOP</strong> to any text to opt out. Reply <strong>HELP</strong> for help, or email <a href="mailto:hello@piersondigitalmarketing.com">hello@piersondigitalmarketing.com</a>.</li>
+                <li>We do not sell or share your mobile number or your text-message consent with third parties or affiliates for their marketing.</li>
+                <li>Mobile carriers are not liable for delayed or undelivered messages.</li>
+              </ul>
             </section>
 
             <section id="cookies">

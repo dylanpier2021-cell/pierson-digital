@@ -243,7 +243,6 @@ function Testimonials() {
               From contractors to law firms to local shops, businesses in Champaign County and beyond trust Pierson Digital to grow their traffic, leads, and revenue online.
             </p>
             <div style={{ display: "flex", gap: 24, marginTop: 8, flexWrap: "wrap" }}>
-              <Stat n="10,000+" l="companies" />
               <Stat n="C-U" l="home base" />
               <Stat n="5–7 day" l="site launch" />
             </div>
@@ -322,7 +321,7 @@ function Offer() {
                   "AI chat widget 24/7",
                   "Google review automation",
                   "Full CRM on your phone",
-                  "No contract — cancel anytime",
+                  "3, 6 and 12-month plans",
                 ].map((item) => (
                   <div key={item} style={{ display: "flex", alignItems: "center", gap: 12, padding: "6px 0", fontSize: 15, color: "hsla(0,0%,100%,0.92)" }}>
                     <span style={{ width: 20, height: 20, borderRadius: "50%", background: "hsla(0,0%,100%,0.1)", display: "grid", placeItems: "center", flexShrink: 0 }}>
@@ -343,11 +342,11 @@ function Offer() {
 // ===== FAQ =====
 function FAQ() {
   const items = [
-    { q: "How much does it cost?", a: "We go over pricing in person, because every business needs something a little different. Come in, tell us about your business, and we'll put together a plan and a price that fits. Everything is month-to-month with no contracts." },
+    { q: "How much does it cost?", a: "We go over pricing on a call, because every business needs something a little different. Tell us about your business and we'll put together a plan and a price that fits. We work on 3, 6 and 12-month plans." },
     { q: "How long until I see SEO results?", a: "SEO typically starts showing movement in 60–90 days. Several of our clients reach page-1 rankings within 90 days. Your Meta Ads and CRM start generating leads much faster while SEO builds." },
     { q: "How fast can my website go live?", a: "Most custom websites are live in 5–7 days. Every site is SEO-optimized, mobile-first, and built to generate leads — hosting and maintenance included." },
-    { q: "Am I locked into a contract?", a: "No. Everything is month-to-month. No contracts, cancel anytime. You get a dedicated account manager and we earn your business every month." },
-    { q: "What's included in CRM & Automation?", a: "Missed-call text-back, an AI chat widget that answers 24/7, Google review automation, pipeline management, and your full CRM on your phone. Over 10,000 companies trust our CRM." },
+    { q: "How long is the commitment?", a: "We work on 3, 6 and 12-month plans. Marketing takes a few months to compound, so we plan for that from day one. You get a dedicated account manager." },
+    { q: "What's included in CRM & Automation?", a: "Missed-call text-back, an AI chat widget that answers 24/7, Google review automation, pipeline management, and your full CRM on your phone." },
     { q: "Do you work with businesses in my area?", a: "If you're in Champaign County, absolutely. We're based in Champaign and serve Champaign, Urbana, Savoy, Mahomet, Rantoul, and every town in between. We also work with businesses in other states." },
   ];
   const [open, setOpen] = useState3(0);
@@ -435,7 +434,7 @@ function Footer() {
               <span>Pierson Digital</span>
             </div>
             <p style={{ fontSize: 14, color: "hsl(var(--muted-foreground))", lineHeight: 1.6, maxWidth: 280, margin: 0 }}>
-              Full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — headquartered in Champaign, IL and serving all of Champaign County. No contracts. Results-focused.
+              Full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — based in Champaign, IL and working with owners across the US.
             </p>
           </div>
           {cols.map((c) => (

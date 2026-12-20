@@ -96,7 +96,7 @@ function WorkforceSection() {
             <div className="cc-stack-md" style={{ marginTop: 8 }}>
               <NumberedItem n="1" title="One team, every channel" body="SEO, Meta Ads, custom web design, and CRM automation — specialists in each, coordinated as one." />
               <NumberedItem n="2" title="Real results, tracked" body="Monthly rankings reports, weekly ad performance, and live lead tracking. You always see exactly what's working." />
-              <NumberedItem n="3" title="No contracts, ever" body="Month-to-month with a dedicated account manager. Cancel anytime — we earn your business every single month." />
+              <NumberedItem n="3" title="Clear plan lengths" body="3, 6 and 12-month plans with a dedicated account manager. Marketing compounds, so we plan for it." />
             </div>
             <div style={{ marginTop: 8 }}>
               <a href="/review-engine" className="cc-btn cc-btn--ghost">Watch the review flow <Icon.arrowRight size={14} /></a>

@@ -4,7 +4,7 @@ import { PHOTOS, ALL_TOWNS, CHAMPAIGN_FAQ } from "@/components/champaign.data";
 
 const TITLE = "Digital Marketing Agency in Champaign, IL | Champaign County SEO, Ads & Websites | Pierson Digital";
 const DESCRIPTION =
-  "Champaign-based digital marketing agency serving Champaign, Urbana, Savoy, Mahomet, Rantoul, and all of Champaign County. Local SEO, Meta Ads, custom websites, and CRM automation. No contracts.";
+  "Champaign-based digital marketing agency serving Champaign, Urbana, Savoy, Mahomet, Rantoul, and all of Champaign County. Local SEO, Meta Ads, custom websites, and CRM automation.";
 
 export const metadata = {
   title: { absolute: TITLE },

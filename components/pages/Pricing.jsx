@@ -17,7 +17,7 @@ const BUNDLE_FEATURES = [
   "Google review automation",
   "Full CRM on your phone",
   "Dedicated account manager",
-  "No contract — cancel anytime",
+  "3, 6 and 12-month plans",
 ];
 
 const SERVICES = [
@@ -33,7 +33,6 @@ const SERVICES = [
       "Monthly content strategy",
       "Backlink building",
       "Monthly rankings report",
-      "No contract",
     ],
   },
   {
@@ -46,7 +45,6 @@ const SERVICES = [
       "Ad creative & copywriting",
       "A/B testing",
       "Weekly performance reports",
-      "No contract",
     ],
   },
   {
@@ -73,7 +71,6 @@ const SERVICES = [
       "Google review automation",
       "Full CRM on your phone",
       "Pipeline management",
-      "10,000+ companies trust us",
     ],
   },
 ];
@@ -118,7 +115,7 @@ function BundleCard() {
           The Full Growth System
         </h3>
         <div style={{ fontSize: 16, color: "hsla(0,0%,100%,0.75)", marginTop: 12, lineHeight: 1.5, maxWidth: 380 }}>
-          Our best value. Come in and we'll walk you through pricing in person, built around your business.
+          Our best value. Book a call and we'll walk you through pricing, built around your business.
         </div>
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: "hsl(var(--accent))", marginTop: 10, fontWeight: 600 }}>
           SEO + Meta Ads + Website + CRM
@@ -171,7 +168,7 @@ function ServiceCard({ name, note, features, cta, href }) {
           {name}
         </div>
         <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 800, letterSpacing: "-0.01em", lineHeight: 1.1 }}>
-          Pricing in person
+          Pricing on a call
         </div>
         {note && (
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.04em", textTransform: "uppercase", color: "hsl(var(--accent))", marginTop: 8, fontWeight: 600 }}>{note}</div>
@@ -210,8 +207,8 @@ function PricingPage() {
     <Layout active="pricing">
       <PageHero
         eyebrow="PRICING"
-        title={<>Let's talk pricing. <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>In person.</span></>}
-        sub="Every business is different, so we go over pricing face to face. Come in, tell us about your business, and we'll build a plan that fits. Every plan is month-to-month with no long-term contracts."
+        title={<>Let's talk pricing. <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>On a call.</span></>}
+        sub="Every business is different, so we go over pricing on a call. Tell us about your business and we'll build a plan that fits. We work on 3, 6 and 12-month plans."
       />
 
       {/* Featured bundle */}
@@ -248,7 +245,7 @@ function PricingPage() {
             textTransform: "uppercase",
             color: "hsl(var(--muted-foreground))",
           }}>
-            Month-to-month · No long-term contracts · Cancel anytime
+            3, 6 and 12-month plans
           </p>
         </div>
       </section>
@@ -260,7 +257,7 @@ function PricingPage() {
             {[
               { i: <Icon.sparkles size={22} />, t: "One full-service team", b: "SEO, paid ads, web design, and automation specialists — all under one roof, one point of contact, one bill." },
               { i: <Icon.bolt size={22} />, t: "Live in days, not months", b: "Most clients are live within 5–7 business days. We move fast because every day offline is revenue lost." },
-              { i: <Icon.refresh size={22} />, t: "No contracts. Ever.", b: "Every plan is month-to-month. We keep clients by producing results, not by locking them in." },
+              { i: <Icon.refresh size={22} />, t: "Plans built to compound", b: "Pick 3, 6 or 12 months. Marketing takes time to build, so we plan the work across the whole term." },
             ].map((g) => (
               <div key={g.t} style={{
                 padding: 28,
@@ -280,7 +277,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <CTABlock title="Come in and let's talk pricing." sub="Set up a time to meet with us in person. We'll look at your business and tell you exactly what makes sense, and what it costs, even if it's just one service." cta="Schedule an in-person visit" />
+      <CTABlock title="Let's talk pricing." sub="Book a call. We'll look at your business and tell you exactly what makes sense, and what it costs, even if it's just one service." cta="Book a pricing call" href="/book-a-call" />
     </Layout>
   );
 }

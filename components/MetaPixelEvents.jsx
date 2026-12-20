@@ -31,7 +31,9 @@ function payloadOf(data) {
   return {};
 }
 
-export default function MetaPixelEvents() {
+// `event` defaults to "Lead" (the /book-a-call behaviour). Thank-you pages pass
+// "Schedule", because the opt-in on the page before already fired "Lead".
+export default function MetaPixelEvents({ event = "Lead", contentCategory = "book-a-call" }) {
   useEffect(() => {
     let fired = false;
     const debug = new URLSearchParams(window.location.search).has("pixeldebug");
@@ -53,21 +55,21 @@ export default function MetaPixelEvents() {
       if (typeof window.fbq === "function") {
         window.fbq(
           "track",
-          "Lead",
+          event,
           {
             content_name: "Strategy Call Booking",
-            content_category: "book-a-call",
+            content_category: contentCategory,
           },
           { eventID }
         );
       }
 
-      if (debug) console.log("[pixel] Lead fired:", eventID, details);
+      if (debug) console.log("[pixel] " + event + " fired:", eventID, details);
     }
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, []);
+  }, [event, contentCategory]);
 
   return null;
 }

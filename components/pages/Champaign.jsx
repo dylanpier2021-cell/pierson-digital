@@ -55,7 +55,7 @@ const STEPS = [
   { t: "Free strategy call", d: "15 minutes on the phone or video. Tell us what you sell and which towns you serve." },
   { t: "Local market audit", d: "We search for you the way a Champaign County customer would, then show you where competitors are winning." },
   { t: "Build & launch", d: "Website live in 5–7 days. Google Business Profile, ads, and CRM set up alongside it." },
-  { t: "Grow every month", d: "Monthly rankings and lead reports in plain English. No contracts, so we earn it every month." },
+  { t: "Grow every month", d: "Monthly rankings and lead reports in plain English. Clear plan lengths: 3, 6 or 12 months." },
 ];
 
 function ServiceCard({ icon, title, desc, price, href }) {
@@ -98,7 +98,7 @@ function ChampaignPage() {
           <h1>Get found by Champaign County customers.</h1>
           <p className="cu-hero__lede">
             Pierson Digital is a Champaign-based marketing agency. We help local businesses in Champaign, Urbana, Savoy, Mahomet, Rantoul,
-            and the rest of the county rank on Google, run Meta Ads that bring in leads, and follow up on every call. No contracts.
+            and the rest of the county rank on Google, run Meta Ads that bring in leads, and follow up on every call.
           </p>
           <div className="cu-hero__cta">
             <a href="/book-a-call" className="cc-btn cc-btn--lg">Book a free strategy call <Icon.arrowUpRight size={14} /></a>
@@ -128,7 +128,7 @@ function ChampaignPage() {
               <ul className="cu-list">
                 <li><span className="cu-list__icon"><Icon.mapPin size={15} /></span><span><strong>Local first.</strong> Champaign County businesses are our focus. Your campaigns are built by people who drive these streets.</span></li>
                 <li><span className="cu-list__icon"><Icon.user size={15} /></span><span><strong>One point of contact.</strong> SEO, ads, website, and CRM run by one team, billed once.</span></li>
-                <li><span className="cu-list__icon"><Icon.shield size={15} /></span><span><strong>No long-term contracts.</strong> Month-to-month, so you stay because it's working.</span></li>
+                <li><span className="cu-list__icon"><Icon.shield size={15} /></span><span><strong>Clear plan lengths.</strong> 3, 6 or 12 months, with a monthly report in plain English.</span></li>
               </ul>
             </div>
           </div>

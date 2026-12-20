@@ -4,24 +4,8 @@
 // All other clients stay anonymous: industry + area only, never names or numbers.
 import { Icon } from "@/components/icons";
 
-const GS = "/assets/work/gloss-spot";
-
-export const GLOSS_SPOT = {
-  name: "The Gloss Spot",
-  url: "https://www.theglossspotil.com",
-  trade: "Auto detailing, ceramic coating & PPF",
-  location: "Champaign, IL",
-  ads: {
-    period: "Aug 10 – Sep 8, 2026",
-    campaign: "Car Detailing (broad, $25/day)",
-    leads: "100",
-    cpl: "$6.01",
-    spend: "$601",
-    impressions: "47,110",
-    reach: "21,964",
-  },
-  seoTowns: ["Urbana", "Savoy", "Mahomet", "St. Joseph", "Tolono", "Thomasboro", "Rantoul", "Philo"],
-};
+import { GS, GLOSS_SPOT } from "@/components/glossSpot.data";
+export { GLOSS_SPOT };
 
 // Real past clients, anonymized on purpose.
 const PRIVATE_CLIENTS = [

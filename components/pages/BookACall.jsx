@@ -133,7 +133,6 @@ function BookACallPage() {
               <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
                 {[
                   { n: "15 min", l: "free strategy call" },
-                  { n: "10,000+", l: "companies on our CRM" },
                   { n: "50", l: "states served" },
                 ].map((s) => (
                   <div key={s.l}>
