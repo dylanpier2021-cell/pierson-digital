@@ -1,6 +1,6 @@
 // Homepage. Server-rendered: every section is real HTML before any script runs.
 import { Layout } from "@/components/shared";
-import { LeadHero, ProofBar, FreeCards, HowWeWork, CaseStudies, ForNotFor, Guarantee, FaqSection, FinalOptIn } from "@/components/sectionsLead";
+import { LeadHero, ProofBar, FreeCards, HowWeWork, CaseStudies, ForNotFor, Locations, Guarantee, FaqSection, FinalOptIn } from "@/components/sectionsLead";
 import { FILL_IN, MAGNETS } from "@/components/site.config";
 
 export default function HomePage() {
@@ -17,6 +17,7 @@ export default function HomePage() {
       <HowWeWork />
       <CaseStudies />
       <ForNotFor />
+      <Locations />
       <Guarantee />
       <FaqSection />
       <FinalOptIn />

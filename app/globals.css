@@ -2185,3 +2185,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .cc-nav__brand span span.pd-logo { display: inline-flex !important; }
 .cc-nav__brand span span.pd-logo__word { display: inline !important; }
 @media (max-width: 899px) { .cc-section--hero { padding-top: 36px !important; } }
+.pd-loc { text-decoration: none; color: inherit; gap: 6px; }
+.pd-loc:hover { border-color: var(--pd-blue); }
+.pd-loc__tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pd-blue); }
+.pd-loc__st { font-size: 14px; font-weight: 600; color: hsl(var(--muted-foreground)); margin-bottom: 6px; }
+.pd-loc .cc-link { margin-top: 10px; }

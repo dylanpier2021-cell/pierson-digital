@@ -50,8 +50,8 @@ export const MAGNETS = {
     key: "audit",
     name: "Free Marketing Audit",
     tag: "magnet: free-marketing-audit",
-    path: "/audit",
-    thanks: "/audit/thanks",
+    path: "/marketing-audit",
+    thanks: "/marketing-audit/thanks",
     cta: "Send me my audit",
   },
   calculator: {

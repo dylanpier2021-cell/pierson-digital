@@ -64,7 +64,7 @@ export function ProofBar() {
 export function FreeCards() {
   const cards = [
     { k: "Free playbook", t: "The " + PB, d: "The 7 places local businesses lose customers. Three fixes for each. Do it yourself this week.", href: "/playbook", cta: "Get the playbook" },
-    { k: "Free audit", t: "A marketing audit, on video", d: "We go through your Google listing, website, ads and reviews, then send you a short video of what we found. You keep it either way.", href: "/audit", cta: "Get my audit" },
+    { k: "Free audit", t: "A marketing audit, on video", d: "We go through your Google listing, website, ads and reviews, then send you a short video of what we found. You keep it either way.", href: "/marketing-audit", cta: "Get my audit" },
     { k: "Free calculator", t: "The missed-call calculator", d: "Type in your missed calls and your average job. See what voicemail is costing you a month.", href: "/missed-call-calculator", cta: "Run my numbers" },
   ];
   return (
@@ -275,4 +275,35 @@ export function faqSchema(items) {
     "@type": "FAQPage",
     mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
+}
+
+// Three locations. Wording carried over from the previous homepage.
+export function Locations() {
+  const locs = [
+    { city: "Champaign", st: "Illinois", tag: "Headquarters", d: "Where we started and where we still sit down with local owners in person.", href: "/champaign", link: "Champaign County" },
+    { city: "Dallas", st: "Texas", tag: "Team", d: "Our Texas team, working with service businesses across Dallas–Fort Worth and the state.", href: "/texas", link: "Texas" },
+    { city: "Nashville", st: "Tennessee", tag: "Team", d: "Our Tennessee team, working with service businesses across Middle Tennessee and the state.", href: "/tennessee", link: "Tennessee" },
+  ];
+  return (
+    <section className="cc-section cc-section--card" id="locations">
+      <div className="cc-container">
+        <div className="pd-head">
+          <div className="cc-eyebrow">THREE LOCATIONS. ONE TEAM.</div>
+          <h2 className="cc-h2">Dallas. Champaign. <span className="pd-hl">Nashville.</span></h2>
+          <p className="cc-lede">Big enough to run every channel at full capacity. Small enough that you still know us by name. We keep it personal and fun, and we take the work seriously.</p>
+        </div>
+        <div className="pd-grid pd-grid--3">
+          {locs.map((l) => (
+            <a key={l.city} href={l.href} className="pd-card pd-loc">
+              <span className="pd-loc__tag"><Icon.mapPin size={15} /> {l.tag}</span>
+              <h3>{l.city}</h3>
+              <span className="pd-loc__st">{l.st}</span>
+              <p>{l.d}</p>
+              <span className="cc-link">Marketing in {l.link} <Icon.arrowRight size={14} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

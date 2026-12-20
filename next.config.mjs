@@ -10,12 +10,9 @@ const nextConfig = {
       { source: "/crm", destination: "/services#crm", permanent: true },
       // Roofing funnel — both URLs work in ads.
       { source: "/roofer", destination: "/roofers", permanent: true },
-      // The old in-person audit funnel lived at /audit as a static file. /audit is
-      // now the video-audit landing page; the old funnel is kept at /audit/in-person.html.
-      { source: "/audit/index.html", destination: "/audit", permanent: true },
       // Short, sayable aliases for ads and videos.
       { source: "/free-playbook", destination: "/playbook", permanent: true },
-      { source: "/free-audit", destination: "/audit", permanent: true },
+      { source: "/free-audit", destination: "/marketing-audit", permanent: true },
       { source: "/calculator", destination: "/missed-call-calculator", permanent: true },
       { source: "/epoxy", destination: "/epoxy-flooring", permanent: true },
       { source: "/flooring", destination: "/epoxy-flooring", permanent: true },
@@ -23,6 +20,12 @@ const nextConfig = {
       { source: "/cleaners", destination: "/cleaning", permanent: true },
       { source: "/landscapers", destination: "/landscaping", permanent: true },
       { source: "/remodelers", destination: "/remodeling", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      // The audit video funnel is a standalone static page at public/audit/index.html.
+      { source: "/audit", destination: "/audit/index.html" },
     ];
   },
 };
