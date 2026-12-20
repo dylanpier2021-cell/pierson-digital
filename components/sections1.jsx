@@ -178,24 +178,24 @@ function Hero({ variant }) {
       <div className="cc-container cc-hero__center">
         <div className="cc-eyebrow" style={{ marginBottom: 14 }}>DALLAS, TX · CHAMPAIGN, IL · NASHVILLE, TN</div>
         <h1 className="cc-h1">
-          Grow your business{" "}
+          More leads. More booked jobs.{" "}
           <span style={{ position: "relative", whiteSpace: "nowrap" }}>
-            <span style={{ position: "relative", zIndex: 1 }}>online.</span>
+            <span style={{ position: "relative", zIndex: 1 }}>One team.</span>
             <svg style={{ position: "absolute", left: -4, right: -4, bottom: -4, width: "calc(100% + 8px)", height: 14, zIndex: 0 }} viewBox="0 0 220 14" preserveAspectRatio="none">
               <path d="M2 10 C 60 2, 160 2, 218 8" stroke="hsl(var(--accent))" strokeWidth="3" fill="none" strokeLinecap="round" />
             </svg>
           </span>
         </h1>
         <p className="cc-lede" style={{ maxWidth: 560 }}>
-          SEO, Meta Ads, custom websites, and CRM, every channel run at full capacity by one team. Headquartered in Champaign, Illinois, with teams in Dallas and Nashville, working with businesses nationwide.
+          SEO, Meta Ads, websites, and CRM. Every channel, run at full capacity. Headquartered in Champaign, Illinois, with teams in Dallas and Nashville.
         </p>
 
         <div className="cc-hero__cta" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-          <a href="/book-a-call" className="cc-btn cc-btn--lg">
-            Book a Free Call <Icon.arrowUpRight size={14} />
+          <a href="/audit" className="cc-btn cc-btn--lg">
+            Get Your Free Marketing Audit <Icon.arrowUpRight size={14} />
           </a>
-          <a href="/audit" className="cc-btn cc-btn--ghost cc-btn--lg">
-            Get a Free Marketing Audit <Icon.arrowRight size={14} />
+          <a href="/book-a-call" className="cc-btn cc-btn--ghost cc-btn--lg">
+            Book a Free Call <Icon.arrowRight size={14} />
           </a>
         </div>
 
