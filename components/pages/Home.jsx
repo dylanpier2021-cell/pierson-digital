@@ -33,10 +33,48 @@ function ServiceTeaser({ icon, title, body, href }) {
   );
 }
 
+function LocationsBand() {
+  const locs = [
+    { city: "Champaign", st: "Illinois", tag: "Headquarters", d: "Where we started and where we still sit down with local owners in person.", href: "/champaign", link: "Champaign County" },
+    { city: "Dallas", st: "Texas", tag: "Team", d: "Our Texas team, working with service businesses across Dallas–Fort Worth and the state.", href: "/texas", link: "Texas" },
+    { city: "Nashville", st: "Tennessee", tag: "Team", d: "Our Tennessee team, working with service businesses across Middle Tennessee and the state.", href: "/tennessee", link: "Tennessee" },
+  ];
+  return (
+    <section className="cc-section cc-section--card" id="locations">
+      <div className="cc-container">
+        <div style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 40px" }}>
+          <div className="cc-eyebrow cc-eyebrow--muted" style={{ marginBottom: 16 }}>THREE LOCATIONS. ONE TEAM.</div>
+          <h2 className="cc-h2" style={{ marginBottom: 16 }}>Dallas. Champaign. Nashville.</h2>
+          <p className="cc-lede" style={{ margin: "0 auto" }}>
+            Big enough to run every channel at full capacity. Small enough that you still know us by name. We keep it personal and fun, and we take the work seriously.
+          </p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "repeat(3, 1fr)", gap: 16 }}>
+          {locs.map((l) => (
+            <a key={l.city} href={l.href} style={{ display: "block", padding: 28, background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 16, textDecoration: "none", color: "inherit" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+                <span style={{ width: 40, height: 40, borderRadius: 10, background: "hsl(var(--accent-soft))", color: "hsl(var(--accent))", display: "grid", placeItems: "center" }}><Icon.mapPin size={18} /></span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))" }}>{l.tag}</span>
+              </div>
+              <div style={{ fontWeight: 700, fontSize: 24, letterSpacing: "-0.02em" }}>{l.city}</div>
+              <div style={{ fontSize: 14, color: "hsl(var(--muted-foreground))", marginBottom: 10 }}>{l.st}</div>
+              <p style={{ margin: "0 0 14px", fontSize: 14.5, lineHeight: 1.55, color: "hsl(var(--muted-foreground))" }}>{l.d}</p>
+              <span className="cc-link">Marketing in {l.link} <Icon.arrowRight size={14} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HomePage() {
   return (
     <Layout active="home">
       <Sections1.Hero variant="A" />
+
+      {/* Three locations: Dallas, Champaign, Nashville */}
+      <LocationsBand />
 
       {/* Champaign County — photo band + towns, links to /champaign */}
       <HomeChampaignSection />
@@ -157,7 +195,7 @@ function HomePage() {
               { n: "10,000+", l: "companies on our CRM" },
               { n: "25+", l: "Champaign County towns" },
               { n: "5–7d", l: "to launch a site" },
-              { n: "1:1", l: "pricing in person" },
+              { n: "3", l: "locations: Dallas · Champaign · Nashville" },
             ].map((s) => (
               <div key={s.l} style={{ textAlign: "center", padding: "16px 8px" }}>
                 <div style={{ fontSize: 48, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.n}</div>
@@ -195,7 +233,7 @@ function HomePage() {
                 We get you found with SEO and paid ads, convert visitors with a high-performing website, and make sure no lead slips through with CRM automation — missed-call text-back, 24/7 AI chat, and review automation trusted by 10,000+ companies. One point of contact, one bill, no long-term contracts.
               </p>
               <p style={{ margin: 0 }}>
-                Headquartered in <strong style={{ color: "hsl(var(--foreground))" }}>Champaign, Illinois</strong>, serving Champaign, Urbana, Savoy, Mahomet, Rantoul, and every community in <a href="/champaign" style={{ color: "hsl(var(--accent))" }}>Champaign County</a>, plus clients in other states.
+                Headquartered in <strong style={{ color: "hsl(var(--foreground))" }}>Champaign, Illinois</strong>, with teams in <strong style={{ color: "hsl(var(--foreground))" }}>Dallas</strong> and <strong style={{ color: "hsl(var(--foreground))" }}>Nashville</strong>, serving businesses nationwide and, at home, Champaign, Urbana, Savoy, Mahomet, Rantoul, and every community in <a href="/champaign" style={{ color: "hsl(var(--accent))" }}>Champaign County</a>, plus clients in other states.
               </p>
             </div>
           </div>
@@ -203,7 +241,7 @@ function HomePage() {
       </section>
 
       <CTABlock
-        title="Ready to grow your Champaign County business?"
+        title="Ready to grow your business?"
         sub="Book a free 15-minute strategy call. We'll review how you show up in local searches, spot quick wins, and outline exactly what we'd do for your business."
       />
       <PhotoCredits ids={HOME_PHOTO_IDS} />

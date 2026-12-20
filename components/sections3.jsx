@@ -435,7 +435,7 @@ function Footer() {
               <span>Pierson Digital</span>
             </div>
             <p style={{ fontSize: 14, color: "hsl(var(--muted-foreground))", lineHeight: 1.6, maxWidth: 280, margin: 0 }}>
-              Full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — headquartered in Champaign, IL and serving all of Champaign County. No contracts. Results-focused.
+              Full-service digital marketing agency — SEO, Meta Ads, custom websites, and CRM — headquartered in Champaign, IL, with teams in Dallas, TX and Nashville, TN. Results-focused.
             </p>
           </div>
           {cols.map((c) => (

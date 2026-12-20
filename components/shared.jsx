@@ -356,7 +356,7 @@ function Footer() {
               <BrandLogo />
             </a>
             <p style={{ fontSize: 14, color: "hsl(var(--muted-foreground))", lineHeight: 1.6, maxWidth: 320, margin: "12px 0 0" }}>
-              Champaign, IL digital marketing agency — SEO, Meta Ads, custom websites, and CRM — for businesses across Champaign County. No contracts. Results-focused.
+              Digital marketing agency — SEO, Meta Ads, custom websites, and CRM. Headquartered in Champaign, IL, with teams in Dallas, TX and Nashville, TN. Results-focused.
             </p>
 
             {/* Contact */}

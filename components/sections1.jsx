@@ -176,9 +176,9 @@ function Hero({ variant }) {
         <span className="cc-hero-sky__cloud cc-hero-sky__cloud--3" />
       </div>
       <div className="cc-container cc-hero__center">
-        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CHAMPAIGN COUNTY'S DIGITAL MARKETING AGENCY</div>
+        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>DALLAS, TX · CHAMPAIGN, IL · NASHVILLE, TN</div>
         <h1 className="cc-h1">
-          Grow your Champaign County business{" "}
+          Grow your business{" "}
           <span style={{ position: "relative", whiteSpace: "nowrap" }}>
             <span style={{ position: "relative", zIndex: 1 }}>online.</span>
             <svg style={{ position: "absolute", left: -4, right: -4, bottom: -4, width: "calc(100% + 8px)", height: 14, zIndex: 0 }} viewBox="0 0 220 14" preserveAspectRatio="none">
@@ -187,22 +187,22 @@ function Hero({ variant }) {
           </span>
         </h1>
         <p className="cc-lede" style={{ maxWidth: 560 }}>
-          SEO, Meta Ads, custom websites, and CRM for businesses in Champaign, Urbana, Savoy, Mahomet, Rantoul, and across the county, from a team based right here in Champaign.
+          SEO, Meta Ads, custom websites, and CRM, every channel run at full capacity by one team. Headquartered in Champaign, Illinois, with teams in Dallas and Nashville, working with businesses nationwide.
         </p>
 
         <div className="cc-hero__cta" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
           <a href="/book-a-call" className="cc-btn cc-btn--lg">
             Book a Free Call <Icon.arrowUpRight size={14} />
           </a>
-          <a href="/services" className="cc-btn cc-btn--ghost cc-btn--lg">
-            Our Services <Icon.arrowRight size={14} />
+          <a href="/audit" className="cc-btn cc-btn--ghost cc-btn--lg">
+            Get a Free Marketing Audit <Icon.arrowRight size={14} />
           </a>
         </div>
 
         <div className="cc-hero__tags">
-          <span>Based in Champaign, IL</span>
-          <span>All of Champaign County</span>
-          <span>No contracts</span>
+          <span>3 locations</span>
+          <span>Dallas · Champaign · Nashville</span>
+          <span>Clients nationwide</span>
           <span>5–7 day launch</span>
         </div>
       </div>

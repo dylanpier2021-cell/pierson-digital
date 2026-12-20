@@ -7,7 +7,7 @@ export const metadata = {
     template: "%s | Pierson Digital",
   },
   description:
-    "Pierson Digital is a Champaign, IL digital marketing agency — SEO, Meta Ads, custom websites, and CRM — serving Champaign, Urbana, Savoy, Mahomet, Rantoul, and all of Champaign County. No contracts. Results-focused.",
+    "Pierson Digital is a Champaign, IL digital marketing agency — SEO, Meta Ads, custom websites, and CRM — serving Champaign, Urbana, Savoy, Mahomet, Rantoul, and all of Champaign County, with teams in Dallas and Nashville. Results-focused.",
   keywords: [
     "digital marketing agency Champaign IL",
     "Champaign County marketing agency",
@@ -35,7 +35,7 @@ export const metadata = {
     siteName: "Pierson Digital",
     title: "Champaign, IL Digital Marketing Agency | SEO, Meta Ads, Websites & CRM | Pierson Digital",
     description:
-      "Champaign-based digital marketing agency — SEO, Meta Ads, custom websites, and CRM — for businesses across Champaign County. No contracts. Results-focused.",
+      "Champaign-based digital marketing agency — SEO, Meta Ads, custom websites, and CRM — for businesses across Champaign County and nationwide. Teams in Champaign, Dallas, and Nashville.",
     url: "https://piersondigitalmarketing.com",
     images: ["/assets/favicon.png"],
   },
@@ -48,7 +48,7 @@ const ORG_SCHEMA = {
   url: "https://piersondigitalmarketing.com",
   email: "hello@piersondigitalmarketing.com",
   description:
-    "Champaign, Illinois digital marketing agency offering SEO, Meta Ads, websites, and CRM to businesses across Champaign County.",
+    "Champaign, Illinois digital marketing agency offering SEO, Meta Ads, websites, and CRM to businesses across Champaign County and nationwide, with teams in Dallas, Texas and Nashville, Tennessee.",
   address: { "@type": "PostalAddress", addressLocality: "Champaign", addressRegion: "IL", addressCountry: "US" },
   areaServed: { "@type": "AdministrativeArea", name: "Champaign County, Illinois" },
   sameAs: [],
