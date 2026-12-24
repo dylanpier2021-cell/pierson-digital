@@ -116,7 +116,6 @@ function LocalePage({ locale }) {
         </div>
       </section>
 
-      <Sections3.Testimonials />
 
       <CTABlock
         title={`Ready to grow your ${label} business?`}

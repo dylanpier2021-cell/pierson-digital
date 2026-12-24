@@ -64,7 +64,7 @@ export function ProofBar() {
 // numbers we can't source.
 export function TrustStrip() {
   const items = [
-    { i: <Icon.refresh size={18} />, t: "Month-to-month", d: "No long-term contract" },
+    { i: <Icon.search size={18} />, t: "Free audit first", d: "Yours to keep either way" },
     { i: <Icon.trending size={18} />, t: "Weekly numbers", d: "From your own ad accounts" },
     { i: <Icon.bolt size={18} />, t: "One team", d: "Ads, SEO, website and CRM" },
     { i: <Icon.mapPin size={18} />, t: "Three offices", d: "Dallas, Champaign, Nashville" },
