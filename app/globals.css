@@ -2423,3 +2423,24 @@ html, body { background: #fff; color: var(--pd-black); }
 
 .pd-res-list { margin-bottom: 12px; }
 .pd-res-note { font-size: 13px; color: var(--pd-muted); margin: 0 0 32px; max-width: 640px; }
+
+/* ---- Champaign trade pages ---- */
+.pd-ct-split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+@media (max-width: 900px) { .pd-ct-split { grid-template-columns: 1fr; gap: 28px; } }
+.pd-ct-search { background: #fff; border: 1px solid var(--pd-line); border-radius: 18px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 18px 36px -18px rgba(0,0,0,.25); }
+.pd-ct-search__label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--pd-muted); margin-bottom: 14px; }
+.pd-ct-search ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pd-ct-search li { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--pd-line); border-radius: 999px; font-size: 15px; }
+.pd-ct-search li svg { color: var(--pd-green); flex-shrink: 0; }
+.pd-leaks__grid--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .pd-leaks__grid--3 { grid-template-columns: 1fr; } }
+.pd-ct-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.pd-ct-links a { padding: 9px 16px; border: 1px solid var(--pd-line); border-radius: 999px; background: #fff; color: var(--pd-black); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.pd-ct-links a:hover { border-color: var(--pd-green); color: var(--pd-green); }
+
+.pd-res__bench { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--pd-gray); }
+.pd-res__bench > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.pd-res__bench-k { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pd-muted); }
+.pd-res__bench-v { font-size: 20px; font-weight: 700; color: var(--pd-muted); font-variant-numeric: tabular-nums; }
+.pd-res__bench p { margin: 6px 0 0; font-size: 12.5px; color: var(--pd-muted); line-height: 1.45; }
+.pd-res__bench a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }

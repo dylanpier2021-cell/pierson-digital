@@ -282,7 +282,7 @@ const CONTACT = {
   phoneLabel: "",
   phoneHref: "",
   email: "hello@piersondigitalmarketing.com",
-  location: "Based in Champaign, IL · Working with owners across the US",
+  location: "Offices in Champaign, Dallas and Nashville · Working with owners across the US",
 };
 // No public social profiles wired yet — add Instagram/Facebook/LinkedIn URLs here to show icons.
 const SOCIALS = [];
@@ -374,12 +374,12 @@ function Footer() {
         {/* Areas we serve — internal links to every localized landing page */}
         <div style={{ borderTop: "1px solid hsl(var(--border))", paddingTop: 24, marginTop: 8 }}>
           <h5 style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", fontWeight: 500 }}>
-            Home base
+            Offices
           </h5>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", marginBottom: 22 }}>
-            <a href="/champaign" style={{ fontSize: 13, color: "hsl(var(--foreground))", textDecoration: "none", whiteSpace: "nowrap", fontWeight: 500 }}>
-              Champaign, IL digital marketing
-            </a>
+            {[["Champaign, IL", "/champaign"], ["Dallas, TX", "/texas"], ["Nashville, TN", "/tennessee"]].map(([l, h]) => (
+              <a key={l} href={h} style={{ fontSize: 13, color: "hsl(var(--foreground))", textDecoration: "none", whiteSpace: "nowrap", fontWeight: 500 }}>{l}</a>
+            ))}
           </div>
           <h5 style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", fontWeight: 500 }}>
             Also serving
@@ -399,7 +399,7 @@ function Footer() {
             <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}>Privacy Policy</a>
             <a href="/terms" style={{ color: "inherit", textDecoration: "none" }}>Terms &amp; Conditions</a>
           </span>
-          <span>PIERSON DIGITAL · CHAMPAIGN, IL · SERVING THE US</span>
+          <span>PIERSON DIGITAL · CHAMPAIGN · DALLAS · NASHVILLE</span>
         </div>
       </div>
     </footer>

@@ -35,8 +35,19 @@ export const PROOF = [...FILL_IN.extraProof];
 // field out instead. Never name the client. Empty = no results cards.
 // { trade, region, channel, period, spend, leads, cpl, booked, source }
 // region is broad, e.g. "Midwest"; source e.g. "Meta Ads Manager export".
+// Published industry averages shown beside a result. Facebook figures only for
+// Facebook results; always name the source.
+export const BENCHMARKS = {
+  homeImprovement: {
+    cpl: "$42.95",
+    label: "Home & home improvement, Facebook lead campaigns",
+    source: "WordStream by LocaliQ, Facebook Ads Benchmarks 2026",
+    href: "https://www.wordstream.com/blog/facebook-ads-benchmarks-2026",
+  },
+};
+
 export const RESULTS = [
-  { trade: "Landscaping", channel: "Meta lead form ads", period: "Dec 1 – 24, 2026", spend: "$304.80", leads: "46", cpl: "$6.63", source: "Meta Ads Manager, read Dec 24, 2026" },
+  { trade: "Landscaping", channel: "Meta lead form ads", period: "Dec 1 – 24, 2026", spend: "$304.80", leads: "46", cpl: "$6.63", source: "Meta Ads Manager, read Dec 24, 2026", benchmark: "homeImprovement" },
 ];
 
 // GoHighLevel "book a call" calendar shown on every thank-you page.

@@ -7,6 +7,7 @@ import { Layout, CTABlock } from "@/components/shared";
 import { Icon } from "@/components/icons";
 import { PHOTOS, FEATURED_TOWNS, MORE_TOWNS, CHAMPAIGN_FAQ } from "@/components/champaign.data";
 import { Photo, TownCard, PhotoCredits } from "@/components/champaign";
+import { CHAMPAIGN_TRADES } from "@/components/champaignTrades.data";
 const { useState } = React;
 
 const SERVICES = [
@@ -160,6 +161,20 @@ function ChampaignPage() {
           </div>
           <div style={{ textAlign: "center", marginTop: 28 }}>
             <a href="/book-a-call" className="cc-btn cc-btn--ghost">Come in for pricing <Icon.arrowRight size={14} /></a>
+          </div>
+        </div>
+      </section>
+
+      {/* 3b · By trade */}
+      <section className="cc-section" id="by-trade">
+        <div className="cc-container">
+          <SectionHead
+            eyebrow="BY TRADE"
+            title="Marketing for your trade in Champaign."
+            sub="How we'd market your kind of business here: the searches, the timing and the leaks we fix first."
+          />
+          <div className="pd-ct-links" style={{ justifyContent: "center" }}>
+            {CHAMPAIGN_TRADES.map((t) => <a key={t.slug} href={`/champaign/${t.slug}`}>{t.label}</a>)}
           </div>
         </div>
       </section>

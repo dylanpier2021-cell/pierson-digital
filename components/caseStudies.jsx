@@ -4,7 +4,7 @@
 // client's own ad account or CRM, at the precision the source gives. An empty
 // list hides the numbers section rather than showing placeholders.
 import { Icon } from "@/components/icons";
-import { RESULTS } from "@/components/site.config";
+import { RESULTS, BENCHMARKS } from "@/components/site.config";
 
 // Real past clients, anonymized on purpose: trade, state and what we built.
 export const RECENT_WORK = [
@@ -33,6 +33,7 @@ export function ResultCard({ r }) {
     ["Channel", r.channel], ["Period", r.period], ["Ad spend", r.spend],
     ["Leads", r.leads], ["Cost per lead", r.cpl], ["Booked jobs", r.booked],
   ].filter(([, v]) => v);
+  const b = r.benchmark && BENCHMARKS[r.benchmark];
   return (
     <article className="pd-res">
       <header className="pd-res__head">
@@ -44,6 +45,12 @@ export function ResultCard({ r }) {
           <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
         ))}
       </dl>
+      {b && (
+        <div className="pd-res__bench">
+          <div><span className="pd-res__bench-k">Industry average</span><span className="pd-res__bench-v">{b.cpl}</span></div>
+          <p>{b.label}. <a href={b.href} target="_blank" rel="noopener noreferrer">{b.source}</a></p>
+        </div>
+      )}
       {r.source && <p className="pd-res__src">Source: {r.source}</p>}
     </article>
   );
