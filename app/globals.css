@@ -2420,3 +2420,6 @@ html, body { background: #fff; color: var(--pd-black); }
 .pd-why__k { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pd-green); }
 .pd-why .pd-card h3 { margin-top: 4px; }
 .pd-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+.pd-res-list { margin-bottom: 12px; }
+.pd-res-note { font-size: 13px; color: var(--pd-muted); margin: 0 0 32px; max-width: 640px; }

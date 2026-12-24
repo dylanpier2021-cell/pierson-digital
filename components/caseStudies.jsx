@@ -51,7 +51,12 @@ export function ResultCard({ r }) {
 
 export function ResultsGrid() {
   if (!RESULTS.length) return null;
-  return <div className="pd-res-list">{RESULTS.map((r, i) => <ResultCard key={i} r={r} />)}</div>;
+  return (
+    <>
+      <div className="pd-res-list">{RESULTS.map((r, i) => <ResultCard key={i} r={r} />)}</div>
+      <p className="pd-res-note">Each card is one strong month for one client, with the exact dates shown. These are not typical or average results, and yours will differ.</p>
+    </>
+  );
 }
 
 export function RecentWork() {
