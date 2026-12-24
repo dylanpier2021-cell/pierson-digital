@@ -7,7 +7,6 @@ import { Layout, CTABlock } from "@/components/shared";
 import { Icon } from "@/components/icons";
 import { PHOTOS, FEATURED_TOWNS, MORE_TOWNS, CHAMPAIGN_FAQ } from "@/components/champaign.data";
 import { Photo, TownCard, PhotoCredits } from "@/components/champaign";
-import { DetailShopTeaser } from "@/components/caseStudies";
 const { useState } = React;
 
 const SERVICES = [
@@ -164,9 +163,6 @@ function ChampaignPage() {
           </div>
         </div>
       </section>
-
-      {/* Local proof */}
-      <DetailShopTeaser />
 
       {/* 4 · Local market insights (alternating photo rows) */}
       <section className="cc-section cc-section--card">

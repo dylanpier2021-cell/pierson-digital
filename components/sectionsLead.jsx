@@ -2,9 +2,8 @@
 // on the server (no window checks) and read as plain text with images off.
 import { Icon } from "@/components/icons";
 import OptInForm from "@/components/OptInForm";
-import { AdVideo } from "@/components/caseStudies";
-import { CASE_STUDY } from "@/components/caseStudy.data";
-import { FILL_IN, PROOF, MAGNETS } from "@/components/site.config";
+import { ResultsGrid } from "@/components/caseStudies";
+import { FILL_IN, PROOF, MAGNETS, RESULTS } from "@/components/site.config";
 
 const PB = MAGNETS.playbook.name;
 
@@ -53,7 +52,7 @@ export function ProofBar() {
           ))}
         </div>
         <p className="pd-proof__src">
-          Real numbers from the client's Meta Ads Manager. <a href="/results#case-study">See the full breakdown.</a>
+          Real numbers from client ad accounts. <a href="/results">How we measure.</a>
         </p>
       </div>
     </section>
@@ -125,47 +124,16 @@ export function HowWeWork() {
   );
 }
 
-// 5. Case studies: named clients only with permission.
+// 5. Results: real figures only (site.config RESULTS). Hidden when empty.
 export function CaseStudies() {
-  const a = CASE_STUDY.ads;
+  if (!RESULTS.length) return null;
   return (
-    <section className="cc-section cc-section--dark" id="case-studies">
+    <section className="cc-section cc-section--card" id="case-studies">
       <div className="cc-container">
-        <div className="gs-teaser">
-          <AdVideo className="gs-phone--sm" />
-          <div>
-            <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CASE STUDY</div>
-            <h2 className="cc-h2" style={{ fontSize: "clamp(30px, 3.4vw, 48px)" }}>
-              A detail shop: <span className="pd-hl">{a.leads} leads</span> in 30 days at {a.cpl} each.
-            </h2>
-            <p className="cc-lede" style={{ marginTop: 16 }}>
-              An auto detailing shop in Champaign, IL. {FILL_IN.caseStudyStartingPoint ? FILL_IN.caseStudyStartingPoint + " " : ""}We built the website, set up local SEO and ran the video ad you see here: the owner on camera, in the shop. {a.spend} in ad spend, {a.period}.
-            </p>
-            <div className="gs-stats gs-stats--3">
-              <div className="gs-stat"><div className="gs-stat__n">{a.leads}</div><div className="gs-stat__l">leads in 30 days</div></div>
-              <div className="gs-stat"><div className="gs-stat__n">{a.cpl}</div><div className="gs-stat__l">cost per lead</div></div>
-              <div className="gs-stat"><div className="gs-stat__n">{a.spend}</div><div className="gs-stat__l">total ad spend</div></div>
-            </div>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
-              <a href="#get-it" className="cc-btn">I want leads like this <Icon.arrowRight size={14} /></a>
-              <a href="/results#case-study" className="cc-btn cc-btn--ghost">See the full case study</a>
-            </div>
-          </div>
-        </div>
-        {FILL_IN.extraCaseStudies.length > 0 && (
-          <div className="pd-grid pd-grid--2" style={{ marginTop: 40 }}>
-            {FILL_IN.extraCaseStudies.map((c) => (
-              <div className="pd-card" key={c.client}>
-                <div className="pd-card__kicker">{c.trade}</div>
-                <h3>{c.client}</h3>
-                {c.image && <img src={c.image} alt={c.client + " results"} loading="lazy" style={{ borderRadius: 12 }} />}
-                <p><strong>Starting point:</strong> {c.start}</p>
-                <p><strong>Result:</strong> {c.result} ({c.timeframe})</p>
-                {c.quote && <p>“{c.quote}” {c.quoteBy && <span>— {c.quoteBy}</span>}</p>}
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>RESULTS</div>
+        <h2 className="cc-h2" style={{ marginBottom: 28 }}>Numbers from client ad accounts.</h2>
+        <ResultsGrid />
+        <div style={{ marginTop: 28 }}><a href="/results" className="cc-link">How we measure results <Icon.arrowRight size={14} /></a></div>
       </div>
     </section>
   );

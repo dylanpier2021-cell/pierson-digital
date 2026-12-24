@@ -66,8 +66,8 @@ const HOW_DROPDOWN = {
       mockKind: "steps",
     },
     {
-      title: "Real client results",
-      desc: "Rankings, leads, and reviews we've driven for local businesses.",
+      title: "Results",
+      desc: "How we measure, and who we've built for.",
       href: "/results",
       icon: "trending",
       mockKind: "stars",
