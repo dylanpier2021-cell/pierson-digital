@@ -2374,3 +2374,49 @@ html, body { background: #fff; color: var(--pd-black); }
   .pd-work__row--head { display: none; }
   .pd-work__tags { grid-column: 1 / -1; }
 }
+
+/* ---- home: alt CTA, trust strip, leaks + flow, why it works ---- */
+.pd-hero__alt { margin: 4px 0 0; font-size: 15px; color: var(--pd-muted); }
+.pd-hero__alt a { color: var(--pd-black); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; display: inline-flex; align-items: center; gap: 4px; }
+.pd-trust { background: #fff; border-top: 1px solid var(--pd-line); border-bottom: 1px solid var(--pd-line); }
+.pd-trust__list { list-style: none; margin: 0; padding: 22px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.pd-trust__list li { display: flex; gap: 12px; align-items: center; }
+.pd-trust__list li > span:last-child { display: grid; line-height: 1.3; }
+.pd-trust__list strong { font-size: 15px; letter-spacing: -0.01em; }
+.pd-trust__list li > span:last-child > span { font-size: 13.5px; color: var(--pd-muted); }
+.pd-trust__i { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--pd-green-soft); color: var(--pd-green); flex-shrink: 0; }
+@media (max-width: 900px) { .pd-trust__list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .pd-trust__list { grid-template-columns: 1fr; gap: 14px; } }
+
+.pd-leaks__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .pd-leaks__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .pd-leaks__grid { grid-template-columns: 1fr; } }
+.pd-leaks__card { background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.9); }
+.pd-leaks__pic { position: relative; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: #fff; color: var(--pd-black); margin-bottom: 18px; }
+.pd-leaks__x { position: absolute; right: -6px; bottom: -6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #e03131; color: #fff; border: 2px solid #141414; }
+.pd-leaks__x svg { stroke-width: 3.2; }
+.pd-leaks__card h3 { color: #fff; font-size: 19px; line-height: 1.25; margin: 0 0 8px; }
+.cc-section--dark .pd-leaks__card p { color: #a3a3a3; margin: 0; font-size: 15px; line-height: 1.5; }
+
+.pd-flow { margin-top: 40px; background: #fff; color: var(--pd-black); border-radius: 20px; padding: 28px clamp(18px, 3vw, 36px) 30px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+.pd-flow__label { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pd-green); margin-bottom: 22px; }
+.pd-flow__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pd-flow__steps li { position: relative; display: grid; gap: 4px; }
+.pd-flow__steps strong { font-size: 17px; letter-spacing: -0.02em; margin-top: 10px; }
+.pd-flow__steps li > span:not(.pd-flow__dot):not(.pd-flow__line) { font-size: 14px; color: var(--pd-muted); }
+.pd-flow__dot { position: relative; z-index: 1; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--pd-green); color: #fff; box-shadow: 0 0 0 6px var(--pd-green-soft); }
+.pd-flow__line { position: absolute; top: 23px; left: 60px; right: -4px; height: 2px; background: repeating-linear-gradient(90deg, var(--pd-green) 0 8px, transparent 8px 14px); background-size: 28px 2px; animation: pd-flow 1.2s linear infinite; opacity: .55; }
+@keyframes pd-flow { to { background-position: 28px 0; } }
+@media (prefers-reduced-motion: reduce) { .pd-flow__line { animation: none; } }
+@media (max-width: 800px) {
+  .pd-flow__steps { grid-template-columns: 1fr; gap: 20px; }
+  .pd-flow__steps li { grid-template-columns: 48px 1fr; column-gap: 14px; align-items: center; }
+  .pd-flow__dot { grid-row: span 2; }
+  .pd-flow__steps strong { margin-top: 0; }
+  .pd-flow__line { top: 54px; left: 23px; right: auto; width: 2px; height: 22px; background: repeating-linear-gradient(180deg, var(--pd-green) 0 6px, transparent 6px 10px); animation: none; }
+}
+.pd-leaks .pd-cta-row .cc-btn:not(.cc-btn--ghost) { background: #fff; color: var(--pd-black); }
+
+.pd-why__k { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pd-green); }
+.pd-why .pd-card h3 { margin-top: 4px; }
+.pd-grid--4 { grid-template-columns: repeat(4, 1fr); }
