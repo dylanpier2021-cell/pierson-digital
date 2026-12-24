@@ -486,10 +486,11 @@ function MobileBar({ active }) {
 // Layout wrapper: nav + page + footer + tweaks (accent/dark only — variant is per page)
 const TWEAK_DEFAULTS_SHARED = /*EDITMODE-BEGIN*/{
   "dark": false,
-  "accent": "#5A1EE6"
+  "accent": "#0B2A1F"
 }/*EDITMODE-END*/;
 
 const ACCENT_PRESETS = {
+  "#0B2A1F": { h: 159, s: 59, l: 10, soft_l: 94 }, // British Racing Green (brand)
   "#5A1EE6": { h: 258, s: 80, l: 51, soft_l: 96 },
   "#2563EB": { h: 217, s: 91, l: 60, soft_l: 96 },
   "#219045": { h: 142, s: 63, l: 35, soft_l: 94 },
@@ -501,7 +502,7 @@ function Layout({ active, children }) {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS_SHARED);
   useEffectL(() => {
     const root = document.documentElement;
-    const preset = ACCENT_PRESETS[t.accent] || ACCENT_PRESETS["#5A1EE6"];
+    const preset = ACCENT_PRESETS[t.accent] || ACCENT_PRESETS["#0B2A1F"];
     root.style.setProperty("--accent", `${preset.h} ${preset.s}% ${preset.l}%`);
     root.style.setProperty("--accent-soft", `${preset.h} ${preset.s}% ${preset.soft_l}%`);
     root.style.setProperty("--ring", `${preset.h} ${preset.s}% ${preset.l}%`);
@@ -520,7 +521,7 @@ function Layout({ active, children }) {
           <TweakColor
             label="Accent color"
             value={t.accent}
-            options={["#5A1EE6", "#2563EB", "#219045", "#0F172A"]}
+            options={["#0B2A1F", "#5A1EE6", "#2563EB", "#0F172A"]}
             onChange={(v) => setTweak("accent", v)}
           />
           <TweakToggle
