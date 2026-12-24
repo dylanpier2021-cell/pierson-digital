@@ -1,6 +1,7 @@
 "use client";
 // Shared layout: Nav + Footer + tweaks wrapper for every page.
 import React from "react";
+import PdMark from "@/components/PdMark";
 import { Icon } from "./icons";
 import { TweaksPanel, useTweaks, TweakSection, TweakRadio, TweakToggle, TweakColor } from "./tweaks";
 import { LOCALES } from "./locales.data";
@@ -21,9 +22,7 @@ const GOLD_TEXT = {
 };
 
 function BrandLogo({ compact }) {
-  const mark = (
-    <img src="/assets/logo-pd-v3.png" alt="Pierson Digital logo" width="54" height="40" className="pd-logo__mark" />
-  );
+  const mark = <PdMark size={compact ? 32 : 38} title="Pierson Digital logo" />;
   if (compact) return mark;
   return (
     <span className="pd-logo">

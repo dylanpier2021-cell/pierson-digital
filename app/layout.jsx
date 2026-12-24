@@ -30,8 +30,8 @@ export const metadata = {
     "lead generation",
   ],
   icons: {
-    icon: "/assets/favicon-v2.png",
-    apple: "/assets/favicon-v2.png",
+    icon: [{ url: "/assets/favicon-pd.svg", type: "image/svg+xml" }, { url: "/assets/favicon-pd.png", type: "image/png" }],
+    apple: "/assets/favicon-pd.png",
   },
   openGraph: {
     type: "website",
@@ -40,7 +40,7 @@ export const metadata = {
     description:
       "SEO, Google and Meta ads, short-form content, websites and CRM follow-up for home-service and local businesses across the US. Start with the free Lead Leak Playbook.",
     url: "https://piersondigitalmarketing.com",
-    images: ["/assets/favicon-v2.png"],
+    images: ["/assets/favicon-pd.png"],
   },
 };
 

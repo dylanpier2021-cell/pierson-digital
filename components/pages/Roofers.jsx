@@ -2,6 +2,7 @@
 // /roofers — application funnel for roofing company owners.
 // Standalone landing page: no site nav, no footer links. One job: qualify → book.
 import React from "react";
+import PdMark from "@/components/PdMark";
 import MetaPixelEvents from "@/components/MetaPixelEvents";
 const { useEffect } = React;
 
@@ -93,7 +94,7 @@ export default function Roofers() {
 
       {/* ── Top bar: logo + one CTA. No nav. ── */}
       <header className="rf-topbar">
-        <img src="/assets/logo-pd-v3.png" alt="Pierson Digital" className="rf-logo" width="40" height="40" />
+        <span className="rf-logo" style={{ color: "#fff", display: "inline-flex" }}><PdMark size={40} /></span>
         <a className="rf-cta rf-cta--small" href="#rf-book">
           Get My Roofing Plan
         </a>
