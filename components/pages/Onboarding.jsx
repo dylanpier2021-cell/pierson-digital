@@ -8,7 +8,7 @@ import LandingShell from "@/components/LandingShell";
 import { SECTIONS, ACCESS_STATUS, checkField, isShown, intakeText } from "@/components/onboarding.config";
 
 const DRAFT_KEY = "pd-onboarding-draft";
-const FALLBACK_EMAIL = "hello@piersondigitalmarketing.com";
+const FALLBACK_EMAIL = "artem@piersondigitalmarketing.com"; // delivery: onboarding answers and access invites
 
 // Links from the close process can prefill the basics:
 // /onboarding?name=Jane%20Doe&email=jane@x.com&phone=5555555555&business=Acme%20LLC

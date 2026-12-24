@@ -56,7 +56,7 @@ export const SECTIONS = [
   {
     key: "access",
     title: "Account access",
-    intro: "Never send us a password. For each account, add us as a user or partner from inside the platform, and we accept the invite on our side. If you're not sure how, pick \"I need help with this\" and Artem will walk you through it.",
+    intro: "Never send us a password. For each account, add artem@piersondigitalmarketing.com as a user or partner from inside the platform, and we accept the invite on our side. If you're not sure how, pick \"I need help with this\" and Artem will walk you through it.",
     fields: [
       { name: "facebookPage", label: "Facebook page", type: "access", detail: "Page name or link" },
       { name: "metaAdAccount", label: "Meta ad account", type: "access", detail: "Ad account name or ID" },
