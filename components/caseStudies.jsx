@@ -54,7 +54,7 @@ export function ResultsGrid() {
   return (
     <>
       <div className="pd-res-list">{RESULTS.map((r, i) => <ResultCard key={i} r={r} />)}</div>
-      <p className="pd-res-note">Each card is one strong month for one client, with the exact dates shown. These are not typical or average results, and yours will differ.</p>
+      <p className="pd-res-note">Each result is one strong month for one client, with the exact dates shown. Not a typical or average result; yours will differ.</p>
     </>
   );
 }

@@ -37,7 +37,6 @@ export const PROOF = [...FILL_IN.extraProof];
 // region is broad, e.g. "Midwest"; source e.g. "Meta Ads Manager export".
 export const RESULTS = [
   { trade: "Landscaping", channel: "Meta lead form ads", period: "Dec 1 – 24, 2026", spend: "$304.80", leads: "46", cpl: "$6.63", source: "Meta Ads Manager, read Dec 24, 2026" },
-  { trade: "Pressure washing", channel: "Meta lead form ads", period: "Jun 1 – 30, 2026", spend: "$498.53", leads: "32", cpl: "$15.58", source: "Meta Ads Manager, read Dec 24, 2026" },
 ];
 
 // GoHighLevel "book a call" calendar shown on every thank-you page.
