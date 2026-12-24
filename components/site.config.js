@@ -48,6 +48,8 @@ export const BENCHMARKS = {
 
 export const RESULTS = [
   { trade: "Landscaping", channel: "Meta lead form ads", period: "Dec 1 – 24, 2026", spend: "$304.80", leads: "46", cpl: "$6.63", source: "Meta Ads Manager, read Dec 24, 2026", benchmark: "homeImprovement" },
+  { trade: "Pressure washing", channel: "Meta lead form ads", period: "Jun 1 – 30, 2026", spend: "$498.53", leads: "32", cpl: "$15.58", source: "Meta Ads Manager, read Dec 24, 2026", benchmark: "homeImprovement" },
+  { trade: "Window washing", channel: "Meta ads", period: "Jul 1 – 31, 2026", spend: "$851.00", leads: "45", cpl: "$18.91", source: "Meta Ads Manager, read Dec 24, 2026", benchmark: "homeImprovement" },
 ];
 
 // GoHighLevel "book a call" calendar shown on every thank-you page.

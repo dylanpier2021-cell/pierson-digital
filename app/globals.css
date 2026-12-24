@@ -2444,3 +2444,6 @@ html, body { background: #fff; color: var(--pd-black); }
 .pd-res__bench-v { font-size: 20px; font-weight: 700; color: var(--pd-muted); font-variant-numeric: tabular-nums; }
 .pd-res__bench p { margin: 6px 0 0; font-size: 12.5px; color: var(--pd-muted); line-height: 1.45; }
 .pd-res__bench a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.pd-res { display: flex; flex-direction: column; }
+.pd-res__bench { margin-top: auto; }
+.pd-res__grid { margin-bottom: 16px; }
