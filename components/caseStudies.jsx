@@ -1,11 +1,10 @@
 "use client";
-// Client case studies. The Gloss Spot gave permission to be shown by name — every number below comes from their Meta Ads Manager export
-// (The-Gloss-Spot-IL-Campaigns-Aug-10-2026-Sep-8-2026.csv) or their live site.
-// All other clients stay anonymous: industry + area only, never names or numbers.
+// Client case studies. No client is named: industry + area only. The detail shop's
+// numbers come from its Meta Ads Manager export.
 import { Icon } from "@/components/icons";
 
-import { GS, GLOSS_SPOT } from "@/components/glossSpot.data";
-export { GLOSS_SPOT };
+import { CS_ASSETS, CASE_STUDY } from "@/components/caseStudy.data";
+export { CASE_STUDY };
 
 // Real past clients, anonymized on purpose.
 const PRIVATE_CLIENTS = [
@@ -38,49 +37,33 @@ export function AdVideo({ className = "" }) {
   return (
     <div className={`gs-phone ${className}`}>
       <video
-        src={`${GS}/meta-ad.mp4`}
-        poster={`${GS}/meta-ad-poster.jpg`}
+        src={`${CS_ASSETS}/meta-ad.mp4`}
+        poster={`${CS_ASSETS}/meta-ad-poster.jpg`}
         controls
         playsInline
         preload="none"
-        aria-label="The Gloss Spot Facebook and Instagram video ad"
+        aria-label="The detail shop's Facebook and Instagram video ad"
       />
     </div>
   );
 }
 
-function BrowserShot({ src, alt, url }) {
-  return (
-    <div className="gs-browser">
-      <div className="gs-browser__bar">
-        <span /><span /><span />
-        <div className="gs-browser__url">{url}</div>
-      </div>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
-    </div>
-  );
-}
-
 // Full case study — Results page.
-export function GlossSpotCaseStudy() {
-  const a = GLOSS_SPOT.ads;
+export function DetailShopCaseStudy() {
+  const a = CASE_STUDY.ads;
   return (
-    <section className="cc-section cc-section--card" id="the-gloss-spot">
+    <section className="cc-section cc-section--card" id="case-study">
       <div className="cc-container">
         {/* Header */}
-        <div className="gs-head">
-          <img src={`${GS}/logo.png`} alt="The Gloss Spot logo" className="gs-head__logo" />
+        <div className="gs-head" style={{ display: "block", maxWidth: 820 }}>
           <div>
-            <div className="cc-eyebrow" style={{ marginBottom: 10 }}>CASE STUDY · SHARED WITH PERMISSION</div>
-            <h2 className="cc-h2" style={{ fontSize: "clamp(32px, 3.8vw, 52px)" }}>The Gloss Spot</h2>
-            <div className="gs-head__meta">{GLOSS_SPOT.trade} · {GLOSS_SPOT.location}</div>
+            <div className="cc-eyebrow" style={{ marginBottom: 10 }}>CASE STUDY</div>
+            <h2 className="cc-h2" style={{ fontSize: "clamp(32px, 3.8vw, 52px)" }}>An auto detailing shop</h2>
+            <div className="gs-head__meta">{CASE_STUDY.trade} · {CASE_STUDY.location}</div>
             <p className="cc-lede" style={{ marginTop: 14 }}>
-              Brothers Dom and Dylan run a detail shop in Champaign. We built their website, set up local SEO across Champaign County,
-              and run their Facebook & Instagram ads. Here is what each piece looks like and what it produced.
+              We built the shop's website, set up local SEO across the county, and run its Facebook & Instagram ads.
+              Here is what each piece looks like and what it produced.
             </p>
-            <a href={GLOSS_SPOT.url} target="_blank" rel="noopener noreferrer" className="cc-link" style={{ marginTop: 14 }}>
-              Visit theglossspotil.com <Icon.arrowUpRight size={14} />
-            </a>
           </div>
         </div>
 
@@ -108,43 +91,33 @@ export function GlossSpotCaseStudy() {
           </div>
         </div>
 
-        {/* 02 · SEO */}
-        <div className="gs-block gs-block--reverse">
-          <div className="gs-block__media">
-            <BrowserShot src={`${GS}/website-urbana.jpg`} alt="The Gloss Spot's Urbana car detailing landing page" url="theglossspotil.com/urbana" />
-          </div>
-          <div>
+        {/* 02 · SEO and 03 · Website */}
+        <div className="pd-grid pd-grid--2" style={{ marginTop: 48 }}>
+          <div className="pd-card">
             <div className="cu-insight__num">02 · LOCAL SEO</div>
-            <h3 className="cc-h3" style={{ fontSize: "clamp(26px, 2.6vw, 38px)" }}>Built to rank in every town they serve.</h3>
+            <h3 className="cc-h3" style={{ fontSize: "clamp(24px, 2.4vw, 34px)" }}>Built to rank in every town they serve.</h3>
             <p className="gs-p">
-              People search "car detailing near me" from all over the county, not just Champaign. So every town gets its own page,
+              People search "car detailing near me" from all over the county, not just one city. So every town gets its own page,
               and every service gets its own page, all written around what locals actually type into Google.
             </p>
             <ul className="cu-list">
-              <Check><strong>8 town landing pages:</strong> {GLOSS_SPOT.seoTowns.join(", ")}.</Check>
+              <Check><strong>8 town landing pages</strong> across the county.</Check>
               <Check><strong>Dedicated service pages</strong> for detailing, ceramic coating, paint correction, PPF, wraps, interior detailing, and headlight restoration.</Check>
-              <Check><strong>Local search markup</strong> (AutoDetailing schema) and titles like "Car Detailing Champaign, IL" on every page.</Check>
-              <Check><strong>Reviews front and center:</strong> their 90+ five-star Google reviews are featured across the site to build trust.</Check>
+              <Check><strong>Local search markup</strong> and titles built around the town and the service on every page.</Check>
+              <Check><strong>Reviews front and center</strong> across the site to build trust.</Check>
             </ul>
           </div>
-        </div>
-
-        {/* 03 · Website */}
-        <div className="gs-block">
-          <div className="gs-block__media">
-            <BrowserShot src={`${GS}/website-home.jpg`} alt="The Gloss Spot website homepage: Champaign's detail shop, run by two brothers" url="theglossspotil.com" />
-          </div>
-          <div>
+          <div className="pd-card">
             <div className="cu-insight__num">03 · WEBSITE</div>
-            <h3 className="cc-h3" style={{ fontSize: "clamp(26px, 2.6vw, 38px)" }}>A site that books the job, not just shows it.</h3>
+            <h3 className="cc-h3" style={{ fontSize: "clamp(24px, 2.4vw, 34px)" }}>A site that books the job, not just shows it.</h3>
             <p className="gs-p">
-              Real cars from their shop, real prices, and a booking flow that takes 30 seconds. Every page is built to turn a visitor into
+              Real cars from the shop, real prices, and a booking flow that takes 30 seconds. Every page is built to turn a visitor into
               a booked appointment or a phone call.
             </p>
             <ul className="cu-list">
               <Check><strong>Book online in 30 seconds</strong>, or tap to call or text the owner.</Check>
               <Check><strong>24/7 text-us chat widget</strong>, so after-hours visitors still become leads.</Check>
-              <Check><strong>Upfront pricing</strong>, a cost calculator, and a monthly membership plan from $149/mo.</Check>
+              <Check><strong>Upfront pricing</strong>, a cost calculator, and a monthly membership plan.</Check>
               <Check><strong>Gallery of real customer cars</strong>, no stock photos.</Check>
             </ul>
           </div>
@@ -155,20 +128,20 @@ export function GlossSpotCaseStudy() {
 }
 
 // Compact teaser — home page and /champaign.
-export function GlossSpotTeaser() {
-  const a = GLOSS_SPOT.ads;
+export function DetailShopTeaser() {
+  const a = CASE_STUDY.ads;
   return (
     <section className="cc-section cc-section--dark" id="local-case-study">
       <div className="cc-container">
         <div className="gs-teaser">
           <AdVideo className="gs-phone--sm" />
           <div>
-            <div className="cc-eyebrow" style={{ marginBottom: 14 }}>LOCAL CASE STUDY · THE GLOSS SPOT, CHAMPAIGN</div>
+            <div className="cc-eyebrow" style={{ marginBottom: 14 }}>LOCAL CASE STUDY · AUTO DETAILING, CHAMPAIGN</div>
             <h2 className="cc-h2" style={{ fontSize: "clamp(30px, 3.4vw, 48px)" }}>
               100 leads in 30 days for a Champaign detail shop.
             </h2>
             <p className="cc-lede" style={{ marginTop: 16 }}>
-              We built The Gloss Spot's website, set up their local SEO across Champaign County, and ran the video ad on the left.
+              We built the shop's website, set up their local SEO across Champaign County, and ran the video ad on the left.
               The ad produced 100 leads for $601 in ad spend.
             </p>
             <div className="gs-stats gs-stats--3">
@@ -177,7 +150,7 @@ export function GlossSpotTeaser() {
               <Stat n={a.reach} l="locals reached" />
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
-              <a href="/results#the-gloss-spot" className="cc-btn">See the full case study <Icon.arrowRight size={14} /></a>
+              <a href="/results#case-study" className="cc-btn">See the full case study <Icon.arrowRight size={14} /></a>
               <a href="/audit" className="cc-btn cc-btn--ghost">Get my free audit</a>
             </div>
           </div>
@@ -197,7 +170,7 @@ export function PrivateClients() {
           <h2 className="cc-h2" style={{ fontSize: "clamp(30px, 3.4vw, 46px)" }}>We keep client details private.</h2>
           <p className="cc-lede" style={{ marginTop: 16 }}>
             Most of the businesses we work with would rather their competitors didn't see their marketing playbook, so we don't share names
-            or numbers without permission. The Gloss Spot said yes. Here's who else we build for.
+            or numbers that would identify them. Here's who else we build for.
           </p>
         </div>
         <div className="gs-private">

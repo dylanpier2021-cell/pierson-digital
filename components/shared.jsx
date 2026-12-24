@@ -22,7 +22,7 @@ const GOLD_TEXT = {
 
 function BrandLogo({ compact }) {
   const mark = (
-    <img src="/assets/logo-pd-new.png" alt="Pierson Digital logo" width="53" height="48" className="pd-logo__mark" />
+    <img src="/assets/logo-pd-v3.png" alt="Pierson Digital logo" width="54" height="40" className="pd-logo__mark" />
   );
   if (compact) return mark;
   return (

@@ -31,7 +31,7 @@ export function LandingPage({ eyebrow, title, sub, ticks, magnet, formTitle, chi
                 <div key={p.l}><div className="pd-proof__n">{p.n}</div><div className="pd-proof__l">{p.l}</div></div>
               ))}
             </div>
-            <p className="pd-proof__src">Real numbers from the client's Meta Ads Manager, shared with permission.</p>
+            <p className="pd-proof__src">Real numbers from the client's Meta Ads Manager.</p>
           </div>
         </section>
       )}

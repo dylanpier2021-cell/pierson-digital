@@ -18,8 +18,8 @@ export const FILL_IN = {
   priceRange: "",
   // Minutes a week we need from the client, e.g. "30". Empty = phrase left out.
   weeklyMinutes: "",
-  // What The Gloss Spot was doing before us, in one sentence. Empty = left out.
-  glossSpotStartingPoint: "",
+  // What the detail shop was doing before us, in one sentence. Empty = left out.
+  caseStudyStartingPoint: "",
   // More proof-bar items with permission: [{ n: "…", l: "… · Client name" }]
   extraProof: [],
   // More case studies with permission:
@@ -29,7 +29,7 @@ export const FILL_IN = {
 
 // Checked against the client's Meta Ads Manager export (see caseStudies.jsx).
 export const PROOF = [
-  { n: "100", l: "leads in 30 days · The Gloss Spot" },
+  { n: "100", l: "leads in 30 days · auto detailing shop" },
   { n: "$6.01", l: "per lead · Meta Ads, Aug 10 to Sep 8, 2026" },
   ...FILL_IN.extraProof,
 ];

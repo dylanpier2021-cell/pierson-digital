@@ -1,6 +1,6 @@
 "use client";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
-import { GlossSpotCaseStudy, PrivateClients } from "@/components/caseStudies";
+import { DetailShopCaseStudy, PrivateClients } from "@/components/caseStudies";
 
 function ResultsPage() {
   return (
@@ -17,8 +17,8 @@ function ResultsPage() {
         <div className="cc-container">
           <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
             {[
-              { n: "100", l: "leads in 30 days · The Gloss Spot" },
-              { n: "$6.01", l: "cost per lead · The Gloss Spot" },
+              { n: "100", l: "leads in 30 days · auto detailing shop" },
+              { n: "$6.01", l: "cost per lead · Meta Ads" },
               { n: "60–90 days", l: "typical time to rank page 1" },
               { n: "5–7 days", l: "to launch a new website" },
             ].map((s) => (
@@ -32,7 +32,7 @@ function ResultsPage() {
       </section>
 
       {/* Named case study (with permission) + anonymized clients */}
-      <GlossSpotCaseStudy />
+      <DetailShopCaseStudy />
       <PrivateClients />
 
       <CTABlock title="Want to be the next case study?" sub="Start with the free Lead Leak Playbook: the 7 places local businesses lose customers, and how to fix each one this week." cta="Get the free playbook" href="/playbook" />

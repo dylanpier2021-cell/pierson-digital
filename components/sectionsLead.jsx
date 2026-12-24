@@ -3,7 +3,7 @@
 import { Icon } from "@/components/icons";
 import OptInForm from "@/components/OptInForm";
 import { AdVideo } from "@/components/caseStudies";
-import { GLOSS_SPOT } from "@/components/glossSpot.data";
+import { CASE_STUDY } from "@/components/caseStudy.data";
 import { FILL_IN, PROOF, MAGNETS } from "@/components/site.config";
 
 const PB = MAGNETS.playbook.name;
@@ -53,7 +53,7 @@ export function ProofBar() {
           ))}
         </div>
         <p className="pd-proof__src">
-          Real numbers from the client's Meta Ads Manager, shared with permission. <a href="/results#the-gloss-spot">See the full breakdown.</a>
+          Real numbers from the client's Meta Ads Manager. <a href="/results#case-study">See the full breakdown.</a>
         </p>
       </div>
     </section>
@@ -127,19 +127,19 @@ export function HowWeWork() {
 
 // 5. Case studies: named clients only with permission.
 export function CaseStudies() {
-  const a = GLOSS_SPOT.ads;
+  const a = CASE_STUDY.ads;
   return (
     <section className="cc-section cc-section--dark" id="case-studies">
       <div className="cc-container">
         <div className="gs-teaser">
           <AdVideo className="gs-phone--sm" />
           <div>
-            <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CASE STUDY · SHARED WITH PERMISSION</div>
+            <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CASE STUDY</div>
             <h2 className="cc-h2" style={{ fontSize: "clamp(30px, 3.4vw, 48px)" }}>
-              The Gloss Spot: <span className="pd-hl">{a.leads} leads</span> in 30 days at {a.cpl} each.
+              A detail shop: <span className="pd-hl">{a.leads} leads</span> in 30 days at {a.cpl} each.
             </h2>
             <p className="cc-lede" style={{ marginTop: 16 }}>
-              An auto detailing shop in Champaign, IL. {FILL_IN.glossSpotStartingPoint ? FILL_IN.glossSpotStartingPoint + " " : ""}We built the website, set up local SEO and ran the video ad you see here: the owner on camera, in the shop. {a.spend} in ad spend, {a.period}.
+              An auto detailing shop in Champaign, IL. {FILL_IN.caseStudyStartingPoint ? FILL_IN.caseStudyStartingPoint + " " : ""}We built the website, set up local SEO and ran the video ad you see here: the owner on camera, in the shop. {a.spend} in ad spend, {a.period}.
             </p>
             <div className="gs-stats gs-stats--3">
               <div className="gs-stat"><div className="gs-stat__n">{a.leads}</div><div className="gs-stat__l">leads in 30 days</div></div>
@@ -148,7 +148,7 @@ export function CaseStudies() {
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
               <a href="#get-it" className="cc-btn">I want leads like this <Icon.arrowRight size={14} /></a>
-              <a href="/results#the-gloss-spot" className="cc-btn cc-btn--ghost">See the full case study</a>
+              <a href="/results#case-study" className="cc-btn cc-btn--ghost">See the full case study</a>
             </div>
           </div>
         </div>
