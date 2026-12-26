@@ -206,8 +206,8 @@ const STYLES = `
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .rf-page {
-  --rf-accent: 24 94% 53%;        /* safety orange */
-  --rf-accent-strong: 24 100% 60%;
+  --rf-accent: 0 0% 100%;         /* brand: white on black */
+  --rf-accent-strong: 146 32% 78%; /* pale brand green */
   background: hsl(0 0% 5%);
   color: hsl(0 0% 98%);
   min-height: 100vh;

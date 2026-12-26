@@ -104,28 +104,14 @@ function BookACallPage() {
                 </ol>
               </div>
 
-              {/* Mini testimonial */}
-              <div style={{
-                display: "flex", gap: 14, alignItems: "flex-start",
-                padding: "20px 0",
-                borderTop: "1px solid hsl(var(--border))",
-                borderBottom: "1px solid hsl(var(--border))",
-              }}>
-                <div style={{
-                  width: 40, height: 40, borderRadius: "50%",
-                  background: "hsl(var(--muted))",
-                  display: "grid", placeItems: "center",
-                  fontWeight: 600, fontSize: 14,
-                  color: "hsl(var(--subtle-foreground))",
-                  flexShrink: 0,
-                }}>J</div>
-                <div>
-                  <div style={{ fontSize: 14.5, lineHeight: 1.5, fontWeight: 500, letterSpacing: "-0.005em", marginBottom: 4 }}>
-                    "The CRM and automation alone saved us 10 hours a week. Missed-call text-back recovered at least 5 jobs in the first month."
-                  </div>
-                  <div style={{ fontSize: 13, color: "hsl(var(--muted-foreground))" }}>
-                    James T. · Landscaping, Dallas TX
-                  </div>
+              {/* One real result, with its dates and source */}
+              <div style={{ padding: "18px 0", borderTop: "1px solid hsl(var(--border))", borderBottom: "1px solid hsl(var(--border))" }}>
+                <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "hsl(var(--muted-foreground))", marginBottom: 6 }}>A recent month</div>
+                <div style={{ fontSize: 15, lineHeight: 1.5, fontWeight: 500 }}>
+                  Landscaping client, Dec 1 – 24, 2026: 46 leads at $6.63 each from $304.80 of Meta ads.
+                </div>
+                <div style={{ fontSize: 12.5, color: "hsl(var(--muted-foreground))", marginTop: 4 }}>
+                  Source: Meta Ads Manager. One strong month, not a typical result. <a href="/results" style={{ color: "inherit" }}>More results</a>
                 </div>
               </div>
 
@@ -133,7 +119,7 @@ function BookACallPage() {
               <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
                 {[
                   { n: "15 min", l: "free strategy call" },
-                  { n: "50", l: "states served" },
+                  { n: "3", l: "offices" },
                 ].map((s) => (
                   <div key={s.l}>
                     <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em" }}>{s.n}</div>
