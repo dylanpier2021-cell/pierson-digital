@@ -9,7 +9,7 @@
 // Until the token is set, the form on the page falls back to the embedded
 // GoHighLevel form, so opt-ins still land in the CRM.
 import { NextResponse } from "next/server";
-import { MAGNETS, BUSINESS_TYPES, REVENUE_BANDS } from "@/components/site.config";
+import { MAGNETS, BUSINESS_TYPES, REVENUE_BANDS, FUNNEL_NAMES } from "@/components/site.config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -58,6 +58,9 @@ export async function POST(request) {
 
   // Honeypot: real visitors never fill this. Pretend it worked.
   if (clean(data.company_url)) return NextResponse.json({ ok: true });
+
+  // The ad funnels under /go send tapped answers and their own texting box.
+  if (Object.hasOwn(FUNNEL_NAMES, clean(data.funnel, 40))) return saveFunnelLead(data);
 
   const magnet = MAGNETS[clean(data.magnet, 40)];
   const firstName = clean(data.firstName, 80);
@@ -130,5 +133,69 @@ export async function POST(request) {
   if (!t.ok) console.error("[lead] GHL add-tags failed", t.status, t.text.slice(0, 300));
   if (!n.ok) console.error("[lead] GHL note failed", n.status, n.text.slice(0, 300));
 
+  return NextResponse.json({ ok: true });
+}
+
+// A lead from one of the four ad funnels (public/go). "started" is saved when
+// someone leaves their details, "finished" when they answer every question.
+// Texting automations must check for the tag "texts: yes" before they text.
+async function saveFunnelLead(data) {
+  const key = clean(data.funnel, 40);
+  const firstName = clean(data.firstName, 80);
+  const business = clean(data.business, 120);
+  const website = clean(data.website, 200);
+  const email = clean(data.email, 160).toLowerCase();
+  const phone = normalizePhone(clean(data.phone, 40));
+
+  const errors = {};
+  if (!firstName) errors.firstName = "Please add your first name.";
+  if (!business) errors.business = "Please add your business name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "Please enter a full email address.";
+  if (!phone) errors.phone = "Please enter a 10-digit US mobile number.";
+  if (Object.keys(errors).length) return NextResponse.json({ ok: false, error: "invalid", fields: errors }, { status: 422 });
+
+  const answers = Object.entries(data.answers && typeof data.answers === "object" ? data.answers : {})
+    .slice(0, 8).map(([k, v]) => [clean(k, 20), clean(v, 80)]).filter(([k, v]) => k && v);
+  const stage = data.stage === "finished" ? "finished" : "started";
+  const textOk = data.textOk === true;
+
+  const tags = ["funnel: " + key, "stage: " + stage, "source: website"];
+  if (stage === "finished") tags.push(data.fit === true ? "fit: yes" : "fit: no");
+  tags.push(textOk ? "texts: yes" : "texts: no");
+
+  const note = [
+    "Funnel: " + FUNNEL_NAMES[key] + " (" + stage + ")",
+    ...answers.map(([k, v]) => k + ": " + v),
+    website && "Website or page: " + website,
+    data.must === true && "Agreed: we may use their photos, logo and reviews, or run the test, as the page said.",
+    "Texting box: " + (textOk ? "ticked" : "left empty, so call or email only"),
+    clean(data.ad, 300) && "Ad: " + clean(data.ad, 300),
+  ].filter(Boolean).join("\n");
+
+  const token = process.env.GHL_API_TOKEN;
+  const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION_ID;
+  if (!token) {
+    if (process.env.NODE_ENV !== "production") {
+      console.log("[lead] GHL not configured. Would send:", { firstName, business, email, phone, website, tags, note });
+      return NextResponse.json({ ok: true, dev: true });
+    }
+    console.error("[lead] GHL_API_TOKEN missing. Funnel lead NOT saved:", key);
+    return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
+  }
+
+  const body = { locationId, firstName, email, phone, companyName: business, source: "Funnel: " + FUNNEL_NAMES[key] };
+  if (/^[^\s]+\.[^\s]{2,}$/.test(website)) body.website = /^https?:\/\//i.test(website) ? website : "https://" + website;
+  const up = await ghl("/contacts/upsert", token, body);
+  const id = up.json && up.json.contact && up.json.contact.id;
+  if (!up.ok || !id) {
+    console.error("[lead] GHL upsert failed", up.status, up.text.slice(0, 400));
+    return NextResponse.json({ ok: false, error: "crm_error" }, { status: 502 });
+  }
+  const [t, n] = await Promise.all([
+    ghl(`/contacts/${id}/tags`, token, { tags }),
+    ghl(`/contacts/${id}/notes`, token, { body: note }),
+  ]);
+  if (!t.ok) console.error("[lead] GHL add-tags failed", t.status, t.text.slice(0, 300));
+  if (!n.ok) console.error("[lead] GHL note failed", n.status, n.text.slice(0, 300));
   return NextResponse.json({ ok: true });
 }

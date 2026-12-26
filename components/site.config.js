@@ -82,6 +82,14 @@ export const MAGNETS = {
   },
 };
 
+// The four ad funnels under /go. Their pages and words are in public/go/funnels.js.
+export const FUNNEL_NAMES = {
+  "first-look": "The First Look",
+  "second-opinion": "The Second Opinion",
+  "one-team": "One Team, One Plan",
+  "phone-test": "The Phone Test",
+};
+
 export const BUSINESS_TYPES = [
   "Cleaning",
   "Landscaping or lawn care",

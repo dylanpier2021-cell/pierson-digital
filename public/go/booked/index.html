@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're booked | Pierson Digital</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<!-- The calendar can send people here after they book. It returns them to the thank-you step of the funnel they came from. -->
+<script>
+var k = "first-look"; try { k = localStorage.getItem("pd-funnel") || k; } catch (e) {}
+if (["first-look", "second-opinion", "one-team", "phone-test"].indexOf(k) < 0) k = "first-look";
+(window.top === window ? window : window.top).location.replace("/go/" + k + "?booked=1");
+</script>
+</body>
+</html>
