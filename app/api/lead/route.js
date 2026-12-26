@@ -156,20 +156,30 @@ async function saveFunnelLead(data) {
 
   const answers = Object.entries(data.answers && typeof data.answers === "object" ? data.answers : {})
     .slice(0, 8).map(([k, v]) => [clean(k, 20), clean(v, 80)]).filter(([k, v]) => k && v);
+  const tool = Object.entries(data.tool && typeof data.tool === "object" ? data.tool : {})
+    .slice(0, 8).map(([k, v]) => [clean(k, 20), clean(String(v), 80)]).filter(([k, v]) => k && v);
+  // Which ad brought them. The page read it from the link on their first visit.
+  const from = data.ad && typeof data.ad === "object" ? data.ad : {};
+  const ad = Object.fromEntries(["source", "campaign", "adset", "ad", "ad_id"].map((k) => [k, clean(from[k], 120)]));
   const stage = data.stage === "finished" ? "finished" : "started";
   const textOk = data.textOk === true;
 
-  const tags = ["funnel: " + key, "stage: " + stage, "source: website"];
+  const tags = ["funnel: " + key, "stage: " + stage, "source: website", ad.ad ? "ad: " + ad.ad.toLowerCase() : "ad: unknown"];
   if (stage === "finished") tags.push(data.fit === true ? "fit: yes" : "fit: no");
   tags.push(textOk ? "texts: yes" : "texts: no");
 
   const note = [
     "Funnel: " + FUNNEL_NAMES[key] + " (" + stage + ")",
+    "Ad: " + (ad.ad || "unknown"),
+    ad.adset && "Ad set: " + ad.adset,
+    ad.campaign && "Campaign: " + ad.campaign,
+    ad.ad_id && "Ad ID: " + ad.ad_id,
     ...answers.map(([k, v]) => k + ": " + v),
+    tool.length && "What they typed into the free tool:",
+    ...tool.map(([k, v]) => k + ": " + v),
     website && "Website or page: " + website,
     data.must === true && "Agreed: we may use their photos, logo and reviews, or run the test, as the page said.",
     "Texting box: " + (textOk ? "ticked" : "left empty, so call or email only"),
-    clean(data.ad, 300) && "Ad: " + clean(data.ad, 300),
   ].filter(Boolean).join("\n");
 
   const token = process.env.GHL_API_TOKEN;
@@ -185,6 +195,11 @@ async function saveFunnelLead(data) {
 
   const body = { locationId, firstName, email, phone, companyName: business, source: "Funnel: " + FUNNEL_NAMES[key] };
   if (/^[^\s]+\.[^\s]{2,}$/.test(website)) body.website = /^https?:\/\//i.test(website) ? website : "https://" + website;
+  // The five fields below have to exist in GoHighLevel first. Until then the tags and the note carry the same facts.
+  if (process.env.GHL_LEAD_FIELDS === "on") {
+    body.customFields = [["funnel", FUNNEL_NAMES[key]], ["ad_name", ad.ad || "unknown"], ["ad_set", ad.adset], ["campaign", ad.campaign], ["ad_id", ad.ad_id]]
+      .filter(([, v]) => v).map(([k, v]) => ({ key: k, field_value: v }));
+  }
   const up = await ghl("/contacts/upsert", token, body);
   const id = up.json && up.json.contact && up.json.contact.id;
   if (!up.ok || !id) {

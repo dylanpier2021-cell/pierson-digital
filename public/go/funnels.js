@@ -1,7 +1,7 @@
 // Words for the four funnel pages. Change text here and every page changes with it.
 // Offer facts live in OFFER once, so the price or length is never different on two pages.
 // Anyone can read this file on the live site, so ad plans, texts and numbers don't belong in it.
-export const LINE = "Under $15K"; // monthly sales below this get the website check, not the calendar
+export const LINE = "Under $15K"; // monthly sales below this keep the free tool and get the website check, not the hand-made piece
 
 export const OFFER = {
   title: 'If you want us to do all of it',
@@ -28,176 +28,93 @@ export const CHECK = [
   "Search PageSpeed Insights, Google's free test, and enter your website. Is your mobile score out of the red?"
 ];
 
+// How every funnel runs: the free tool on the page (tools.js), then a free piece made for them, then a call only if they want one.
+// "days" is how many business days the hand-made piece takes. The page turns it into a real date.
 export const FUNNELS = {
+  'whos-taking': {
+    name: "Who's Taking Your Customers?",
+    tag: 'For Champaign-Urbana business owners',
+    h1: "Who's taking your customers?",
+    sub: "Look yourself up the way a customer does. In a minute you'll see who they call first, and why.",
+    made: { t: 'Want it done for you, on three of them?', p: "We'll make you a one-page report: three companies above you, three things each one does that you don't, and the one to fix first. Every line says where we saw it and when.", b: 'Make my report', name: 'report', days: 1 },
+    keep: [ 'Three real companies, by name', 'Only what anyone can see: Google, their website and the ads they run', 'The one thing to fix first' ],
+    not: "The report is free. Fixing what it finds isn't part of it.",
+    faq: [
+      [ 'Where do the numbers come from?', 'On this page, from you. In the report, from what we look up by hand, with the date next to it.' ],
+      [ 'Will you call my competitors?', 'No. We only look at what they show the public.' ],
+      [ 'Is there a catch?', "No. If you like the report, we'd like to do the work. If not, keep it and fix things yourself." ]
+    ],
+    qs: [ { key: 'revenue', q: 'About how much do you do a month in sales?', a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ] }, { key: 'owner', q: 'Are you the one who decides on marketing?', a: [ 'Yes', 'Me and a partner', 'No, someone else' ] } ],
+    formT: 'Where should we send it?',
+    wait: [ 'Send the review text to five happy customers', "It's the fastest thing on the list, and it's free." ],
+    nextT: 'Want us to fix it for you?',
+    bookT: 'Pick a time to talk it through.', bookS: "30 minutes on Zoom with Dylan. You'll have your report before then.",
+    thanks: [ [ 'Read the report first', 'Bring the line that bothers you most.' ], [ 'Know your average job', 'We use it to work out what each fix is worth.' ], [ 'Bring whoever decides with you', "It's easier to go through once, together." ] ]
+  },
   'first-look': {
     name: 'The First Look',
     tag: 'For Champaign-Urbana business owners',
-    h1: 'See your new homepage before you spend a dollar.',
-    sub: 'We design it before we meet. You see it on Zoom with Dylan, and you keep the design either way.',
-    cta: 'Pick my time',
-    hero: 'site',
-    steps: [
-      [ 'Answer four quick questions', 'They take about a minute.' ],
-      [ 'Pick a time', 'We design your homepage before it.' ],
-      [ 'See it on Zoom', 'Your page now, next to the new one.' ]
-    ],
-    keepT: 'What you keep',
-    keep: [ 'The homepage design', 'The words on it', "The first three things we'd fix" ],
-    not: "Building the site, putting it online and running your marketing aren't part of the free design.",
+    h1: 'See your new homepage in 60 seconds.',
+    sub: 'Type a few things about your business and watch it come together. Free, and you can use the words today.',
+    made: { t: 'Want the real one?', p: "We'll design your full homepage with your photos and your Google reviews, and send you a picture of it. The design is yours to keep.", b: 'Design mine', name: 'homepage design', days: 2 },
+    keep: [ 'The full homepage design, as a picture', 'The words on it', "The first three things we'd fix" ],
+    not: "Building the site and putting it online isn't part of the free design.",
     faq: [
-      [ 'Is there a pitch?', 'Yes, a short one at the end. You can say no and keep the design.' ],
-      [ 'What if I already have a website?', "Good. You'll see the two side by side." ],
-      [ 'Why is it free?', 'Showing you is easier than telling you. Take the design and go, or ask us to do the rest. Either is fine.' ]
+      [ 'What if I already have a website?', "Good. Put the words on it today, and you'll see the two side by side when the design comes." ],
+      [ 'Can I give the design to someone else to build?', "Yes. It's yours." ],
+      [ 'Why is it free?', "Showing you is easier than telling you. If you like it, we'd like to build it." ]
     ],
-    order: 'questions',
-    qs: [
-      { key: 'type', q: 'What kind of business do you run?', a: [ 'Home services', 'Cleaning', 'Auto or detailing', 'Restaurant or food', 'Something else' ] },
-      { key: 'goal', q: 'What do you want more of in 2027?', a: [ 'More calls', 'Bigger jobs', 'Repeat customers' ] },
-      { key: 'revenue', q: 'About how much do you do a month in sales?', a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ] },
-      { key: 'owner', q: 'Are you the one who decides on marketing?', a: [ 'Yes', 'Me and a partner', 'No, someone else' ] }
-    ],
-    formT: 'Where should we send your time?',
+    qs: [ { key: 'revenue', q: 'About how much do you do a month in sales?', a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ] }, { key: 'owner', q: 'Are you the one who decides on marketing?', a: [ 'Yes', 'Me and a partner', 'No, someone else' ] } ],
+    formT: 'Where should we send your design?',
     must: 'You can use my photos, logo and reviews to make my design.',
-    bookT: 'Pick a time to see it.',
-    bookS: "30 minutes on Zoom with Dylan. Pick a day at least two business days out, so there's time to design it.",
-    thanksT: "You're in. We start designing.",
-    thanks: [
-      [ 'Send three photos of your best work', 'Reply to our text or email with them. They go on your new homepage.' ],
-      [ 'Tell us the one job you want more of', 'It goes at the top of the page.' ],
-      [ 'Bring whoever decides with you', "It's easier to see it once, together." ]
-    ]
+    wait: [ 'Send three photos of your best work', 'Reply to our message with them. They go on your homepage.' ],
+    nextT: 'Want us to build it and run the rest?',
+    bookT: 'Pick a time to talk it through.', bookS: "30 minutes on Zoom with Dylan. Pick a day at least two business days out, so your design is done first.",
+    thanks: [ [ 'Look at the design on your phone', "That's where your customers will see it." ], [ 'Pick the one job you want more of', 'It goes at the top of the page.' ], [ 'Bring whoever decides with you', "It's easier to see it once, together." ] ]
+  },
+  'phone-test': {
+    name: 'The Missed Call',
+    tag: 'For trades who are out on jobs all day',
+    h1: 'You missed a call. Send this.',
+    sub: 'Three texts and a new voicemail, written with your name in them. Copy them and use them on the next call you miss.',
+    made: { t: 'Want to know how fast you really answer?', p: "We'll test you like a customer would: one call, one web form, one message. Then we send you the three times and a fix for each miss.", b: 'Test my business', name: 'three times', days: 3 },
+    keep: [ 'How long each of the three took to answer', 'What a customer hears, sees or reads', 'One fix for each miss' ],
+    not: "The test is free. Setting up a text that sends itself isn't part of it.",
+    faq: [
+      [ "Will you waste my crew's time?", "No. We say it's a test as soon as someone answers." ],
+      [ 'Do you record the call?', 'No. We only write down the time.' ],
+      [ 'Can you make the text send by itself?', "Yes. That's part of what we do for clients. The texts on this page are yours to send by hand." ]
+    ],
+    qs: [ { key: 'phone', q: "Who answers when you're on a job?", a: [ 'Me, if I can', 'Someone in the office', 'It goes to voicemail' ] }, { key: 'revenue', q: 'About how much do you do a month in sales?', a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ] }, { key: 'owner', q: 'Are you the one who decides on marketing?', a: [ 'Yes', 'Me and a partner', 'No, someone else' ] } ],
+    formT: 'Which business should we test?',
+    must: 'You can call my business, fill in my web form and message my page once each, as a test.',
+    wait: [ "Don't tell your crew", 'A normal week gives you real times.' ],
+    nextT: 'Want the first text to send itself?',
+    bookT: 'Pick a time to talk it through.', bookS: "30 minutes on Zoom with Dylan. Pick a day at least three business days out, so your times are in first.",
+    thanks: [ [ 'Look at your three times', 'Bring the worst one.' ], [ 'Know your average job', "We'll use it to show what one missed call can cost." ], [ 'Bring whoever answers the phone', "They'll have the best ideas." ] ]
   },
   'second-opinion': {
     name: 'The Second Opinion',
     tag: 'For owners who already pay for marketing',
-    h1: 'Thinking about firing your marketing agency?',
-    sub: "Get a second opinion first. We go through your ads, website and Google listing with you, free, and show you what we'd change.",
-    cta: 'Get my free audit',
-    hero: 'sign',
-    steps: [
-      [ 'Tell us who you are', 'Your website or Facebook page is enough.' ],
-      [ 'Answer four short clips', 'Dylan asks, you tap.' ],
-      [ 'Pick a time', '30 minutes on Zoom, on your numbers.' ]
-    ],
-    keepT: 'What you walk away with',
-    keep: [
-      "The three things we'd fix first",
-      'Where your customers are coming from, as far as your accounts show',
-      'Whose name your website, ads and Google listing are in'
-    ],
-    not: "The audit is free. Fixing what it finds isn't part of it.",
+    h1: 'What is your marketing really costing you per call?',
+    sub: "Add up who you pay and what they've shown you. You get the number, and the exact email to send them today.",
+    made: { t: 'Want someone to read their report for you?', p: "Send us the last one. We mark it up in plain words: what it shows, what it leaves out, and the three things we'd fix first. If they're doing a good job, we'll say so.", b: 'Read my report', name: 'marked-up report', days: 1, from: 'within one business day of getting it' },
+    keep: [ 'Their report, marked up in plain words', 'What it leaves out', "The three things we'd fix first" ],
+    not: "Reading the report is free. Fixing what it finds isn't part of it.",
     faq: [
       [ 'What if my agency is doing a good job?', "Then we'll tell you that, and you'll know." ],
-      [ 'Do you need my passwords?', 'No. You share your screen, or invite us to look. Never send anyone a password.' ],
-      [ 'Is there a pitch?', 'Yes, a short one at the end. You keep the three fixes either way.' ]
+      [ "What if they don't send reports?", "Send us your website instead and we'll look at that and your Google listing." ],
+      [ 'Do you need my passwords?', 'No. Never send anyone a password.' ]
     ],
-    order: 'details',
     clips: true,
     qs: [
-      {
-        key: 'revenue',
-        q: 'Roughly how much does your business bring in per month?',
-        a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ],
-        clip: 'q1-revenue-v3'
-      },
-      {
-        key: 'goal',
-        q: 'How much more do you want to be making per month?',
-        a: [ '$10K more', '$20K more', '$40K more', '$80K more or higher' ],
-        clip: 'q2-goal-v3'
-      },
-      {
-        key: 'type',
-        q: 'What type of business do you run?',
-        a: [ 'Home services', 'Cleaning', 'Auto or detailing', 'Restaurant or food', 'Something else' ],
-        clip: 'q3-niche-v3'
-      },
+      { key: 'revenue', q: 'Roughly how much does your business bring in per month?', a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ], clip: 'q1-revenue-v3' },
       { key: 'owner', q: 'Are you the business owner, the one who makes the call?', a: [ "Yes, that's me", "No, but I'll bring them" ], clip: 'q4-owner-v3' }
     ],
-    formT: "Who's the audit for?",
-    bookT: 'Pick a time for your audit.',
-    bookS: "30 minutes on Zoom with Dylan. Tomorrow is best if it's open.",
-    thanksT: "You're booked. Two things before we talk.",
-    thanks: [
-      [ 'Have your last agency report open', "If you have one. We'll read it together." ],
-      [ 'Know what you pay each month', "The agency's fee and the ad spend, as two numbers." ],
-      [ 'Bring whoever decides with you', 'So nobody has to retell it.' ]
-    ]
-  },
-  'one-team': {
-    name: 'One Team, One Plan',
-    tag: 'For owners paying more than one company',
-    h1: 'Stop paying four companies to do one job.',
-    sub: 'Get your 2027 marketing plan on one page, free. We write it before we meet and go through it with you on Zoom.',
-    cta: 'Get my 2027 plan',
-    hero: 'strike',
-    steps: [
-      [ 'Answer five quick questions', 'They take about a minute.' ],
-      [ 'Pick a time', 'We write your plan before it.' ],
-      [ 'Get it on Zoom', 'You keep the page either way.' ]
-    ],
-    keepT: "What's on the page",
-    keep: [ 'Your sales goal for 2027 and the jobs it takes', 'What to push each season', 'What to fix first, and what to stop paying for' ],
-    not: "The plan is free. Doing the work on it isn't part of it.",
-    faq: [
-      [ 'Can I give the plan to someone else?', "Yes. It's yours." ],
-      [ 'Do I have to drop the people I use now?', 'No. The plan shows what each one is for. You decide.' ],
-      [ 'Is there a pitch?', 'Yes, a short one at the end. You can say no and keep the plan.' ]
-    ],
-    order: 'questions',
-    qs: [
-      { key: 'type', q: 'What kind of business do you run?', a: [ 'Home services', 'Cleaning', 'Auto or detailing', 'Restaurant or food', 'Something else' ] },
-      { key: 'vendors', q: 'How many companies or people do you pay for marketing now?', a: [ 'None, I do it', 'One', 'Two', 'Three or more' ] },
-      { key: 'goal', q: 'What do you want more of in 2027?', a: [ 'More calls', 'Bigger jobs', 'Repeat customers' ] },
-      { key: 'revenue', q: 'About how much do you do a month in sales?', a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ] },
-      { key: 'owner', q: 'Are you the one who decides on marketing?', a: [ 'Yes', 'Me and a partner', 'No, someone else' ] }
-    ],
-    formT: "Who's the plan for?",
-    bookT: 'Pick a time to get your plan.',
-    bookS: "30 minutes on Zoom with Dylan. Pick a day at least two business days out, so there's time to write it.",
-    thanksT: "You're in. We start your plan.",
-    thanks: [
-      [ 'List everyone you pay for marketing', 'A name and a monthly number for each is plenty.' ],
-      [ 'Pick a sales goal for 2027', 'A rough number works.' ],
-      [ 'Bring whoever decides with you', 'The plan is easier to agree on once.' ]
-    ]
-  },
-  'phone-test': {
-    name: 'The Phone Test',
-    tag: 'For trades who are out on jobs all day',
-    h1: 'A customer calls you at 2 PM on a Tuesday. Who picks up?',
-    sub: "We'll test it, free. We call, fill in your form and message your page, once each, and show you how long every one took.",
-    cta: 'Test my business',
-    hero: 'phone',
-    steps: [
-      [ 'Answer four quick questions', 'They take about a minute.' ],
-      [ 'Pick a time', 'We run the three tests before it.' ],
-      [ 'See your times on Zoom', 'And what would catch each miss.' ]
-    ],
-    keepT: 'What you get',
-    keep: [ 'How long each of the three took to answer', 'What a customer hears, sees or reads', 'One fix for each miss' ],
-    not: "The test is free. Setting up the fixes isn't part of it.",
-    faq: [
-      [ "Will you waste my crew's time?", "No. We say it's a test as soon as someone answers." ],
-      [ 'Do you record the call?', 'No. We only write down the time.' ],
-      [ 'Is there a pitch?', 'Yes, a short one at the end. You keep your times either way.' ]
-    ],
-    order: 'questions',
-    qs: [
-      { key: 'type', q: 'What kind of business do you run?', a: [ 'Home services', 'Cleaning', 'Auto or detailing', 'Restaurant or food', 'Something else' ] },
-      { key: 'phone', q: "Who answers when you're on a job?", a: [ 'Me, if I can', 'Someone in the office', 'It goes to voicemail' ] },
-      { key: 'revenue', q: 'About how much do you do a month in sales?', a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ] },
-      { key: 'owner', q: 'Are you the one who decides on marketing?', a: [ 'Yes', 'Me and a partner', 'No, someone else' ] }
-    ],
-    formT: 'Which business should we test?',
-    must: 'You can call my business, fill in my web form and message my page once each, as a test.',
-    bookT: 'Pick a time to see your times.',
-    bookS: "30 minutes on Zoom with Dylan. Pick a day at least three business days out, so there's time to run the tests.",
-    thanksT: "You're in. The tests start soon.",
-    thanks: [
-      [ "Don't tell your crew", 'A normal week gives you real times.' ],
-      [ 'Think about your average job', "We'll use it to show what one missed call can cost." ],
-      [ 'Bring whoever answers the phone', "They'll have the best ideas." ]
-    ]
+    formT: 'Where should we send it back?',
+    wait: [ 'Send us their last report', 'Reply to our message with the file or a few photos of it. Black out anything private.' ],
+    nextT: 'Want one team to do all of it?',
+    bookT: 'Pick a time to talk it through.', bookS: "30 minutes on Zoom with Dylan. You'll have the marked-up report before then.",
+    thanks: [ [ 'See what they answered', "Bring your agency's reply to the email, if you have it." ], [ 'Know what you pay each month', 'The fees and the ad spend, as two numbers.' ], [ 'Bring whoever decides with you', 'So nobody has to retell it.' ] ]
   }
 };

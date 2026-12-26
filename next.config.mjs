@@ -27,7 +27,7 @@ const nextConfig = {
       // The audit video funnel is a standalone static page at public/audit/index.html.
       { source: "/audit", destination: "/audit/index.html" },
       // The four ad funnels, also standalone static pages.
-      { source: "/go/:funnel(first-look|second-opinion|one-team|phone-test|booked)", destination: "/go/:funnel/index.html" },
+      { source: "/go/:funnel(whos-taking|first-look|phone-test|second-opinion|one-team|booked)", destination: "/go/:funnel/index.html" },
     ];
   },
 };
