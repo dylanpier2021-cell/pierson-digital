@@ -34,7 +34,7 @@ export const TOOLS = {
       const list = !rows.some(([k]) => v["t_" + k] || v["y_" + k]) ? [] : [...rows.filter(([k]) => v["t_" + k] && !v["y_" + k]).map(([, w]) => ["no", `They have ${w}. You don't.`]), ...rows.filter(([k]) => !v["t_" + k] && !v["y_" + k]).map(([, w]) => ["gap", `Neither of you has ${w}. Get it first.`]), ...rows.filter(([k]) => v["y_" + k]).map(([, w]) => ["yes", `You have ${w}. Keep it.`])];
       const money = job ? [`${usd(month(job))} a month`, `That's what it costs if one customer a week picks them instead of you, at ${usd(job)} a job. It's an if, not a count.`] : null;
       const reviews = t > y || !v.y_new, pics = !v.y_pics;
-      const fix = reviews ? { t: "Fix this one today", p: "Text this to your last five happy customers. Your link is in your Google listing, under Ask for reviews.", copy: [["The text", REVIEW(v)]] }
+      const fix = reviews ? { t: "Fix this one today", p: "Text this to your last five customers. Your link is in your Google listing, under Ask for reviews.", copy: [["The text", REVIEW(v)]] }
         : pics ? { t: "Fix this one today", p: "Add five photos of finished jobs to your Google listing. Then ask your next customer for a review with this.", copy: [["The text", REVIEW(v)]] }
           : { t: "Stay ahead with this", p: "Text it to every customer the day you finish.", copy: [["The text", REVIEW(v)]] };
       return { big, sub, list, money, fix, links: [[adlib(v.rival && v.rival !== "The other guy" ? v.rival : v.trade + " " + v.town), v.rival ? "See if they're running ads right now" : "See who's running ads for your trade"]], facts: { trade: v.trade, town: v.town, rival: v.rival, reviews: `them ${t}, us ${y}`, job: job ? usd(job) : "" } };

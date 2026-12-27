@@ -46,7 +46,7 @@ export const FUNNELS = {
     ],
     qs: [ { key: 'revenue', q: 'About how much do you do a month in sales?', a: [ 'Under $15K', '$15K to $30K', '$30K to $80K', 'Over $80K' ] }, { key: 'owner', q: 'Are you the one who decides on marketing?', a: [ 'Yes', 'Me and a partner', 'No, someone else' ] } ],
     formT: 'Where should we send it?',
-    wait: [ 'Send the review text to five happy customers', "It's the fastest thing on the list, and it's free." ],
+    wait: [ 'Send the review text to your last five customers', "It's the fastest thing on the list, and it's free." ],
     nextT: 'Want us to fix it for you?',
     bookT: 'Pick a time to talk it through.', bookS: "30 minutes on Zoom with Dylan. You'll have your report before then.",
     thanks: [ [ 'Read the report first', 'Bring the line that bothers you most.' ], [ 'Know your average job', 'We use it to work out what each fix is worth.' ], [ 'Bring whoever decides with you', "It's easier to go through once, together." ] ]

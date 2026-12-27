@@ -17,6 +17,9 @@ export const dynamic = "force-dynamic";
 const GHL = "https://services.leadconnectorhq.com";
 // The "Pierson Digital" sub-account. An id, not a secret; the token is the secret.
 const DEFAULT_LOCATION_ID = "xbWRB6dunUVALzKIgbMB";
+// The "Funnel leads" pipeline there and its first stage. Also ids, not secrets.
+const FUNNEL_PIPELINE = "00G77GurOYt2c2IRiar3";
+const FUNNEL_NEW_LEAD = "a264e3e4-aa62-468d-abd9-3135ad38edc5";
 
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -195,11 +198,8 @@ async function saveFunnelLead(data) {
 
   const body = { locationId, firstName, email, phone, companyName: business, source: "Funnel: " + FUNNEL_NAMES[key] };
   if (/^[^\s]+\.[^\s]{2,}$/.test(website)) body.website = /^https?:\/\//i.test(website) ? website : "https://" + website;
-  // The five fields below have to exist in GoHighLevel first. Until then the tags and the note carry the same facts.
-  if (process.env.GHL_LEAD_FIELDS === "on") {
-    body.customFields = [["funnel", FUNNEL_NAMES[key]], ["ad_name", ad.ad || "unknown"], ["ad_set", ad.adset], ["campaign", ad.campaign], ["ad_id", ad.ad_id]]
-      .filter(([, v]) => v).map(([k, v]) => ({ key: k, field_value: v }));
-  }
+  // Two fields made in GoHighLevel on December 27, 2026. The ad set, campaign and ad ID are in the note.
+  body.customFields = [["funnel", FUNNEL_NAMES[key]], ["ad_name", ad.ad || "unknown"]].map(([k, v]) => ({ key: k, field_value: v }));
   const up = await ghl("/contacts/upsert", token, body);
   const id = up.json && up.json.contact && up.json.contact.id;
   if (!up.ok || !id) {
@@ -210,6 +210,9 @@ async function saveFunnelLead(data) {
     ghl(`/contacts/${id}/tags`, token, { tags }),
     ghl(`/contacts/${id}/notes`, token, { body: note }),
   ]);
+  // Put them in "Funnel leads" at New lead. A second card for the same person is refused by GoHighLevel's own setting, and that's fine.
+  const o = await ghl("/opportunities/", token, { locationId, contactId: id, pipelineId: FUNNEL_PIPELINE, pipelineStageId: FUNNEL_NEW_LEAD, status: "open", name: business + ", " + FUNNEL_NAMES[key] });
+  if (!o.ok) console.error("[lead] GHL pipeline card not added", o.status, o.text.slice(0, 200));
   if (!t.ok) console.error("[lead] GHL add-tags failed", t.status, t.text.slice(0, 300));
   if (!n.ok) console.error("[lead] GHL note failed", n.status, n.text.slice(0, 300));
   return NextResponse.json({ ok: true });

@@ -9,8 +9,8 @@
 <body>
 <!-- The calendar can send people here after they book. It returns them to the thank-you step of the funnel they came from. -->
 <script>
-var k = "first-look"; try { k = localStorage.getItem("pd-funnel") || k; } catch (e) {}
-if (["whos-taking", "first-look", "phone-test", "second-opinion"].indexOf(k) < 0) k = "first-look";
+var k = "speed-test"; try { k = localStorage.getItem("pd-funnel") || k; } catch (e) {}
+if (["speed-test", "whos-taking", "phone-test", "second-opinion"].indexOf(k) < 0) k = "speed-test";
 (window.top === window ? window : window.top).location.replace("/go/" + k + "?booked=1");
 </script>
 </body>
