@@ -101,7 +101,7 @@ function LocalePage({ locale }) {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
               {[
-                { n: "3 · 6 · 12", l: "month plans" },
+                { n: "1", l: "paid trial month to start" },
                 { n: "3", l: "offices" },
                 { n: "5–7d", l: "to launch a site" },
                 { n: "1", l: "team, every channel" },
