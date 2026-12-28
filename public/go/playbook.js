@@ -39,9 +39,9 @@ export function sheet(p, o = {}) {
   <section class="aim"><h2>The aim</h2><p class="big"><span>${money(m.now)} <i>&rarr;</i></span> <span>${money(m.goal)}</span></p><p>a month, ${p.x} times bigger. It's an aim, not a promise.</p>
     <div class="steps">${p.quarters.map((q) => `<div><i style="height:${Math.max(10, Math.round((q.goal / top) * 140))}px"></i><b>${short(q.goal)}</b><span>${q.when.split(" to ")[1].slice(0, 3)}</span></div>`).join("")}</div>${p.slow ? `<p class="fine">${p.slow}</p>` : ""}</section>
   ${m.job ? `<section class="true"><h2>What has to be true</h2>
-    <div class="tb"><div class="hd"><span></span><b>Now</b><b class="to">Month 12</b></div>${row(cap(units) + " a month", n(m.jobsNow), n(m.jobs))}${row("A normal " + unit, money(m.job), money(m.price))}${m.estimates ? row("Estimates a month", n(m.jobsNow * 3), n(m.estimates)) : ""}${row("Money from past customers and partners", "", money(m.again))}${row("Ads that month", "", money(p.months[11].ads))}${row("Ads, all year", "", money(p.adsYear))}</div>
-    <p class="so">That takes about ${m.hands[3]} times the hands you have today. The hard part is finding good people, so the hiring starts in ${p.months[4].m}.</p>
-    <p class="fine">Worked out from ${money(m.now)} a month and ${money(m.job)} a ${unit}. It guesses that ${m.estimates ? "you win one estimate in three, that " : ""}half the added work comes from ads, and that ads cost a tenth of the price.</p></section>` : ""}
+    <div class="tb"><div class="hd"><span></span><b>Now</b><b class="to">Month 12</b></div>${row(cap(units) + " a month", n(m.jobsNow), n(m.jobs))}${row("A normal " + unit, money(m.job), money(m.price))}${m.estimates ? row("Estimates a month", n(m.jobsNow * m.win), n(m.estimates)) : ""}${T.est && !T.shop ? row("Money from past customers and partners", "", money(m.again)) : ""}${row("Ads that month", "", money(p.months[11].ads))}${row("Ads, all year", "", money(p.adsYear))}</div>
+    <p class="so">That takes about ${m.hands[3]} times as many ${units} as today. The hard part is finding good people, so you start looking in ${p.months[1].m}.</p>
+    <p class="fine">Worked out from ${money(m.now)} a month and ${money(m.job)} a ${unit}. It guesses that ${m.estimates ? `you win one estimate in ${m.win === 2 ? "two" : "three"}, that ` : ""}half the added work comes from ads, and that ads cost a tenth of the price.</p></section>` : ""}
   <section class="year"><h2>Month by month</h2>${p.quarters.map((q, i) => `<div class="qtr"><h3><span>${q.when}</span>${q.t}</h3>${p.months.slice(i * 3, i * 3 + 3).map((x) => card(x, o.open && x.n === 1)).join("")}</div>`).join("")}</section>
   <section class="fri"><h2>Five numbers, every Friday</h2><ol>${p.friday.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ol></section>
   <section class="stop"><h2>Stop doing</h2><ul>${p.stop.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
@@ -64,7 +64,7 @@ export function mount(root, opts = {}) {
   }
   const track = (ev, custom) => { if (!test && window.fbq) window.fbq(custom ? "trackCustom" : "track", ev, { content_name: NAME, content_category: KEY }); };
 
-  const page = (html, foot, cls = "") => `<header><span>${MARK}Pierson Digital</span></header><main class="${cls}">${html}</main>${foot ? `<footer>© 2026 Pierson Digital. <a href="/privacy">Privacy</a> <a href="/terms">Terms</a><br>Not part of Facebook or Google, and not endorsed by them.</footer>` : ""}`;
+  const page = (html, foot, cls = "") => `<header><span>${MARK}Pierson Digital</span></header><main class="${cls}">${html}</main>${foot ? `<footer>© 2026 Pierson Digital. <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <br>Champaign, Dallas and Nashville.<br>Not part of Facebook or Google, and not endorsed by them.</footer>` : ""}`;
   const chips = (k, h, list, show = (x) => x) => `<div class="ask" role="group" aria-label="${h}"><h2>${h}</h2><div class="${list.length === 3 ? "three" : ""}">${list.map((x) => `<button data-a="${k}" data-v="${esc(x)}" aria-pressed="${S.me[k] === x}">${show(x)}</button>`).join("")}</div></div>`;
   const field = (id, label, ac, type = "text") => `<label for="${id}">${label}</label><input id="${id}" type="${type}" autocomplete="${ac}" maxlength="160" value="${esc(S.me[id])}">`;
   const biz = () => (S.pick && S.pick.name) || S.typed || "your business";
@@ -147,7 +147,7 @@ export function mount(root, opts = {}) {
   // Names from Google while they type.
   let wait = null, seq = 0;
   async function suggest(text) {
-    if (pre) return opts.samples.filter((x) => !text || x.business.toLowerCase().includes(text.toLowerCase())).concat(text ? opts.samples.filter((x) => !x.business.toLowerCase().includes(text.toLowerCase())) : []).map((x) => ({ id: "sample", name: x.business, where: x.real ? "A real check, done tonight" : "Example, Champaign, IL", town: x.town, trade: x.trade, word: x.word, sample: x }));
+    if (pre) return opts.samples.filter((x) => !text || x.business.toLowerCase().includes(text.toLowerCase())).concat(text ? opts.samples.filter((x) => !x.business.toLowerCase().includes(text.toLowerCase())) : []).map((x) => ({ id: "sample", name: x.business, where: x.real ? "Our own real check, December 28" : "Example, Champaign, IL", town: x.town, trade: x.trade, word: x.word, sample: x }));
     if (text.length < 3) return [];
     const r = await fetch("/api/find?q=" + encodeURIComponent(text) + "&t=" + token).then((x) => x.json()).catch(() => ({})); return r.ok ? r.places : [];
   }
