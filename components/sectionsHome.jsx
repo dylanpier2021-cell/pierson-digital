@@ -106,7 +106,7 @@ export function WhatYouSee() {
   return (
     <section className="tp-sec" id="why">
       <div className="cc-container">
-        <div className="tp-head"><h2 className="cc-h2">Every week, you see what it made you.</h2></div>
+        <div className="tp-head"><h2 className="cc-h2">Every week, you see what came in.</h2></div>
         <table className="tp-table">
           <thead><tr><th scope="col">Nice to know</th><th scope="col">What we show you</th></tr></thead>
           <tbody>

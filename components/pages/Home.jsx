@@ -17,10 +17,12 @@ export default function HomePage() {
       <LeakToFix />
       <OpenSample />
       <WhatYouSee />
-      <ForNotFor />
-      <Locations />
-      <Guarantee />
-      <FaqSection />
+      <div className="tp-rest-of-home">
+        <ForNotFor />
+        <Locations />
+        <Guarantee />
+        <FaqSection />
+      </div>
       <FinalTap />
     </Layout>
   );

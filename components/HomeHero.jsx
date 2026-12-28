@@ -43,12 +43,12 @@ function SearchScreen({ s }) {
 function TextScreen({ s }) {
   return (
     <div className="tp-scr">
-      <div className="tp-missed"><Icon.phoneMissed size={16} /><span>Missed call, 6:42 PM</span></div>
+      <div className="tp-missed"><Icon.phone size={15} /><span>Missed call, 6:42 PM</span></div>
       <p className="tp-msg tp-msg--us">Sorry we missed you! What can we help with?</p>
       <p className="tp-msg">{s.ask}</p>
       <p className="tp-msg tp-msg--us">We can help. Does Thursday at 9 work for a look?</p>
       <p className="tp-msg">Perfect, thank you.</p>
-      <p className="tp-note tp-note--flat">Sent by itself while you're on a job.</p>
+      <p className="tp-note tp-note--flat">The first text goes out by itself.</p>
     </div>
   );
 }
