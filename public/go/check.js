@@ -5,13 +5,21 @@ const nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd",
 const LVL = { 2: "Then this", 1: "Later", 0: "Good" };
 export const level = (l) => LVL[l];
 
+const list = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "");
+const ahead = (Q, k = 3) => list(Q.top.filter((r) => !r.you && r.name).slice(0, k).map((r) => r.name.split(/ [-|:] |, /)[0].slice(0, 34).trim())); // who Google puts first, by name
+
 export function findings(F) {
   const out = [], add = (id, l, w, src, t, p, how, fix) => out.push({ id, l, w: l ? w : 0, src, t, p, how, fix });
   const L = F.listing, Q = F.search, S = F.site, V = F.speed, rivals = Q ? Q.top.filter((r) => !r.you) : [];
+  if (F.wrong) add("filed", 2, 120, "Google Maps", `Google has you filed as "${F.wrong.was}".`, `You said ${F.wrong.is}. So people looking for that see somebody else.`, "In your Google listing, change the main category. It takes two minutes.", `Change your main Google category from "${F.wrong.was}" to what you do.`);
+  const N = F.late;
+  if (N) { const q = `"${N.word} in ${N.town}"`, open = N.top.slice(0, 3).filter((r) => !r.you && r.always).length, shut = L && !L.always && L.closes && open;
+    if (!N.place || N.place > 3) add("late", 2, 105, "Google Maps", `${cap(N.word)}? Google says ${ahead(N, 2)}, not you.`, `We searched ${q}. ${N.place ? `You were ${nth(N.place)}.` : `You weren't in the first ${N.of}.`}${shut ? ` Google says you close at ${L.closes}. ${open > 1 ? `${open === 3 ? "All three" : "Two"} of the ones it puts first are` : "One of the ones it puts first is"} open all night.`.replace("All three of the ones it puts first", "The three it puts first") : ""}`, "If someone picks up at night, change your Google hours to say so. Then make one page with those exact words as its name.", `Make a page on your website called "${cap(N.word)} in ${N.town}"${shut ? ", and fix your Google hours if you answer at night" : ""}.`);
+    else add("late", 0, 0, "Google Maps", `You're ${nth(N.place)} for ${q}.`, "Those people hire whoever comes up first."); }
   if (Q) {
     const what = `"${Q.word} in ${Q.town}"`;
-    if (!Q.place) add("place", 2, 95, "Google Maps", `You don't show up for ${what}.`, `We looked at the first ${Q.of}. You're not there.`, "Set your main category to exactly what you do. Then get reviews and photos every week.", `Set your Google category to exactly "${Q.word}", so people searching for it can find you.`);
-    else if (Q.place > 3) add("place", 2, 80, "Google Maps", `You're ${nth(Q.place)} for ${what}.`, "Google's map box shows three names before anyone taps for more.", "Reviews, photos and a page for each job move you up. Start with reviews.", `Get from ${nth(Q.place)} to the first three for ${what}. Reviews and weekly photos come first.`);
+    if (!Q.place) add("place", 2, 98, "Google Maps", `Google puts ${ahead(Q)} first. You're not there.`, `We searched ${what} and looked at the first ${Q.of}.`, "Set your main category to exactly what you do. Then get reviews and photos every week.", `Set your Google category to exactly "${Q.word}", so people searching for it can find you.`);
+    else if (Q.place > 3) add("place", 2, 92, "Google Maps", `Google puts ${ahead(Q)} ahead of you.`, `We searched ${what}. You were ${nth(Q.place)}. Google's map box shows three names before anyone taps for more.`, "Reviews, photos and a page for each job move you up. Start with reviews.", `Get from ${nth(Q.place)} to the first three for ${what}. Reviews and weekly photos come first.`);
     else add("place", 0, 0, "Google Maps", `You're ${nth(Q.place)} for ${what}.`, "You're in the first three. Stay there.");
   }
   if (L && typeof L.count === "number") {
@@ -44,6 +52,8 @@ export function findings(F) {
   return out.sort((a, b) => b.l - a.l || b.w - a.w);
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// One line for the form, so they know what's waiting. Only what was really found.
+export const tease = (l) => { const x = l.find((y) => y.l); if (!x) return ""; return { filed: "The first one is how Google has you filed.", late: "The first one is who Google names when it can't wait.", place: "The first one is who Google puts ahead of you.", reviews: "The first one is your reviews against theirs.", hidden: "The first one is hiding your website from Google.", speed: "The first one is how slow your website is on a phone.", missed: "The first one is what happens to missed calls." }[x.id] || ""; };
 // The three fixes that go into month one, and the review numbers for month two.
 export const forPlan = (list) => list.filter((x) => x.l && x.fix && !["place", "reviews"].includes(x.id)).slice(0, 3).map((x) => x.fix);
 export const reviewsOf = (F) => { if (!F.listing || typeof F.listing.count !== "number" || !F.search) return null; const top = F.search.top.filter((r) => !r.you).slice(0, 5).reduce((m, r) => Math.max(m, r.count || 0), 0); return top ? { you: F.listing.count, top } : null; };

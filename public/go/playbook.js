@@ -6,7 +6,7 @@
 // mount(root, { door, preview, samples, onView }). In preview nothing is sent and the check shows a saved example.
 import { whichAd } from "./ad.js";
 import { make, asText, math, money, TRADES, tradeOf, AIMS, MISSED, MONTHS } from "./plan.js";
-import { findings, forPlan, reviewsOf, level } from "./check.js";
+import { findings, forPlan, reviewsOf, level, tease } from "./check.js";
 
 const CALENDAR = "https://api.leadconnectorhq.com/widget/booking/WD29jXNzNI40oG2KgKFG"; // Pierson Digital's 30-minute calendar in GoHighLevel
 const PIXEL = "1478279757334117", KEY = "playbook", NAME = "The 12-Month Playbook";
@@ -35,6 +35,7 @@ export function sheet(p, o = {}) {
   const row = (a, b, c) => `<div><span>${a}</span><b>${b}</b>${c ? `<b class="to">${c}</b>` : "<b></b>"}</div>`;
   return `${o.example ? `<p class="flag">Example. The business and its numbers are made up. Yours is written from your own check.</p>` : ""}
   <section class="cover"><img src="${o.base || ""}img/plan.jpg" alt="" width="984" height="636"><div><small>The 12-Month Playbook</small><h1>${esc(p.business)}</h1><p>${p.from} to ${p.to}</p></div></section>
+  ${(o.found || []).length ? `<section class="paper"><h2>What we found</h2>${o.found.map((x) => `<div><b>${esc(x.t)}</b><p>${esc(x.p || "")}</p>${x.how ? `<p><i>Do this:</i> ${esc(x.how)}</p>` : ""}<small>${x.src}</small></div>`).join("")}</section>` : ""}
   ${o.type ? `<form class="mine" novalidate><p>${m.job ? "Your numbers. Change them any time." : `Put in your real numbers. See what ${p.x} times bigger takes.`}</p><div class="two"><div><label for="sales">Sales a month</label><input id="sales" inputmode="numeric" autocomplete="off" value="${money(m.now)}"></div><div><label for="job">A normal ${unit}</label><input id="job" inputmode="numeric" autocomplete="off" placeholder="$1,500" value="${m.job ? money(m.job) : ""}"></div></div><p class="err" role="alert"></p><button class="line">Work it out</button></form>` : ""}
   <section class="aim"><h2>The aim</h2><p class="big"><span>${money(m.now)} <i>&rarr;</i></span> <span>${money(m.goal)}</span></p><p>a month, ${p.x} times bigger. It's an aim, not a promise.</p>
     <div class="steps">${p.quarters.map((q) => `<div><i style="height:${Math.max(10, Math.round((q.goal / top) * 140))}px"></i><b>${short(q.goal)}</b><span>${q.when.split(" to ")[1].slice(0, 3)}</span></div>`).join("")}</div>${p.slow ? `<p class="fine">${p.slow}</p>` : ""}</section>
@@ -54,7 +55,7 @@ export function mount(root, opts = {}) {
   const pre = !!opts.preview, D = DOORS[opts.door] || DOORS.playbook, base = opts.base || "/go/", q = new URLSearchParams(location.search), test = pre || q.has("test"), top = () => window.scrollTo(0, 0);
   let store = null; try { store = window.localStorage; } catch (e) {}
   const ad = pre ? {} : whichAd(location.search, store || { getItem: () => null, setItem() {} });
-  const S = { view: "start", typed: "", pick: null, url: "", F: {}, run: 0, busy: {}, me: pre ? { firstName: "Sam", phone: "217 555 0100", email: "sam@example.com" } : {} };
+  const S = { view: "start", typed: "", pick: null, url: "", word: "", fix: "", F: {}, run: 0, busy: {}, me: pre ? { firstName: "Sam", phone: "217 555 0100", email: "sam@example.com" } : {} };
   const token = Array.from({ length: 24 }, () => "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)]).join("");
   root.classList.add("qk", "pk");
   if (!test && !window.fbq) {
@@ -68,7 +69,9 @@ export function mount(root, opts = {}) {
   const chips = (k, h, list, show = (x) => x) => `<div class="ask" role="group" aria-label="${h}"><h2>${h}</h2><div class="${list.length === 3 ? "three" : ""}">${list.map((x) => `<button data-a="${k}" data-v="${esc(x)}" aria-pressed="${S.me[k] === x}">${show(x)}</button>`).join("")}</div></div>`;
   const field = (id, label, ac, type = "text") => `<label for="${id}">${label}</label><input id="${id}" type="${type}" autocomplete="${ac}" maxlength="160" value="${esc(S.me[id])}">`;
   const biz = () => (S.pick && S.pick.name) || S.typed || "your business";
-  const from = () => { const l = findings(S.F), t = (S.pick && S.pick.trade) || S.trade || "other"; return { business: biz(), town: (S.pick && S.pick.town) || S.town || "", trade: t, word: S.pick && S.pick.word, makes: S.me.makes, aim: S.me.aim, spends: S.me.spends, missed: S.me.missed, sales: S.me.sales, job: S.me.job, fixes: forPlan(l), reviews: reviewsOf(S.F), ...startOf(opts.today) }; };
+  const from = () => { const l = findings(S.F), t = (S.pick && S.pick.trade) || S.trade || "other"; return { business: biz(), town: (S.pick && S.pick.town) || S.town || "", trade: t, word: (S.pick && S.pick.word) || S.word, makes: S.me.makes, aim: S.me.aim, spends: S.me.spends, missed: S.me.missed, sales: S.me.sales, job: S.me.job, fixes: forPlan(l), reviews: reviewsOf(S.F), ...startOf(opts.today) }; };
+  const inApp = !pre && /FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent); // Facebook's own browser can't save a PDF, so there they mail it to themselves
+  const whole = (p) => { const l = findings(S.F).filter((x) => x.l); return (l.length ? "WHAT WE FOUND\n" + l.map((x, i) => `${i + 1}. ${x.t}${x.how ? ` Do this: ${x.how}` : ""}`).join("\n") + "\n\n" : "") + asText(p); };
   const cta = () => big(S.me) ? `<div class="last"><h2>Want us to run it with you?</h2><p>Book 30 minutes with Dylan. We'll go through your playbook, look up who's running ads against you, and tell you what we'd do first.</p><button class="go" data-book>Book a call</button></div>` : `<div class="last"><h2>This one's yours to keep.</h2><p>Start with month one. We work best with businesses past $15,000 a month, so come back when you're there.</p></div>`;
 
   const V = {
@@ -78,11 +81,11 @@ export function mount(root, opts = {}) {
       <button class="peek" data-sample><img src="${base}img/example-pages.jpg" alt="Pages from the example playbook" width="960" height="640"><span>Read a whole one first</span></button>
       <div class="get"><div><b>What's holding you back</b><p>Your Google listing, your reviews against theirs, your website, your missed calls.</p></div><div><b>The math</b><p>How many jobs, at what price, with how many people.</p></div><div><b>12 months of what to do</b><p>What to sell, what to spend, and the words to say.</p></div></div>`, true),
     manual: () => page(`<h1 class="mid left">Two more things.</h1><p class="sub left">So the check looks at the right business.</p><form novalidate><label for="town">Your town</label><input id="town" autocomplete="address-level2" maxlength="60" placeholder="Champaign" value="${esc(S.town)}"><label for="url" class="gap">Your website, if you have one</label><input id="url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="yourbusiness.com" value="${esc(S.url)}"><p class="err" role="alert"></p><button class="go">Next</button></form>`),
-    trade: () => page(`<h1 class="mid left">What do you do?</h1><div class="ask"><div>${Object.entries(TRADES).map(([k, t]) => `<button data-trade="${k}">${t.label}</button>`).join("")}</div></div>`),
+    trade: () => page(`<h1 class="mid left">What do you do?</h1><div class="ask"><div>${Object.entries(TRADES).filter(([k]) => k !== "other").map(([k, t]) => `<button data-trade="${k}">${t.label}</button>`).join("")}</div></div><form novalidate class="own"><label for="what">Not there? Type it</label><input id="what" autocomplete="off" maxlength="40" placeholder="garage door company" value="${esc(S.word)}"><p class="err" role="alert"></p><button class="line">Next</button></form>`),
     where: () => page(`<p class="dot">1 of 3</p>${chips("makes", "What does the business make a month?", MAKES)}${chips("aim", "How big do you want it in 12 months?", AIMS, (x) => x[0] + " times")}<p class="note">Your answers stay with us.</p>`),
     how: () => page(`<p class="dot">2 of 3</p>${chips("spends", "How much a month would you put into growing it?", SPENDS)}${chips("missed", "What happens when you miss a call?", MISSED)}<p class="note">Your answers stay with us.</p>`),
     // If the check is already back, say how many things it really found. If not, don't.
-    form: () => { const k = S.busy.check ? 0 : findings({ ...S.F, missed: S.me.missed }).filter((x) => x.l && !(x.id === "ads" && S.busy.speed)).length; return page(`<p class="dot">3 of 3</p><h1 class="mid left">${k > 1 ? `We found ${k} things to fix.` : "Where can we reach you?"}</h1><p class="sub left">${k > 1 ? "Where can we reach you? Then you see them, and your playbook." : "Then you see your check and your playbook."}</p><form novalidate class="four">${field("firstName", "First name", "given-name")}${field("phone", "Mobile number", "tel", "tel")}${field("email", "Email", "email", "email")}
+    form: () => { const seen = S.busy.check ? [] : findings({ ...S.F, missed: S.me.missed }).filter((x) => x.l && !(x.id === "ads" && S.busy.speed)), k = seen.length; return page(`<p class="dot">3 of 3</p><h1 class="mid left">${k > 1 ? `We found ${k} things to fix.` : "Where can we reach you?"}</h1><p class="sub left">${k > 1 ? `${tease(seen)} Where can we reach you?`.trim() : "Then you see your check and your playbook."}</p><form novalidate class="four">${field("firstName", "First name", "given-name")}${field("phone", "Mobile number", "tel", "tel")}${field("email", "Email", "email", "email")}
       <label class="c"><input type="checkbox" id="textOk" ${S.me.textOk ? "checked" : ""}><span>Optional: Pierson Digital can text me about this, including automated texts. Message and data rates may apply. Message frequency varies. Reply STOP to opt out, HELP for help. I don't have to agree to book or buy anything.</span></label>
       <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave this empty<input id="company_url" tabindex="-1" autocomplete="off"></label></div>
       <p class="err" role="alert"></p><button class="go">Show me</button></form><p class="note">We may call or email you about it. <a href="/privacy">Privacy</a></p>`); },
@@ -90,7 +93,7 @@ export function mount(root, opts = {}) {
     check: () => {
       const l = findings(S.F), bad = l.filter((x) => x.l), good = l.filter((x) => !x.l), one = bad[0], Q = S.F.search, wait = S.busy.speed;
       const item = (x, i) => `<li class="l${x.l}"><small>${i ? level(x.l) : "Start here"}<span>${x.src}</span></small><b>${esc(x.t)}</b>${x.p ? `<p>${esc(x.p)}</p>` : ""}${x.l && x.how ? `<p class="do"><span>Do this</span>${esc(x.how)}</p>` : ""}</li>`;
-      return page(`<p class="dot">${esc(biz())}</p>${one ? `<h1 class="mid left">${bad.length === 1 ? "One thing" : `${bad.length} things`} to fix.</h1><p class="sub left">Start with the first one.</p>` : `<h1 class="mid left">We didn't find anything broken.</h1><p class="sub left">So the plan is about growing, not fixing.</p>`}
+      return page(`<p class="dot">${esc(biz())}</p>${S.F.cat && !S.F.wrong ? `<p class="cat">Google lists you as "${esc(S.F.cat)}". <button data-wrong>That's not what we do</button></p>` : ""}${one ? `<h1 class="mid left">${bad.length === 1 ? "One thing" : `${bad.length} things`} to fix.</h1><p class="sub left">Start with the first one.</p>` : `<h1 class="mid left">We didn't find anything broken.</h1><p class="sub left">So the plan is about growing, not fixing.</p>`}
         ${bad.length ? `<ol class="finds">${bad.map(item).join("")}</ol>` : ""}
         ${wait ? `<p class="note">Google is still testing your website. It shows up here when it's done.</p>` : ""}
         ${Q && Q.top.length ? `<div class="rank"><h2>Who people see for "${esc(Q.word)} in ${esc(Q.town)}"</h2>${Q.top.map((r, i) => `<div class="${r.you ? "you" : ""}"><i>${r.at || i + 1}</i><span>${esc(r.you ? "You" : r.name)}</span><b>${r.count || 0}</b></div>`).join("")}<p class="fine">Number of reviews. Google Maps, ${esc(S.F.when || "today")}. The order moves with where people are.</p></div>` : ""}
@@ -98,7 +101,7 @@ export function mount(root, opts = {}) {
         <div class="last"><h2>Now the plan.</h2><p>12 months, starting with ${one ? "these" : "what you have"}.</p><button class="go" data-plan>Open my playbook</button></div>
         <p class="note">We can't see your rivals' ads or how fast you answer from here. Those get looked at by hand before a call.</p>`);
     },
-    plan: () => { const p = make(from()); return page(`${sheet(p, { base, type: true, open: true })}<div class="keepit"><button class="line" data-whole>Copy the whole playbook</button></div>${cta()}`, false, "wide"); },
+    plan: () => { const p = make(from()); return page(`${sheet(p, { base, type: true, open: true, found: findings(S.F).filter((x) => x.l) })}<div class="keepit">${inApp ? `<a class="line" href="mailto:${encodeURIComponent(S.me.email || "")}?subject=${encodeURIComponent("Our 12-month playbook")}&body=${encodeURIComponent(whole(p))}">Email it to myself</a>` : `<button class="line" data-pdf>Save it as a PDF</button>`}<button class="line" data-whole>Copy all of it</button></div>${cta()}`, false, "wide"); },
     sample: () => page(`${sheet(example(), { base, example: true, open: true })}<div class="last"><h2>Now yours.</h2><p>It takes about a minute.</p><button class="go" data-mine>${D.go}</button></div>`, false, "wide"),
     book: () => page(`<img class="face" src="${base}img/dylan.jpg" alt="Dylan" width="96" height="96"><h1 class="mid">Book your call.</h1><p class="sub">30 minutes on Zoom with Dylan, who co-owns the agency.</p><div class="cal">${pre ? sample() : `<iframe title="Pick a time with Dylan" src="${CALENDAR}?${passed()}"></iframe><button class="save" data-booked>I picked my time</button>`}</div>`),
     thanks: () => page(`<h1 class="mid">You're booked.</h1><p class="sub">The Zoom link is in your email. Your playbook is one tap back.</p><button class="line" data-plan>Open my playbook</button>`),
@@ -108,14 +111,14 @@ export function mount(root, opts = {}) {
 
   const post = (path, body, ms) => { const stop = new AbortController(), t = setTimeout(() => stop.abort(), ms); return fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: stop.signal }).then((r) => r.json()).catch(() => ({ ok: false })).finally(() => clearTimeout(t)); };
   // The check starts the moment they pick their business, and runs while they tap and type.
-  function begin() {
+  function begin(fixed) {
     const mine = ++S.run; S.F = {}; S.busy = { check: true, speed: false };
     if (pre) { const e = S.pick.sample; S.F = { ...JSON.parse(JSON.stringify(e.facts)), when: "December 28" }; S.trade = e.trade; S.busy = {}; S.job = new Promise((r) => setTimeout(r, 300)); return; }
     const speed = (url) => { if (!url) return; S.url = S.url || url; S.busy.speed = true; post("/api/speed", { url }, 90000).then((r) => { if (S.run !== mine) return; S.busy.speed = false; if (r.ok) S.F.speed = r; if (S.view === "check") { const y = scrollY; draw(); scrollTo(0, y); } else if (S.view === "load") tick(); }); };
     if (S.url) speed(S.url);
-    S.job = post("/api/check", { id: S.pick && S.pick.id, token, url: S.url, town: S.town, trade: S.trade }, 25000).then((r) => {
+    S.job = post("/api/check", { id: S.pick && S.pick.id, token, url: S.url, town: S.town, trade: S.trade, word: S.word, fix: !!fixed }, 25000).then((r) => {
       if (S.run !== mine) return; S.busy.check = false;
-      if (r.ok) { for (const k of ["listing", "search", "site"]) if (r[k]) S.F[k] = r[k]; S.F.when = r.when; if (S.pick) { S.pick.trade = tradeOf(r.type); S.pick.town = r.town || S.pick.town; S.pick.word = r.word; if (S.pick.trade !== "other") S.trade = S.pick.trade; } if (!S.url && r.url) speed(r.url); }
+      if (r.ok) { for (const k of ["listing", "search", "late", "cat", "site"]) if (r[k]) S.F[k] = r[k]; S.F.when = r.when; if (S.pick) { S.pick.trade = r.trade || tradeOf(r.type); if (fixed && r.cat) S.F.wrong = { was: r.cat, is: S.word || TRADES[S.trade].word }; S.fix = ""; S.pick.town = r.town || S.pick.town; S.pick.word = r.word; if (S.pick.trade !== "other") S.trade = S.pick.trade; } if (!S.url && r.url) speed(r.url); }
       tick();
     });
   }
@@ -140,9 +143,9 @@ export function mount(root, opts = {}) {
   function go(view) { S.view = view; draw(); top(); opts.onView && opts.onView(view); }
   const afterPick = () => { begin(); go("where"); };
   // Kept on their own phone, so they can open the playbook again. Their answers and Google's ID for the business, nothing Google said about it.
-  const KEEP = "pd-playbook", keep = () => { if (!pre) try { store.setItem(KEEP, JSON.stringify({ id: S.pick && S.pick.id, typed: S.typed, url: S.pick ? "" : S.url, town: S.town, trade: S.trade, me: Object.fromEntries(["makes", "aim", "spends", "missed", "sales", "job"].map((k) => [k, S.me[k]])) })); } catch (e) {} };
+  const KEEP = "pd-playbook", keep = () => { if (!pre) try { store.setItem(KEEP, JSON.stringify({ id: S.pick && S.pick.id, typed: S.typed, url: S.pick ? "" : S.url, town: S.town, trade: S.trade, word: S.word, fixed: !!S.F.wrong, me: Object.fromEntries(["makes", "aim", "spends", "missed", "sales", "job"].map((k) => [k, S.me[k]])) })); } catch (e) {} };
   let old = null; try { old = pre ? null : JSON.parse(store.getItem(KEEP)); } catch (e) {} if (!old || !old.me || !old.me.makes) old = null;
-  const again = () => { S.pick = old.id ? { id: old.id, name: old.typed } : null; S.typed = old.typed; S.url = old.url || ""; S.town = old.town; S.trade = old.trade; Object.assign(S.me, old.me); begin(); run(); };
+  const again = () => { S.pick = old.id ? { id: old.id, name: old.typed } : null; S.typed = old.typed; S.url = old.url || ""; S.town = old.town; S.trade = old.trade; S.word = old.word || ""; Object.assign(S.me, old.me); begin(old.fixed); run(); };
 
   // Names from Google while they type.
   let wait = null, seq = 0;
@@ -163,7 +166,9 @@ export function mount(root, opts = {}) {
       one("form").onsubmit = async (e) => { e.preventDefault(); const t = i.value.trim(); if (pre) { S.pick = (await suggest(t))[0]; S.typed = S.pick.name; return afterPick(); } if (t.length < 2) return bad("Type your business name first.", "biz"); S.typed = t; const l = await suggest(t); if (l.length) { await show(); one(".err").textContent = "Tap yours in the list."; } else { S.pick = null; go("manual"); } };
     }
     if (S.view === "manual") one("form").onsubmit = (e) => { e.preventDefault(); S.town = one("#town").value.trim(); const w = one("#url").value.trim(); S.url = address(w); if (!S.town) return bad("Add your town.", "town"); if (w && !S.url) return bad("Type a web address, like yourbusiness.com.", "url"); go("trade"); };
-    on("[data-trade]", (e) => { S.trade = e.currentTarget.dataset.trade; afterPick(); });
+    const did = (t, w) => { S.trade = t; S.word = w; if (S.pick) { S.pick.trade = t; S.pick.word = w; } if (!S.fix) return afterPick(); if (pre) { S.F.wrong = { was: S.fix, is: w || TRADES[t].word }; S.fix = ""; return go("check"); } begin(true); S.since = Date.now(); go("load"); S.job.then(() => { S.F.missed = S.me.missed; tick(); }); setTimeout(tick, 25500); };
+    on("[data-trade]", (e) => did(e.currentTarget.dataset.trade, ""));
+    if (S.view === "trade") one("form").onsubmit = (e) => { e.preventDefault(); const w = one("#what").value.trim(); if (w.length < 3) return bad("Type what you do, like garage door company.", "what"); did(tradeOf(w), w.toLowerCase()); };
     on("[data-a]", (e) => { const b = e.currentTarget, k = b.dataset.a; S.me[k] = b.dataset.v; root.querySelectorAll(`[data-a="${k}"]`).forEach((x) => x.setAttribute("aria-pressed", x === b)); const v = S.view, next = v === "where" ? S.me.makes && S.me.aim && "how" : S.me.spends && S.me.missed && "form"; if (next) { clearTimeout(S.t); S.t = setTimeout(() => { if (S.view === v) go(next); }, 250); } });
     if (S.view === "form") one("form").onsubmit = async (e) => {
       e.preventDefault(); if (one("#company_url").value) return run(); // a robot filled the hidden box: save nothing
@@ -174,7 +179,9 @@ export function mount(root, opts = {}) {
       run();
     };
     const mine = one(".mine"); if (mine) mine.onsubmit = (e) => { e.preventDefault(); const s = dollars(one("#sales").value), j = dollars(one("#job").value); if (!s) return bad("Type a number, like 30,000.", "sales"); if (!j) return bad("Type a number, like 1,500.", "job"); if (j > s) return bad("That's more than you make a month. Check both numbers.", "job"); S.me.sales = s; S.me.job = j; keep(); const y = scrollY; draw(); scrollTo(0, y); };
-    on("[data-copy]", (e) => say(e.currentTarget, e.currentTarget.dataset.copy)); on("[data-whole]", (e) => say(e.currentTarget, asText(make(from()))));
+    on("[data-copy]", (e) => say(e.currentTarget, e.currentTarget.dataset.copy)); on("[data-whole]", (e) => say(e.currentTarget, whole(make(from()))));
+    on("[data-pdf]", (e) => { if (pre) return void (e.currentTarget.textContent = "On the live page, this saves a PDF"); const d = [...root.querySelectorAll("details")].filter((x) => !x.open); d.forEach((x) => (x.open = true)); const t = document.title; document.title = biz() + ", 12-month playbook"; setTimeout(() => { window.print(); document.title = t; d.forEach((x) => (x.open = false)); }, 60); });
+    on("[data-wrong]", () => { S.fix = S.F.cat; go("trade"); });
     on("[data-book]", () => go("book")); on("[data-plan]", () => go("plan")); on("[data-sample]", () => go("sample")); on("[data-mine]", () => go("start")); on("[data-again]", again); on("[data-booked]", booked); on("[data-t]", () => go("thanks"));
     if (pre) root.querySelectorAll("footer a, .note a").forEach((a) => a.removeAttribute("href"));
   }
