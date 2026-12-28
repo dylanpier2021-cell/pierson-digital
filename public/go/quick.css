@@ -30,3 +30,7 @@
 @media(prefers-reduced-motion:reduce){.qk .spin{animation-duration:4s}}
 .qk .last p{color:#444;margin:0 0 18px;text-wrap:balance}.qk .last h2{margin-bottom:8px}
 .qk .four input:not([type=checkbox]){height:58px;margin-bottom:16px;font-size:19px}.qk .c{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:13px;line-height:1.45;color:#5c5c5c;margin:4px 0}.qk .c input{flex:none;width:24px;height:24px;margin:0;accent-color:#0b2a1f}.qk .c span{flex:1;min-width:0}.qk .note a{color:inherit}
+
+.qk .ask{margin-top:26px}.qk .ask h2{font-size:21px;letter-spacing:-.02em}.qk .ask>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.qk [data-a]{min-height:60px;padding:6px 8px;border:2px solid #0a0a0a;border-radius:16px;background:#fff;color:#0a0a0a;font:600 16px/1.2 Inter,system-ui,sans-serif;cursor:pointer}.qk [data-a]:hover{background:#f3f3f3}.qk [data-a][aria-pressed=true]{background:#0b2a1f;border-color:#0b2a1f;color:#fff}
+.qk li em{display:block;font-style:normal;font-size:16px;color:#0a0a0a;margin-top:6px}
+.qk h1.left+.sub.left{text-align:left}.qk [data-a]{font-size:18px}

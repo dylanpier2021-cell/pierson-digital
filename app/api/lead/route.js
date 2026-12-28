@@ -19,6 +19,9 @@ const GHL = "https://services.leadconnectorhq.com";
 const DEFAULT_LOCATION_ID = "xbWRB6dunUVALzKIgbMB";
 // The "Funnel leads" pipeline there and its first stage. Also ids, not secrets.
 const FUNNEL_PIPELINE = "00G77GurOYt2c2IRiar3";
+// The two questions on the form. The same lists are in public/go/quick.js. Anything else is dropped.
+const MAKES = ["Under $15K", "$15K to $30K", "$30K to $50K", "Over $50K"];
+const SPENDS = ["Under $1K", "$1K to $2K", "$2K to $5K", "Over $5K"];
 const FUNNEL_NEW_LEAD = "a264e3e4-aa62-468d-abd9-3135ad38edc5";
 
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -164,11 +167,14 @@ async function saveFunnelLead(data) {
   // Which ad brought them. The page read it from the link on their first visit.
   const from = data.ad && typeof data.ad === "object" ? data.ad : {};
   const ad = Object.fromEntries(["source", "campaign", "adset", "ad", "ad_id"].map((k) => [k, clean(from[k], 120)]));
+  const makes = MAKES.includes(data.makes) ? data.makes : "", spends = SPENDS.includes(data.spends) ? data.spends : "";
+  const serious = MAKES.indexOf(makes) > 0 && SPENDS.indexOf(spends) > 0 ? "Yes" : makes && spends ? "Not yet" : "";
   const stage = data.stage === "finished" ? "finished" : "started";
   const textOk = data.textOk === true;
 
   const tags = ["funnel: " + key, "stage: " + stage, "source: website", ad.ad ? "ad: " + ad.ad.toLowerCase() : "ad: unknown"];
   if (stage === "finished") tags.push(data.fit === true ? "fit: yes" : "fit: no");
+  if (serious) tags.push(serious === "Yes" ? "serious owner" : "not yet a fit");
   tags.push(textOk ? "texts: yes" : "texts: no");
 
   const note = [
@@ -177,6 +183,8 @@ async function saveFunnelLead(data) {
     ad.adset && "Ad set: " + ad.adset,
     ad.campaign && "Campaign: " + ad.campaign,
     ad.ad_id && "Ad ID: " + ad.ad_id,
+    makes && "Business makes a month: " + makes,
+    spends && "Would spend a month: " + spends,
     ...answers.map(([k, v]) => k + ": " + v),
     tool.length && "What they typed into the free tool:",
     ...tool.map(([k, v]) => k + ": " + v),
@@ -198,8 +206,8 @@ async function saveFunnelLead(data) {
 
   const body = { locationId, firstName, email, phone, companyName: business, source: "Funnel: " + FUNNEL_NAMES[key] };
   if (/^[^\s]+\.[^\s]{2,}$/.test(website)) body.website = /^https?:\/\//i.test(website) ? website : "https://" + website;
-  // Two fields made in GoHighLevel on December 27, 2026. The ad set, campaign and ad ID are in the note.
-  body.customFields = [["funnel", FUNNEL_NAMES[key]], ["ad_name", ad.ad || "unknown"]].map(([k, v]) => ({ key: k, field_value: v }));
+  // Fields made in GoHighLevel on December 27, 2026. The ad set, campaign and ad ID are in the note.
+  body.customFields = [["funnel", FUNNEL_NAMES[key]], ["ad_name", ad.ad || "unknown"], ["business_makes_a_month", makes], ["would_spend_a_month", spends], ["serious_owner", serious]].filter(([, v]) => v).map(([k, v]) => ({ key: k, field_value: v }));
   const up = await ghl("/contacts/upsert", token, body);
   const id = up.json && up.json.contact && up.json.contact.id;
   if (!up.ok || !id) {
