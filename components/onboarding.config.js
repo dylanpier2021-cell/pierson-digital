@@ -85,6 +85,19 @@ export const SECTIONS = [
       { name: "notes", label: "Anything else we should know?", type: "textarea", rows: 3, max: 1500 },
     ],
   },
+  {
+    // The "before" picture. Without it nobody can say what changed by day 30.
+    key: "today",
+    title: "Where you are today",
+    intro: "Rough guesses are fine. On day 30 we go over these with you again, so you can see what changed.",
+    fields: [
+      { name: "callsWeek", label: "New customers who call or message you in a week", type: "text", required: true, placeholder: "About 10, or not sure", max: 80 },
+      { name: "missedWeek", label: "How many of those get missed or answered late?", type: "text", required: true, placeholder: "About 3, or not sure", max: 80 },
+      { name: "jobsLastMonth", label: "New jobs last month", type: "text", required: true, placeholder: "About 12, or not sure", max: 80 },
+      { name: "customerSources", label: "Where do most new customers come from now?", type: "checkboxes", required: true, options: ["Word of mouth", "Repeat customers", "Google", "Facebook or Instagram", "Paid lead sites", "Signs or trucks", "Not sure"] },
+      { name: "goodMonth", label: "What would make these first 30 days worth it to you?", type: "textarea", help: "Your own words. One thing is plenty.", rows: 2, max: 600 },
+    ],
+  },
 ];
 
 export const ALL_FIELDS = SECTIONS.flatMap((s) => s.fields);

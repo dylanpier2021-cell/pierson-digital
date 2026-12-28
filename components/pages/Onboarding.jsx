@@ -1,5 +1,5 @@
 "use client";
-// Client onboarding: four short steps and a review, filled in by the client
+// Client onboarding: five short steps and a review, filled in by the client
 // after they pay or with Dylan during the meeting. Answers save in this
 // browser as they're typed, so a closed tab or a dropped connection loses
 // nothing. Posts to /api/onboarding, which writes everything to GoHighLevel.
