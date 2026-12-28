@@ -14,13 +14,6 @@ const { useEffect } = React;
 // page — every CTA just scrolls down to it.
 const CALENDAR_EMBED_URL = "https://api.leadconnectorhq.com/widget/booking/3J6p4WzOCbo7hYmCDdsO";
 
-// The guarantee remedy line — one place to change the wording everywhere.
-const GUARANTEE_REMEDY = "If we don't hit it, we work for free until we do.";
-
-// The guarantee's condition line. Prepares them for an ad budget without a hard number.
-const GUARANTEE_TERMS =
-  "Requires a Local Services Ads budget on top of our fee — we’ll size it to your market on the call.";
-
 // The one qualification requirement, shown on the page and in the popup.
 const REVENUE_FLOOR = "$60k+/month";
 const QUALIFIER = `For roofing companies doing ${REVENUE_FLOOR}.`;
@@ -106,24 +99,11 @@ export default function Roofers() {
           Your Competitor Isn&rsquo;t Better Than You. <span className="rf-h1-accent">He&rsquo;s Just Easier To Find.</span>
         </h1>
         <p className="rf-sub">
-          We put roofing companies at <strong>#1 on Google Maps</strong> — and guarantee you{" "}
-          <strong>5 booked calls in your first 30 days</strong>.
+          We put roofing companies at <strong>#1 on Google Maps</strong>.
         </p>
         <a className="rf-cta rf-cta--big" href="#rf-book">
           Get My Roofing Plan →
         </a>
-      </section>
-
-      {/* ── 2. The Guarantee Bar ── */}
-      <section className="rf-guarantee" aria-label="Our guarantee">
-        <div className="rf-guarantee-inner">
-          <div className="rf-guarantee-headline">
-            5 booked calls in your first 30 days — <span className="rf-guarantee-mark">guaranteed.</span>
-          </div>
-          <div className="rf-guarantee-terms">
-            {GUARANTEE_TERMS} <strong>{GUARANTEE_REMEDY}</strong>
-          </div>
-        </div>
       </section>
 
       {/* ── 3. Social proof ── */}
