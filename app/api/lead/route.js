@@ -38,9 +38,9 @@ function normalizePhone(raw) {
   return "";
 }
 
-async function ghl(path, token, body) {
+async function ghl(path, token, body, method = "POST") {
   const res = await fetch(GHL + path, {
-    method: "POST",
+    method,
     headers: {
       Authorization: "Bearer " + token,
       Version: "2021-07-28",
@@ -214,6 +214,10 @@ async function saveFunnelLead(data) {
     console.error("[lead] GHL upsert failed", up.status, up.text.slice(0, 400));
     return NextResponse.json({ ok: false, error: "crm_error" }, { status: 502 });
   }
+  // Someone who comes back can answer differently. Take off the opposite tag first, so nobody carries both "texts: yes" and "texts: no".
+  const old = [textOk ? "texts: no" : "texts: yes", serious && (serious === "Yes" ? "not yet a fit" : "serious owner")].filter(Boolean);
+  const r = await ghl(`/contacts/${id}/tags`, token, { tags: old }, "DELETE");
+  if (!r.ok) console.error("[lead] GHL remove-tags failed", r.status, r.text.slice(0, 200));
   const [t, n] = await Promise.all([
     ghl(`/contacts/${id}/tags`, token, { tags }),
     ghl(`/contacts/${id}/notes`, token, { body: note }),
