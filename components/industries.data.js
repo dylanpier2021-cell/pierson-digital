@@ -76,12 +76,12 @@ export const INDUSTRY_PAGES = [
   {
     slug: "auto-detailing", label: "Auto detailing", trade: "auto detailing", type: "Auto detailing",
     title: "Marketing for Auto Detailing Shops | Meta Ads, SEO, Websites and CRM",
-    description: "Marketing for auto detailing, ceramic coating and PPF shops: Meta ads, local SEO, websites and automatic follow-up. See how one detail shop got 100 leads in 30 days. Start with the free Lead Leak Playbook.",
-    h1: "How one detail shop got 100 leads in 30 days at $6.01 each.",
-    sub: "That was one detail shop we work with, on $601 of ad spend. Get the free Lead Leak Playbook: the 7 places detailers lose customers, and how to fix each one this week.",
+    description: "Marketing for auto detailing, ceramic coating and PPF shops: Meta ads, local SEO, websites and automatic follow-up. Start with the free Lead Leak Playbook.",
+    h1: "More booked details, coatings and PPF jobs from the leads you already get.",
+    sub: "Get the free Lead Leak Playbook: the 7 places detailers lose customers, and how to fix each one this week.",
     leaks: [
       { t: "Leads you can't call back fast enough", d: "A lead form is only worth something if someone replies in minutes. Automatic text-back does it while your hands are on a buffer." },
-      { t: "Stock photos instead of your shop", d: "The ad that worked for our detailing client was the owner on camera, in the shop. Real cars beat stock footage." },
+      { t: "Stock photos instead of your shop", d: "The owner on camera, in the shop, with real cars, beats stock footage every time." },
       { t: "Details with no upsell path", d: "A wash customer is a ceramic coating customer who hasn't been asked yet. Follow-up after the first visit does the asking." },
     ],
   },

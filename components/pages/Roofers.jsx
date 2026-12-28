@@ -2,6 +2,7 @@
 // /roofers — application funnel for roofing company owners.
 // Standalone landing page: no site nav, no footer links. One job: qualify → book.
 import React from "react";
+import PdMark from "@/components/PdMark";
 import MetaPixelEvents from "@/components/MetaPixelEvents";
 const { useEffect } = React;
 
@@ -12,13 +13,6 @@ const { useEffect } = React;
 // GoHighLevel calendar embed (booking widget URL). It renders inline on the
 // page — every CTA just scrolls down to it.
 const CALENDAR_EMBED_URL = "https://api.leadconnectorhq.com/widget/booking/3J6p4WzOCbo7hYmCDdsO";
-
-// The guarantee remedy line — one place to change the wording everywhere.
-const GUARANTEE_REMEDY = "If we don't hit it, we work for free until we do.";
-
-// The guarantee's condition line. Prepares them for an ad budget without a hard number.
-const GUARANTEE_TERMS =
-  "Requires a Local Services Ads budget on top of our fee — we’ll size it to your market on the call.";
 
 // The one qualification requirement, shown on the page and in the popup.
 const REVENUE_FLOOR = "$60k+/month";
@@ -93,7 +87,7 @@ export default function Roofers() {
 
       {/* ── Top bar: logo + one CTA. No nav. ── */}
       <header className="rf-topbar">
-        <img src="/assets/logo-pd-v3.png" alt="Pierson Digital" className="rf-logo" width="40" height="40" />
+        <span className="rf-logo" style={{ color: "#fff", display: "inline-flex" }}><PdMark size={40} /></span>
         <a className="rf-cta rf-cta--small" href="#rf-book">
           Get My Roofing Plan
         </a>
@@ -105,24 +99,11 @@ export default function Roofers() {
           Your Competitor Isn&rsquo;t Better Than You. <span className="rf-h1-accent">He&rsquo;s Just Easier To Find.</span>
         </h1>
         <p className="rf-sub">
-          We put roofing companies at <strong>#1 on Google Maps</strong> — and guarantee you{" "}
-          <strong>5 booked calls in your first 30 days</strong>.
+          We put roofing companies at <strong>#1 on Google Maps</strong>.
         </p>
         <a className="rf-cta rf-cta--big" href="#rf-book">
           Get My Roofing Plan →
         </a>
-      </section>
-
-      {/* ── 2. The Guarantee Bar ── */}
-      <section className="rf-guarantee" aria-label="Our guarantee">
-        <div className="rf-guarantee-inner">
-          <div className="rf-guarantee-headline">
-            5 booked calls in your first 30 days — <span className="rf-guarantee-mark">guaranteed.</span>
-          </div>
-          <div className="rf-guarantee-terms">
-            {GUARANTEE_TERMS} <strong>{GUARANTEE_REMEDY}</strong>
-          </div>
-        </div>
       </section>
 
       {/* ── 3. Social proof ── */}
@@ -205,8 +186,8 @@ const STYLES = `
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .rf-page {
-  --rf-accent: 24 94% 53%;        /* safety orange */
-  --rf-accent-strong: 24 100% 60%;
+  --rf-accent: 0 0% 100%;         /* brand: white on black */
+  --rf-accent-strong: 146 32% 78%; /* pale brand green */
   background: hsl(0 0% 5%);
   color: hsl(0 0% 98%);
   min-height: 100vh;

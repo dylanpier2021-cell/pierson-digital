@@ -1,6 +1,7 @@
 "use client";
 // Shared layout: Nav + Footer + tweaks wrapper for every page.
 import React from "react";
+import PdMark from "@/components/PdMark";
 import { Icon } from "./icons";
 import { TweaksPanel, useTweaks, TweakSection, TweakRadio, TweakToggle, TweakColor } from "./tweaks";
 import { LOCALES } from "./locales.data";
@@ -21,9 +22,7 @@ const GOLD_TEXT = {
 };
 
 function BrandLogo({ compact }) {
-  const mark = (
-    <img src="/assets/logo-pd-v3.png" alt="Pierson Digital logo" width="54" height="40" className="pd-logo__mark" />
-  );
+  const mark = <PdMark size={compact ? 32 : 38} title="Pierson Digital logo" />;
   if (compact) return mark;
   return (
     <span className="pd-logo">
@@ -67,8 +66,8 @@ const HOW_DROPDOWN = {
       mockKind: "steps",
     },
     {
-      title: "Real client results",
-      desc: "Rankings, leads, and reviews we've driven for local businesses.",
+      title: "Results",
+      desc: "How we measure, and who we've built for.",
       href: "/results",
       icon: "trending",
       mockKind: "stars",
@@ -283,7 +282,7 @@ const CONTACT = {
   phoneLabel: "",
   phoneHref: "",
   email: "hello@piersondigitalmarketing.com",
-  location: "Based in Champaign, IL · Working with owners across the US",
+  location: "Offices in Champaign, Dallas and Nashville · Working with owners across the US",
 };
 // No public social profiles wired yet — add Instagram/Facebook/LinkedIn URLs here to show icons.
 const SOCIALS = [];
@@ -375,12 +374,12 @@ function Footer() {
         {/* Areas we serve — internal links to every localized landing page */}
         <div style={{ borderTop: "1px solid hsl(var(--border))", paddingTop: 24, marginTop: 8 }}>
           <h5 style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", fontWeight: 500 }}>
-            Home base
+            Offices
           </h5>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", marginBottom: 22 }}>
-            <a href="/champaign" style={{ fontSize: 13, color: "hsl(var(--foreground))", textDecoration: "none", whiteSpace: "nowrap", fontWeight: 500 }}>
-              Champaign, IL digital marketing
-            </a>
+            {[["Champaign, IL", "/champaign"], ["Dallas, TX", "/texas"], ["Nashville, TN", "/tennessee"]].map(([l, h]) => (
+              <a key={l} href={h} style={{ fontSize: 13, color: "hsl(var(--foreground))", textDecoration: "none", whiteSpace: "nowrap", fontWeight: 500 }}>{l}</a>
+            ))}
           </div>
           <h5 style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", margin: "0 0 14px", fontWeight: 500 }}>
             Also serving
@@ -400,7 +399,7 @@ function Footer() {
             <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}>Privacy Policy</a>
             <a href="/terms" style={{ color: "inherit", textDecoration: "none" }}>Terms &amp; Conditions</a>
           </span>
-          <span>PIERSON DIGITAL · CHAMPAIGN, IL · SERVING THE US</span>
+          <span>PIERSON DIGITAL · CHAMPAIGN · DALLAS · NASHVILLE</span>
         </div>
       </div>
     </footer>
@@ -486,10 +485,11 @@ function MobileBar({ active }) {
 // Layout wrapper: nav + page + footer + tweaks (accent/dark only — variant is per page)
 const TWEAK_DEFAULTS_SHARED = /*EDITMODE-BEGIN*/{
   "dark": false,
-  "accent": "#5A1EE6"
+  "accent": "#0B2A1F"
 }/*EDITMODE-END*/;
 
 const ACCENT_PRESETS = {
+  "#0B2A1F": { h: 159, s: 59, l: 10, soft_l: 94 }, // British Racing Green (brand)
   "#5A1EE6": { h: 258, s: 80, l: 51, soft_l: 96 },
   "#2563EB": { h: 217, s: 91, l: 60, soft_l: 96 },
   "#219045": { h: 142, s: 63, l: 35, soft_l: 94 },
@@ -501,7 +501,7 @@ function Layout({ active, children }) {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS_SHARED);
   useEffectL(() => {
     const root = document.documentElement;
-    const preset = ACCENT_PRESETS[t.accent] || ACCENT_PRESETS["#5A1EE6"];
+    const preset = ACCENT_PRESETS[t.accent] || ACCENT_PRESETS["#0B2A1F"];
     root.style.setProperty("--accent", `${preset.h} ${preset.s}% ${preset.l}%`);
     root.style.setProperty("--accent-soft", `${preset.h} ${preset.s}% ${preset.soft_l}%`);
     root.style.setProperty("--ring", `${preset.h} ${preset.s}% ${preset.l}%`);
@@ -520,7 +520,7 @@ function Layout({ active, children }) {
           <TweakColor
             label="Accent color"
             value={t.accent}
-            options={["#5A1EE6", "#2563EB", "#219045", "#0F172A"]}
+            options={["#0B2A1F", "#5A1EE6", "#2563EB", "#0F172A"]}
             onChange={(v) => setTweak("accent", v)}
           />
           <TweakToggle

@@ -2,9 +2,8 @@
 // on the server (no window checks) and read as plain text with images off.
 import { Icon } from "@/components/icons";
 import OptInForm from "@/components/OptInForm";
-import { AdVideo } from "@/components/caseStudies";
-import { CASE_STUDY } from "@/components/caseStudy.data";
-import { FILL_IN, PROOF, MAGNETS } from "@/components/site.config";
+import { ResultsGrid } from "@/components/caseStudies";
+import { FILL_IN, PROOF, MAGNETS, RESULTS } from "@/components/site.config";
 
 const PB = MAGNETS.playbook.name;
 
@@ -23,6 +22,7 @@ export function LeadHero({ eyebrow, title, sub, ticks, magnet = "playbook", form
                 {ticks.map((t) => <li key={t}><Icon.check size={16} />{t}</li>)}
               </ul>
             )}
+            <p className="pd-hero__alt">Rather talk it through? <a href="/book-a-call">Book a free 15-minute call <Icon.arrowRight size={14} /></a></p>
             {FILL_IN.heroVideo && (
               <div className="pd-hero__video">
                 <video src={FILL_IN.heroVideo} poster={FILL_IN.heroVideoPoster || undefined} controls playsInline preload="none" aria-label="Dylan from Pierson Digital explains how we work" />
@@ -53,8 +53,112 @@ export function ProofBar() {
           ))}
         </div>
         <p className="pd-proof__src">
-          Real numbers from the client's Meta Ads Manager. <a href="/results#case-study">See the full breakdown.</a>
+          Real numbers from client ad accounts. <a href="/results">How we measure.</a>
         </p>
+      </div>
+    </section>
+  );
+}
+
+// 2b. Trust strip right under the hero: plain facts about how we work, no
+// numbers we can't source.
+export function TrustStrip() {
+  const items = [
+    { i: <Icon.search size={18} />, t: "Free audit first", d: "Yours to keep either way" },
+    { i: <Icon.trending size={18} />, t: "Weekly numbers", d: "From your own ad accounts" },
+    { i: <Icon.bolt size={18} />, t: "One team", d: "Ads, SEO, website and CRM" },
+    { i: <Icon.mapPin size={18} />, t: "Three offices", d: "Dallas, Champaign, Nashville" },
+  ];
+  return (
+    <section className="pd-trust" aria-label="How we work">
+      <div className="cc-container">
+        <ul className="pd-trust__list">
+          {items.map((x) => (
+            <li key={x.t}><span className="pd-trust__i" aria-hidden="true">{x.i}</span><span><strong>{x.t}</strong><span>{x.d}</span></span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// 2c. Where the leads leak: one picture and one sentence per problem, then
+// the system that closes each leak.
+const LEAKS = [
+  { i: <Icon.phone size={30} />, t: "The call goes to voicemail.", d: "If nobody picks up, they call the next business on the list." },
+  { i: <Icon.calendar size={30} />, t: "The quote goes out tomorrow.", d: "By then they've booked whoever answered first." },
+  { i: <Icon.message size={30} />, t: "Nobody follows up.", d: "Leads that didn't book today are never asked again." },
+  { i: <Icon.star size={30} />, t: "Google gives no reason to pick you.", d: "Few reviews and an empty listing lose to the shop next door." },
+];
+const FLOW = [
+  { i: <Icon.search size={20} />, t: "They find you", d: "Google, Maps, Meta ads" },
+  { i: <Icon.form size={20} />, t: "They reach out", d: "Call, form or message" },
+  { i: <Icon.message size={20} />, t: "Instant reply", d: "Text-back, even after hours" },
+  { i: <Icon.calendar size={20} />, t: "Job on the calendar", d: "Follow-up until they book" },
+];
+export function LeakSystem() {
+  return (
+    <section className="cc-section cc-section--dark pd-leaks" id="leaks">
+      <div className="cc-container">
+        <div className="pd-head">
+          <div className="cc-eyebrow">WHERE THE MONEY GOES</div>
+          <h2 className="cc-h2">You're not short on leads. They're leaking.</h2>
+        </div>
+        <ul className="pd-leaks__grid">
+          {LEAKS.map((l) => (
+            <li key={l.t} className="pd-leaks__card">
+              <span className="pd-leaks__pic" aria-hidden="true">{l.i}<span className="pd-leaks__x"><Icon.x size={14} /></span></span>
+              <h3>{l.t}</h3>
+              <p>{l.d}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="pd-flow" aria-label="How the system closes the leaks">
+          <div className="pd-flow__label">The fix: one system, start to finish</div>
+          <ol className="pd-flow__steps">
+            {FLOW.map((f, i) => (
+              <li key={f.t}>
+                <span className="pd-flow__dot" aria-hidden="true">{f.i}</span>
+                <strong>{f.t}</strong>
+                <span>{f.d}</span>
+                {i < FLOW.length - 1 && <span className="pd-flow__line" aria-hidden="true" />}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="pd-cta-row">
+          <a href="#get-it" className="cc-btn cc-btn--lg">Find my leaks: get the free playbook <Icon.arrowRight size={16} /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// 4b. Why it works, laid out on Alex Hormozi's value equation from
+// "$100M Offers": raise the outcome and the odds, cut the wait and the effort.
+export function WhyItWorks() {
+  const cards = [
+    { k: "The outcome", t: "More booked jobs, not more clicks.", d: "Everything we run is measured by jobs on your calendar." },
+    { k: "The odds", t: "Numbers you can check.", d: "Weekly reports pulled from your own ad accounts and CRM." },
+    { k: "The wait", t: "Live in days.", d: "Most websites launch in 5 to 7 days. Ads and follow-up start working while SEO builds." },
+    { k: "The effort", t: "You answer the phone.", d: "We write, film, build and follow up. One team, one point of contact." },
+  ];
+  return (
+    <section className="cc-section" id="why">
+      <div className="cc-container">
+        <div className="pd-head">
+          <div className="cc-eyebrow">WHY IT WORKS</div>
+          <h2 className="cc-h2">Bigger results, sooner, with less of your time.</h2>
+        </div>
+        <div className="pd-grid pd-grid--4 pd-why">
+          {cards.map((c) => (
+            <div className="pd-card" key={c.k}>
+              <div className="pd-why__k">{c.k}</div>
+              <h3>{c.t}</h3>
+              <p>{c.d}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -125,47 +229,16 @@ export function HowWeWork() {
   );
 }
 
-// 5. Case studies: named clients only with permission.
+// 5. Results: real figures only (site.config RESULTS). Hidden when empty.
 export function CaseStudies() {
-  const a = CASE_STUDY.ads;
+  if (!RESULTS.length) return null;
   return (
-    <section className="cc-section cc-section--dark" id="case-studies">
+    <section className="cc-section cc-section--card" id="case-studies">
       <div className="cc-container">
-        <div className="gs-teaser">
-          <AdVideo className="gs-phone--sm" />
-          <div>
-            <div className="cc-eyebrow" style={{ marginBottom: 14 }}>CASE STUDY</div>
-            <h2 className="cc-h2" style={{ fontSize: "clamp(30px, 3.4vw, 48px)" }}>
-              A detail shop: <span className="pd-hl">{a.leads} leads</span> in 30 days at {a.cpl} each.
-            </h2>
-            <p className="cc-lede" style={{ marginTop: 16 }}>
-              An auto detailing shop in Champaign, IL. {FILL_IN.caseStudyStartingPoint ? FILL_IN.caseStudyStartingPoint + " " : ""}We built the website, set up local SEO and ran the video ad you see here: the owner on camera, in the shop. {a.spend} in ad spend, {a.period}.
-            </p>
-            <div className="gs-stats gs-stats--3">
-              <div className="gs-stat"><div className="gs-stat__n">{a.leads}</div><div className="gs-stat__l">leads in 30 days</div></div>
-              <div className="gs-stat"><div className="gs-stat__n">{a.cpl}</div><div className="gs-stat__l">cost per lead</div></div>
-              <div className="gs-stat"><div className="gs-stat__n">{a.spend}</div><div className="gs-stat__l">total ad spend</div></div>
-            </div>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
-              <a href="#get-it" className="cc-btn">I want leads like this <Icon.arrowRight size={14} /></a>
-              <a href="/results#case-study" className="cc-btn cc-btn--ghost">See the full case study</a>
-            </div>
-          </div>
-        </div>
-        {FILL_IN.extraCaseStudies.length > 0 && (
-          <div className="pd-grid pd-grid--2" style={{ marginTop: 40 }}>
-            {FILL_IN.extraCaseStudies.map((c) => (
-              <div className="pd-card" key={c.client}>
-                <div className="pd-card__kicker">{c.trade}</div>
-                <h3>{c.client}</h3>
-                {c.image && <img src={c.image} alt={c.client + " results"} loading="lazy" style={{ borderRadius: 12 }} />}
-                <p><strong>Starting point:</strong> {c.start}</p>
-                <p><strong>Result:</strong> {c.result} ({c.timeframe})</p>
-                {c.quote && <p>“{c.quote}” {c.quoteBy && <span>— {c.quoteBy}</span>}</p>}
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="cc-eyebrow" style={{ marginBottom: 14 }}>RESULTS</div>
+        <h2 className="cc-h2" style={{ marginBottom: 28 }}>Numbers from client ad accounts.</h2>
+        <ResultsGrid />
+        <div style={{ marginTop: 28 }}><a href="/results" className="cc-link">How we measure results <Icon.arrowRight size={14} /></a></div>
       </div>
     </section>
   );

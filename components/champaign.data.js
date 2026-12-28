@@ -114,7 +114,7 @@ export const PHOTOS = {
 
 // Featured communities (photo cards), then every other town in the county.
 export const FEATURED_TOWNS = [
-  { name: "Champaign", photo: "neilStreet", blurb: "Downtown, Campustown, North Prospect, and the Research Park corridor. Our home base." },
+  { name: "Champaign", photo: "neilStreet", blurb: "Downtown, Campustown, North Prospect, and the Research Park corridor. Where we started." },
   { name: "Urbana", photo: "urbanaCourthouse", blurb: "The county seat: downtown Urbana, Lincoln Square, and the east side of campus." },
   { name: "Savoy", photo: "savoy", blurb: "Fast-growing neighborhoods and new businesses along the US-45 corridor." },
   { name: "Mahomet", photo: "mahomet", blurb: "Family-run shops, trades, and service businesses on the west side of the county." },

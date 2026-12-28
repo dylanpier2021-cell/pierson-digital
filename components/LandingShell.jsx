@@ -1,8 +1,9 @@
+import PdMark from "@/components/PdMark";
 // Shell for lead-magnet landing pages and thank-you pages: logo only, no menu,
 // so the only thing to do on the page is the form (or the calendar).
 export default function LandingShell({ children, logoLink = false }) {
   const logo = (
-    <img src="/assets/logo-pd-v3.png" alt="Pierson Digital" width="54" height="40" className="pd-logo__mark" />
+    <span className="pd-logo"><PdMark size={36} /><span className="pd-logo__word">Pierson Digital</span></span>
   );
   return (
     <>

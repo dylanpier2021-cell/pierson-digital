@@ -18,8 +18,6 @@ export const FILL_IN = {
   priceRange: "",
   // Minutes a week we need from the client, e.g. "30". Empty = phrase left out.
   weeklyMinutes: "",
-  // What the detail shop was doing before us, in one sentence. Empty = left out.
-  caseStudyStartingPoint: "",
   // More proof-bar items with permission: [{ n: "…", l: "… · Client name" }]
   extraProof: [],
   // More case studies with permission:
@@ -27,11 +25,31 @@ export const FILL_IN = {
   extraCaseStudies: [],
 };
 
-// Checked against the client's Meta Ads Manager export (see caseStudies.jsx).
-export const PROOF = [
-  { n: "100", l: "leads in 30 days · auto detailing shop" },
-  { n: "$6.01", l: "per lead · Meta Ads, Aug 10 to Sep 8, 2026" },
-  ...FILL_IN.extraProof,
+// Proof-bar numbers. Real figures only, from a client's own ad account or CRM,
+// with permission, never naming the client. Empty = the proof bar is hidden.
+export const PROOF = [...FILL_IN.extraProof];
+
+// Results cards on /results and the home page. Real figures only, copied from
+// the client's ad account or CRM at the precision the source gives (e.g.
+// "$1,284.37", "212", "$6.06"). Never round, estimate or fill a gap: leave the
+// field out instead. Never name the client. Empty = no results cards.
+// { trade, region, channel, period, spend, leads, cpl, booked, source }
+// region is broad, e.g. "Midwest"; source e.g. "Meta Ads Manager export".
+// Published industry averages shown beside a result. Facebook figures only for
+// Facebook results; always name the source.
+export const BENCHMARKS = {
+  homeImprovement: {
+    cpl: "$42.95",
+    label: "Home & home improvement, Facebook lead campaigns",
+    source: "WordStream by LocaliQ, Facebook Ads Benchmarks 2026",
+    href: "https://www.wordstream.com/blog/facebook-ads-benchmarks-2026",
+  },
+};
+
+export const RESULTS = [
+  { trade: "Landscaping", channel: "Meta lead form ads", period: "Dec 1 – 24, 2026", spend: "$304.80", leads: "46", cpl: "$6.63", source: "Meta Ads Manager, read Dec 24, 2026", benchmark: "homeImprovement" },
+  { trade: "Pressure washing", channel: "Meta lead form ads", period: "Jun 1 – 30, 2026", spend: "$498.53", leads: "32", cpl: "$15.58", source: "Meta Ads Manager, read Dec 24, 2026", benchmark: "homeImprovement" },
+  { trade: "Window washing", channel: "Meta ads", period: "Jul 1 – 31, 2026", spend: "$851.00", leads: "45", cpl: "$18.91", source: "Meta Ads Manager, read Dec 24, 2026", benchmark: "homeImprovement" },
 ];
 
 // GoHighLevel "book a call" calendar shown on every thank-you page.

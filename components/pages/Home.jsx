@@ -1,6 +1,6 @@
 // Homepage. Server-rendered: every section is real HTML before any script runs.
 import { Layout } from "@/components/shared";
-import { LeadHero, ProofBar, FreeCards, HowWeWork, CaseStudies, ForNotFor, Locations, Guarantee, FaqSection, FinalOptIn } from "@/components/sectionsLead";
+import { LeadHero, TrustStrip, ProofBar, LeakSystem, FreeCards, HowWeWork, WhyItWorks, CaseStudies, ForNotFor, Locations, Guarantee, FaqSection, FinalOptIn } from "@/components/sectionsLead";
 import { FILL_IN, MAGNETS } from "@/components/site.config";
 
 export default function HomePage() {
@@ -12,10 +12,13 @@ export default function HomePage() {
         sub={`The free ${MAGNETS.playbook.name} shows you where the leads leak out and what to do about each one. Ten-minute read. No software to buy.`}
         ticks={["7 leaks, 3 fixes each, in plain English", "Emailed and texted to you right away", "Written for owners, not marketers"]}
       />
+      <TrustStrip />
       <ProofBar />
-      <FreeCards />
+      <LeakSystem />
       <HowWeWork />
+      <WhyItWorks />
       <CaseStudies />
+      <FreeCards />
       <ForNotFor />
       <Locations />
       <Guarantee />

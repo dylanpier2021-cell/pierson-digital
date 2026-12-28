@@ -2,9 +2,9 @@ import ClientOnly from "@/components/ClientOnly";
 import Roofers from "@/components/pages/Roofers";
 
 export const metadata = {
-  title: "5 Booked Roofing Calls in 30 Days — Guaranteed",
+  title: "Roofing Marketing: Get Found First on Google Maps",
   description:
-    "We put roofing companies at #1 on Google Maps — and guarantee 5 booked calls in your first 30 days, or we work for free until we do. For roofing companies doing $60k+/month.",
+    "We put roofing companies at #1 on Google Maps. For roofing companies doing $60k+/month.",
   alternates: { canonical: "/roofers" },
 };
 

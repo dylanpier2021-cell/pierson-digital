@@ -753,7 +753,7 @@ function ReviewStats() {
         <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
           {[
             { n: "3 · 6 · 12", l: "month plans" },
-            { n: "50", l: "states served nationwide" },
+            { n: "3", l: "offices: Champaign, Dallas, Nashville" },
             { n: "24/7", l: "AI chat + follow-up" },
             { n: "1:1", l: "pricing on a call" },
           ].map((s) => (

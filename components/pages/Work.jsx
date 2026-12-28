@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
+import { RecentWork } from "@/components/caseStudies";
 const { useState, useEffect, useRef } = React;
 
 // ── Your client work. To add a site, drop an entry into this array. ───────────
@@ -94,10 +95,12 @@ function WorkPage() {
       <PageHero
         eyebrow="SELECTED WORK"
         title={<>Sites built to <span style={{ color: "hsl(var(--muted-foreground))" }}>turn visits into leads.</span></>}
-        sub="A look at the custom, SEO-optimized websites we design and build for clients — the same kind of site we can launch for you in 5–7 days."
+        sub="The kinds of businesses we build for, and what we built. Client names stay private. Your site can launch in 5–7 days."
         cta="Get a site like these"
       />
 
+      {CLIENTS.length === 0 && <RecentWork />}
+      {CLIENTS.length > 0 && (
       <section className="cc-section cc-section--card">
         <div className="cc-container">
           {CLIENTS.length > 0 ? (
@@ -117,25 +120,10 @@ function WorkPage() {
                 Want a closer look? Book a free call and we'll walk you through recent projects in detail.
               </p>
             </>
-          ) : (
-            <div style={{
-              textAlign: "center",
-              padding: "72px 32px",
-              background: "hsl(var(--card))",
-              border: "1px dashed hsl(var(--border-strong))",
-              borderRadius: 24,
-              maxWidth: 720,
-              margin: "0 auto",
-            }}>
-              <h2 className="cc-h3" style={{ marginBottom: 12 }}>Portfolio coming soon.</h2>
-              <p className="cc-lede" style={{ margin: "0 auto 24px" }}>
-                We're adding live previews of recent client sites here. In the meantime, book a free strategy call and we'll walk you through examples that match your industry.
-              </p>
-              <a href="/book-a-call" className="cc-btn">Book a free call</a>
-            </div>
-          )}
+          ) : null}
         </div>
       </section>
+      )}
 
       <CTABlock
         title="Want one built for your business?"
