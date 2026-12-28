@@ -82,8 +82,9 @@ export const MAGNETS = {
   },
 };
 
-// The four ad funnels under /go. Their pages and words are in public/go/funnels.js.
+// The ad funnels under /go. "playbook" is the one to run, at /go/playbook and /go/business-check.
 export const FUNNEL_NAMES = {
+  "playbook": "The 12-Month Playbook",
   "whos-taking": "Who's Taking Your Customers?",
   "speed-test": "The Speed Test",
   "first-look": "The First Look",

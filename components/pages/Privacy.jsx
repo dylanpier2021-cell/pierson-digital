@@ -139,7 +139,7 @@ function PrivacyPage() {
               <p>We share information only in limited ways:</p>
               <ul>
                 <li><strong>With GoHighLevel</strong>, which stores and processes booking submissions for us, as described above.</li>
-                <li><strong>With Google</strong>, when you use our website speed test. We send Google the web address you type so it can run the test.</li>
+                <li><strong>With Google</strong>, when you use our free business check or website speed test. We send Google the business name or web address you type, so it can find your listing and run the test. We also open your homepage once to check it.</li>
                 <li><strong>With service providers</strong> who help us operate (for example, email or hosting), only as needed to do their job for us.</li>
                 <li><strong>When required by law</strong>, such as to comply with a valid legal request, or to protect our rights, safety, or property.</li>
               </ul>

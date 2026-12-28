@@ -142,7 +142,7 @@ export async function POST(request) {
   return NextResponse.json({ ok: true });
 }
 
-// A lead from one of the four ad funnels (public/go). "started" is saved when
+// A lead from one of the ad funnels (public/go). "started" is saved when
 // someone leaves their details, "finished" when they answer every question.
 // Texting automations must check for the tag "texts: yes" before they text.
 async function saveFunnelLead(data) {

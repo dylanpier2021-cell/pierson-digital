@@ -1,7 +1,7 @@
 // Runs Google's PageSpeed Insights on the address someone typed on /go/speed-test and sends back the score and the top three fixes.
 //
 // Needs one environment variable (Vercel → Project → Settings → Environment Variables):
-//   PAGESPEED_API_KEY   a free Google key, limited to the PageSpeed Insights API
+//   GOOGLE_API_KEY   the same Google key as app/api/check. PAGESPEED_API_KEY still works too.
 // Without it the page says the tester is busy. It never shows a made-up score.
 // Nothing is stored: Google's terms don't allow keeping permanent copies of results.
 import { NextResponse } from "next/server";
@@ -39,8 +39,8 @@ export async function POST(request) {
   if (!url) return say("site", 400);
   if (tooMany((request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown")) return say("busy", 429);
 
-  const key = process.env.PAGESPEED_API_KEY;
-  if (!key) { console.error("[speed] PAGESPEED_API_KEY missing. No test was run."); return say("busy", 503); }
+  const key = process.env.GOOGLE_API_KEY || process.env.PAGESPEED_API_KEY;
+  if (!key) { console.error("[speed] GOOGLE_API_KEY missing. No test was run."); return say("busy", 503); }
 
   const q = new URLSearchParams({ url, strategy: "mobile", key });
   for (const c of ["performance", "seo", "accessibility"]) q.append("category", c);
