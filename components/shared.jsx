@@ -310,6 +310,7 @@ function Footer() {
     { h: "Industries", links: INDUSTRIES.map((i) => ({ l: i.label, href: "/" + i.slug })).concat([{ l: "Roofing", href: "/roofers" }]) },
     { h: "Company", links: [
       { l: "Book a call", href: "/book-a-call" },
+      { l: "Got a call from Dylan?", href: "/dylan" },
       { l: "Contact", href: "/book-a-call" },
       { l: "Our work", href: "/work" },
       { l: "Privacy Policy", href: "/privacy" },
