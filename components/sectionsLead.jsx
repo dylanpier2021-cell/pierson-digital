@@ -253,7 +253,6 @@ export function ForNotFor({ trade = "home-service or local" }) {
     "You can give it a few months to compound.",
   ];
   const no = [
-    "You want a one-month test.",
     "Nobody will pick up the phone when leads call.",
     "You're shopping for the cheapest option.",
     "You want a logo and a business card. We're not that.",

@@ -220,7 +220,7 @@ function Nav({ active }) {
   }, []);
   return (
     <>
-    {active !== "book" && active !== null && (
+    {active !== "book" && active !== "home" && active !== null && (
       <a href="/playbook" className="pd-announce">
         <span className="pd-announce__tag">FREE</span>
         <span><strong>The Lead Leak Playbook is live:</strong> 7 places you're losing customers.</span>
