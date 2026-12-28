@@ -117,7 +117,7 @@ function BundleCard() {
         <div style={{ fontSize: 16, color: "hsla(0,0%,100%,0.75)", marginTop: 12, lineHeight: 1.5, maxWidth: 380 }}>
           Our best value. Book a call and we'll walk you through pricing, built around your business.
         </div>
-        <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: "hsl(var(--accent))", marginTop: 10, fontWeight: 600 }}>
+        <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: "hsla(0,0%,100%,0.9)", marginTop: 10, fontWeight: 600 }}>
           SEO + Meta Ads + Website + CRM
         </div>
         <a href="/book-a-call" className="cc-btn cc-btn--lg" style={{
@@ -139,7 +139,7 @@ function BundleCard() {
       }}>
         {BUNDLE_FEATURES.map((f, i) => (
           <li key={i} style={{ display: "flex", gap: 10, fontSize: 13.5, lineHeight: 1.45, color: "hsla(0,0%,100%,0.9)" }}>
-            <span style={{ flexShrink: 0, marginTop: 1, color: "hsl(var(--accent))" }}><Icon.check size={14} stroke={2.6} /></span>
+            <span style={{ flexShrink: 0, marginTop: 1, color: "hsla(0,0%,100%,0.75)" }}><Icon.check size={14} stroke={2.6} /></span>
             <span>{f}</span>
           </li>
         ))}
