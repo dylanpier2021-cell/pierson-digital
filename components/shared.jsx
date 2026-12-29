@@ -239,6 +239,11 @@ function Nav({ active }) {
           ))}
         </div>
         <div className="cc-nav__cta">
+          {CONTACT.phoneLabel && (
+            <a href={`tel:${CONTACT.phoneHref}`} className="pd-nav-phone" aria-label={`Call ${CONTACT.phoneLabel}`}>
+              <Icon.phone size={16} /> <span className="pd-nav-phone__n">{CONTACT.phoneLabel}</span>
+            </a>
+          )}
           <a href="/playbook" className="cc-btn cc-btn--blue cc-btn--sm">
             Get the free playbook
           </a>
@@ -279,8 +284,9 @@ function Nav({ active }) {
 // the phone row stays hidden rather than showing a placeholder. Pierson is
 // booking-first: the primary contact path is the free strategy call.
 const CONTACT = {
-  phoneLabel: "",
-  phoneHref: "",
+  // Same number as the Google listing. Empty label = no phone shown anywhere.
+  phoneLabel: "(217) 403-9772",
+  phoneHref: "+12174039772",
   email: "hello@piersondigitalmarketing.com",
   location: "Offices in Champaign, Dallas and Nashville · Working with owners across the US",
 };

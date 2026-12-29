@@ -52,6 +52,7 @@ const ORG_SCHEMA = {
   email: "hello@piersondigitalmarketing.com",
   description:
     "Marketing agency for home-service and local businesses across the United States: SEO, Google and Meta ads, short-form content, websites, and CRM automation. Based in Champaign, Illinois.",
+  telephone: "+1-217-403-9772",
   address: { "@type": "PostalAddress", addressLocality: "Champaign", addressRegion: "IL", addressCountry: "US" },
   areaServed: { "@type": "Country", name: "United States" },
   knowsAbout: ["Local SEO", "Google Ads", "Meta Ads", "Short-form video", "Web design", "CRM automation", "Missed-call text-back"],
