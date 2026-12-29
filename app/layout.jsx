@@ -1,4 +1,5 @@
 import "./globals.css";
+import { VISITOR_COUNT, VISITOR_SCRIPT } from "@/components/visitorCount";
 
 export const metadata = {
   metadataBase: new URL("https://piersondigitalmarketing.com"),
@@ -102,7 +103,15 @@ fbq('track', 'PageView');`,
           />
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {process.env.VERCEL_ENV === "production" && (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: VISITOR_COUNT }} />
+            <script defer src={VISITOR_SCRIPT} />
+          </>
+        )}
+      </body>
     </html>
   );
 }
