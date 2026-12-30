@@ -75,7 +75,7 @@ const HOW_DROPDOWN = {
     },
   ],
   items: [
-    { title: "SEO in 60–90 days", desc: "How we get you to page 1.", href: "/how-it-works", icon: "search" },
+    { title: "SEO, month by month", desc: "How we get you found.", href: "/how-it-works", icon: "search" },
     { title: "Websites live in 5–7 days", desc: "From kickoff to launch.", href: "/how-it-works", icon: "calendar" },
     { title: "Why one team wins", desc: "SEO, ads, web & CRM together.", href: "/how-it-works", icon: "trending" },
     { title: "Free marketing audit", desc: "A short video of what we found.", href: "/marketing-audit", icon: "arrowUpRight" },
@@ -221,7 +221,7 @@ function Nav({ active }) {
   }, []);
   return (
     <>
-    {active !== "book" && active !== null && (
+    {active !== "book" && active !== "home" && active !== null && (
       <a href="/playbook" className="pd-announce">
         <span className="pd-announce__tag">FREE</span>
         <span><strong>The Lead Leak Playbook is live:</strong> 7 places you're losing customers.</span>
@@ -276,12 +276,9 @@ function Nav({ active }) {
 }
 
 // Real business contact, surfaced in the footer.
-// phoneLabel is intentionally empty until a public number is provided —
-// the phone row stays hidden rather than showing a placeholder. Pierson is
-// booking-first: the primary contact path is the free strategy call.
+// No phone number on the site, on purpose (Dylan, December 30, 2026).
+// Booking and the form are the ways in.
 const CONTACT = {
-  phoneLabel: "",
-  phoneHref: "",
   email: "hello@piersondigitalmarketing.com",
   location: "Offices in Champaign, Dallas and Nashville · Working with owners across the US",
 };
@@ -331,9 +328,6 @@ function Footer() {
 
             {/* Contact */}
             <div style={{ display: "flex", flexDirection: "column", gap: 8, margin: "20px 0 0", fontSize: 13.5 }}>
-              <a href={`tel:${CONTACT.phoneHref}`} style={{ display: CONTACT.phoneLabel ? "inline-flex" : "none", alignItems: "center", gap: 9, color: "hsl(var(--foreground))", textDecoration: "none", fontWeight: 500 }}>
-                <Icon.phone size={15} style={{ color: "hsl(var(--muted-foreground))", flexShrink: 0 }} /> {CONTACT.phoneLabel}
-              </a>
               <a href={`mailto:${CONTACT.email}`} style={{ display: "inline-flex", alignItems: "center", gap: 9, color: "hsl(var(--muted-foreground))", textDecoration: "none" }}>
                 <Icon.mail size={15} style={{ flexShrink: 0 }} /> Email us
               </a>
@@ -475,10 +469,25 @@ function CTABlock({ title = "Get the free Lead Leak Playbook.", sub = "The 7 pla
 // Fixed bottom bar on phones, on every page with the menu (not on the booking
 // page, where the calendar is the one thing to do).
 function MobileBar({ active }) {
-  if (active === "book" || active === null) return null;
+  // On the homepage the form is already the first screen, so the bar waits
+  // until it has scrolled away, and leads back up to it.
+  const home = active === "home";
+  const [past, setPast] = useStateL(!home);
+  useEffectL(() => {
+    if (!home) return;
+    const onScroll = () => {
+      const form = document.getElementById("get-it");
+      const last = document.getElementById("final");
+      setPast(!!form && form.getBoundingClientRect().bottom < 0 && !(last && last.getBoundingClientRect().top < window.innerHeight * 0.6));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [home]);
+  if (active === "book" || active === null || !past) return null;
   return (
     <div className="pd-mbar pd-only-mobile">
-      <a href="/playbook">Get the free playbook <Icon.arrowRight size={16} /></a>
+      <a href={home ? "#get-it" : "/playbook"}>Get the free playbook <Icon.arrowRight size={16} /></a>
     </div>
   );
 }

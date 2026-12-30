@@ -62,7 +62,7 @@ export const MAGNETS = {
     tag: "magnet: lead-leak-playbook",
     path: "/playbook",
     thanks: "/playbook/thanks",
-    cta: "Send me the playbook",
+    cta: "Show me the playbook",
   },
   audit: {
     key: "audit",
@@ -96,7 +96,7 @@ export const BUSINESS_TYPES = [
   "Other local business",
 ];
 
-export const REVENUE_BANDS = ["Under $10K", "$10K to $30K", "$30K to $80K", "$80K to $150K", "Over $150K"];
+export const REVENUE_BANDS = ["Under $15K", "$15K to $30K", "$30K to $80K", "$80K to $150K", "Over $150K"];
 
 export const CONSENT =
   "By submitting, you agree Pierson Digital may contact you by phone, text or email about this and our services, including automated texts. Msg and data rates may apply. Message frequency varies. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";

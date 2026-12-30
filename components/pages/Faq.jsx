@@ -9,7 +9,7 @@ const FAQ_GROUPS = [
     cat: "Start here",
     items: [
       { q: "What does Pierson Digital do?", a: "Pierson Digital is a full-service digital marketing agency. We help businesses grow online with four core services — SEO, Meta Ads, custom websites, and a CRM with marketing automation. You can start with a single service or bundle everything into The Full Growth System." },
-      { q: "What services do you offer?", a: "Four core services: SEO (page-1 rankings plus a free custom website), Meta Ads (Facebook & Instagram campaigns that convert), custom websites (built to generate leads, live in 5–7 days), and CRM & Automation (missed-call text-back, AI chat, and review automation). Bundle all four in The Full Growth System. We go over pricing on a call." },
+      { q: "What services do you offer?", a: "Four core services: SEO (getting found on Google, plus a free custom website), Meta Ads (Facebook & Instagram campaigns that convert), custom websites (built to generate leads, live in 5–7 days), and CRM & Automation (missed-call text-back, AI chat, and review automation). Bundle all four in The Full Growth System. We go over pricing on a call." },
       { q: "Do you work with any type of business?", a: "Yes. We work with businesses of all sizes, from solo providers to multi-location companies, across the US, with a focus on home-service and local businesses. Every engagement is tailored to your specific industry and market." },
       { q: "Where is Pierson Digital based?", a: "We're based in Champaign, Illinois, and work with owners across the US. Everything runs remotely." },
     ],
@@ -26,7 +26,7 @@ const FAQ_GROUPS = [
   {
     cat: "Timing & results",
     items: [
-      { q: "How long does it take to see results from SEO?", a: "Most clients see measurable ranking improvements within 60–90 days. SEO is a long-term investment — the results compound over time, and we send you a monthly rankings report so you always know where you stand." },
+      { q: "How long does it take to see results from SEO?", a: "Longer than ads. Google's own advice is to give SEO four months to a year. We send you a rankings report every month, so you see what moved and what didn't. Ads and missed-call text-back work while it builds." },
       { q: "How fast can my website go live?", a: "Most custom websites go live within 5–7 days. Every site is custom-designed, SEO-optimized, mobile-first, and built to generate leads." },
     ],
   },
@@ -34,7 +34,7 @@ const FAQ_GROUPS = [
     cat: "Pricing & contracts",
     items: [
       { q: "Is there a setup fee?", a: "For SEO and Meta Ads, there's no setup fee. The CRM has a one-time startup fee that covers setup, onboarding, and configuration. We'll go over the details on a call." },
-            { q: "How long is the commitment?", a: "We work on 3, 6 and 12-month plans. Marketing takes a few months to compound, so we plan for that from day one." },
+            { q: "How long is the commitment?", a: "Month one is a paid trial. If it goes well, we keep going for 12 months, and we read those terms together before you sign." },
       { q: "What is The Full Growth System bundle?", a: "The Full Growth System is our all-in-one bundle — SEO, Meta Ads, a custom website, and the CRM — and it costs less than buying them separately. We'll walk you through pricing on a call. One team, one point of contact, one bill." },
     ],
   },
@@ -146,7 +146,7 @@ function FAQPage() {
         </div>
       </section>
 
-      <CTABlock title="Got a question we missed?" sub="We answer every email within a business day. Or jump on a free 15-minute strategy call." cta="Ask on a call" />
+      <CTABlock title="Got a question we missed?" sub="We answer every email within a business day. Or jump on a free 15-minute strategy call." cta="Ask on a call" href="/book-a-call" />
     </Layout>
   );
 }
