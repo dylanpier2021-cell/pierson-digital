@@ -144,7 +144,7 @@ export function FinalTap() {
 // Lower on the page on purpose: the top stays short. Every trade links to its
 // own page, so Google can walk from here to there.
 const RUN = [
-  { t: "SEO and your Google Business Profile", href: "/services#seo", d: "We work on your listing, your reviews and your pages, so you show up on Google and Google Maps when someone nearby searches for what you do." },
+  { t: "SEO and your Google Business Profile", href: "/services#seo", d: "We work on your listing, your reviews and your pages, to help you show up on Google and Google Maps when someone nearby searches for what you do." },
   { t: "Google Ads and Facebook ads", href: "/services#meta-ads", d: "Google Ads reach people looking right now. Facebook and Instagram ads reach the ones who will need you next. We write them, film them and watch the cost of every lead." },
   { t: "Websites that get the call", href: "/services#websites", d: "Fast on a phone, with one clear next step on every page. Most go live in 5 to 7 days." },
   { t: "Missed-call text-back and follow-up", href: "/services#crm", d: "Every missed call gets a text. Every quote gets a follow-up. It all sits in one CRM, on your phone." },
