@@ -2,12 +2,13 @@
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 
 const PRIVACY_EFFECTIVE = "May 31, 2026";
-const PRIVACY_UPDATED = "December 20, 2026";
+const PRIVACY_UPDATED = "December 30, 2026";
 
 const PRIVACY_TOC = [
   ["who-we-are", "Who we are"],
   ["info-we-collect", "Information we collect"],
   ["booking-form", "Our booking form & GoHighLevel"],
+  ["chat", "The chat on our website"],
   ["text-messages", "Text messages (SMS)"],
   ["cookies", "Cookies"],
   ["how-we-use", "How we use your information"],
@@ -90,6 +91,19 @@ function PrivacyPage() {
                 browser and may collect technical information as part of delivering and securing the form. GoHighLevel's
                 handling of that information is also governed by GoHighLevel's own privacy practices. We encourage you to
                 review GoHighLevel's privacy policy if you'd like more detail on how they operate as our processor.
+              </p>
+            </section>
+
+            <section id="chat">
+              <h2>The chat on our website</h2>
+              <p>
+                The chat is answered by an AI assistant, not a person. What you type is sent to <strong>Anthropic</strong>, the
+                company whose AI writes the answers, so it can reply. Please don't type anything private into it.
+              </p>
+              <p>
+                If you ask to talk to a person, the details you leave and the chat so far are saved in GoHighLevel and sent to
+                Dylan Pierson, who gets back to you. We only text you if you tick the box that says we can. If you never leave
+                your details, we don't save your chat with your name. A copy stays in your own browser until you close the tab.
               </p>
             </section>
 

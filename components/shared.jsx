@@ -6,6 +6,7 @@ import { Icon } from "./icons";
 import { TweaksPanel, useTweaks, TweakSection, TweakRadio, TweakToggle, TweakColor } from "./tweaks";
 import { LOCALES } from "./locales.data";
 import OptInPrompt from "./OptInPrompt";
+import ChatAgent from "./ChatAgent";
 const { useState: useStateL, useEffect: useEffectL, useRef: useRefL } = React;
 
 // Premium brand lockup — the PD monogram paired with a refined, letter-spaced
@@ -515,6 +516,7 @@ function Layout({ active, children }) {
       <Footer />
       <MobileBar active={active} />
       {active !== "book" && active !== null && <OptInPrompt />}
+      <ChatAgent bar={active !== "book" && active !== null} />
       <TweaksPanel title="Tweaks">
         <TweakSection label="Look & feel">
           <TweakColor

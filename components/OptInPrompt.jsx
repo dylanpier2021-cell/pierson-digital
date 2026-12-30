@@ -19,7 +19,9 @@ export default function OptInPrompt() {
     let seen = false;
     try { seen = !!localStorage.getItem(SEEN_KEY) || !!localStorage.getItem(OPTED_IN_KEY); } catch (e) {}
     if (seen) return;
+    const chatting = () => document.documentElement.classList.contains("pdc-open");
     const show = (m) => {
+      if (chatting()) return; // never over an open chat
       try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
       setMode(m);
     };
@@ -32,7 +34,7 @@ export default function OptInPrompt() {
     let armed = false;
     const arm = setTimeout(() => { armed = true; }, 5000);
     const onLeave = (e) => {
-      if (!armed || e.clientY > 0 || e.relatedTarget) return;
+      if (!armed || chatting() || e.clientY > 0 || e.relatedTarget) return;
       document.removeEventListener("mouseout", onLeave);
       show("popup");
     };
