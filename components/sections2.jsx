@@ -273,8 +273,8 @@ function HowItWorks() {
     },
     {
       num: "04",
-      title: "Work done → 5-star review",
-      body: "Project completion fires the review request. Happy customers go straight to Google.",
+      title: "Work done → review asked for",
+      body: "Project completion fires the review request. Every customer gets your Google link.",
       mock: (
         <div style={{ padding: 14, background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
