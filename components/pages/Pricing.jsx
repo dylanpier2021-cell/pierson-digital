@@ -182,6 +182,7 @@ function ServiceCard({ name, note, features, cta, href }) {
         color: "hsl(var(--background))",
         borderColor: "hsl(var(--foreground))",
         justifyContent: "center",
+        padding: "14px 12px",
       }}>Come in for pricing <Icon.arrowUpRight size={14} /></a>
 
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
@@ -230,7 +231,7 @@ function PricingPage() {
           </div>
           <div style={{
             display: "grid",
-            gridTemplateColumns: vw < 700 ? "1fr" : vw < 1100 ? "1fr 1fr" : "repeat(4, 1fr)",
+            gridTemplateColumns: vw < 700 ? "1fr" : vw < 1100 ? "1fr 1fr" : "repeat(4, minmax(0, 1fr))",
             gap: 20,
             alignItems: "stretch",
           }}>
