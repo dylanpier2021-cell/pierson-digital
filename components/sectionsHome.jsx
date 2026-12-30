@@ -86,7 +86,7 @@ export function OpenSample() {
           </article>
           <div className="tp-rest">
             <ol start={2}>{rest.map((l, i) => <li key={l.t}><span>{i + 2}</span>{l.t}</li>)}</ol>
-            <a href="#get-it" className="cc-btn cc-btn--lg">Send me all 7 <Icon.arrowRight size={16} /></a>
+            <a href="#get-it" className="cc-btn cc-btn--lg">Show me all 7 <Icon.arrowRight size={16} /></a>
             <p>Rather have us look? <a href="/marketing-audit">Get a free video audit</a> or <a href="/missed-call-calculator">see what missed calls cost you</a>.</p>
           </div>
         </div>
@@ -122,7 +122,7 @@ export function WhatYouSee() {
 
 // The form again, with what happens after it is sent.
 const NEXT = [
-  ["You get the playbook.", "By email and text, and open on the next page."],
+  ["You get the playbook.", "It opens on the next page. No waiting."],
   ["You fix what you can.", "One leak a day covers the basics in a week."],
   ["Want us to do it? Pick a time.", "You see our calendar right after. If you don't book, you still keep the playbook."],
 ];

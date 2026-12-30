@@ -33,7 +33,7 @@ export default function TapForm({ onTrade }) {
   }, [step]);
   const go = (n) => { moved.current = true; setStep(n); };
 
-  const titles = ["What kind of work do you do?", "About how much do you bring in a month?", "Where should we send it?"];
+  const titles = ["What kind of work do you do?", "About how much do you bring in a month?", "Last one. Who's it for?"];
   return (
     <div className="tp-form">
       <div className="tp-form__top">
@@ -61,7 +61,7 @@ export default function TapForm({ onTrade }) {
       <div className="tp-form__foot">
         {step > 0
           ? <button type="button" className="tp-form__back" onClick={() => go(step - 1)}>Back</button>
-          : <span>Two taps, then tell us where to send it.</span>}
+          : <span>Two taps, then your name and number.</span>}
       </div>
     </div>
   );
