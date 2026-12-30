@@ -332,7 +332,7 @@ export function FinalOptIn({ defaultBusinessType }) {
         <div className="pd-final">
           <div style={{ display: "grid", gap: 14 }}>
             <h2 className="cc-h2">Get the <span className="pd-hl">free</span> {PB}.</h2>
-            <p className="cc-lede">Seven leaks. Three fixes each. In your inbox and on your phone in a minute.</p>
+            <p className="cc-lede">Seven leaks. Three fixes each. Opens on the next page, no waiting.</p>
           </div>
           <OptInForm magnet="playbook" title="Yes, send me the free playbook" defaultBusinessType={defaultBusinessType} />
         </div>
