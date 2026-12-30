@@ -525,7 +525,7 @@ function Layout({ active, children }) {
       <Footer />
       <MobileBar active={active} />
       {active !== "book" && active !== null && <OptInPrompt />}
-      <ChatAgent bar={active !== "book" && active !== null} />
+      <ChatAgent />
       <TweaksPanel title="Tweaks">
         <TweakSection label="Look & feel">
           <TweakColor

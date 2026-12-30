@@ -82,7 +82,7 @@ function PersonForm({ onSend, onBack, start, canGoBack }) {
   );
 }
 
-export default function ChatAgent({ bar = false, transport = siteTransport, startOpen = false, base = "" }) {
+export default function ChatAgent({ transport = siteTransport, startOpen = false, base = "" }) {
   const [boot, setBoot] = React.useState(null); // { ai, state }
   const [open, setOpen] = React.useState(startOpen);
   const [log, setLog] = React.useState([]);     // { who: "me" | "ai" | "ok", text, page }
@@ -195,7 +195,7 @@ export default function ChatAgent({ bar = false, transport = siteTransport, star
   };
 
   return (
-    <div className="pdc" data-open={open ? "true" : "false"} data-bar={bar ? "true" : "false"}>
+    <div className="pdc" data-open={open ? "true" : "false"}>
       {!open && (
         <button ref={openerRef} type="button" className="pdc-opener" onClick={() => setOpen(true)} aria-label="Open the chat">
           <I d={icons.chat} /> <span>Ask a question</span>
