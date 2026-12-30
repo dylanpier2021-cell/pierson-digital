@@ -2475,7 +2475,8 @@ html, body { background: #fff; color: var(--pd-black); }
 .tp-form__q { margin: 16px 0 12px; font-size: clamp(20px, 1.9vw, 25px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; outline: none; }
 .tp-chips { display: flex; flex-wrap: wrap; gap: 9px; }
 .tp-chips button { min-height: 46px; padding: 0 17px; border-radius: 999px; border: 1.5px solid #a1a1aa; background: #fff; color: var(--pd-black); font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
-.tp-chips button:hover, .tp-chips button.is-on { background: var(--pd-green); border-color: var(--pd-green); color: #fff; }
+.tp-chips button.is-on { background: var(--pd-green); border-color: var(--pd-green); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .tp-chips button:hover { background: var(--pd-green); border-color: var(--pd-green); color: #fff; } }
 .tp-chips button:focus-visible, .tp-tabs button:focus-visible, .tp-form__back:focus-visible { outline: 3px solid var(--pd-green-2); outline-offset: 2px; }
 .tp-tabs button:focus-visible { outline-color: #fff; }
 .tp-form__foot { margin-top: 12px; font-size: 14px; color: var(--pd-muted); min-height: 24px; }
