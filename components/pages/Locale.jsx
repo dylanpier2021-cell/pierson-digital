@@ -7,7 +7,7 @@ import { Sections3 } from "@/components/sections3";
 import { Icon } from "@/components/icons";
 
 const SERVICES = [
-  { icon: "search", title: "SEO", desc: "Rank on page 1 — free custom website included with every plan.", price: "Pricing on a call", href: "/services#seo" },
+  { icon: "search", title: "SEO", desc: "Get found on Google. A free custom website comes with every plan.", price: "Pricing on a call", href: "/services#seo" },
   { icon: "trending", title: "Meta Ads", desc: "Facebook & Instagram campaigns built to convert into booked leads.", price: "Pricing on a call", href: "/services#meta-ads" },
   { icon: "globe", title: "Custom Websites", desc: "SEO-optimized, mobile-first sites that turn visitors into leads.", price: "Pricing on a call", href: "/services#websites" },
   { icon: "phoneMissed", title: "CRM & Automation", desc: "Missed-call text-back, 24/7 AI chat, and review automation.", price: "Pricing on a call", href: "/services#crm" },

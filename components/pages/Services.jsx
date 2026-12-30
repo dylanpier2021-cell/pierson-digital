@@ -67,7 +67,7 @@ function ServicesPage() {
       id: "seo",
       eyebrow: "SEARCH ENGINE OPTIMIZATION",
       price: "Come in for pricing",
-      title: "Rank on page 1 — and get a free website while you're at it.",
+      title: "Get found on Google, and get a free website while you're at it.",
       body: "We optimize your site and Google Business Profile to rank for the terms your customers are already searching. Every SEO plan includes a custom, SEO-optimized website — free. It starts with a paid one-month trial.",
       bullets: [
         "Custom SEO-optimized website included — free",

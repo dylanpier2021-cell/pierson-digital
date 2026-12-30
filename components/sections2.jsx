@@ -31,7 +31,7 @@ function Features() {
     {
       eyebrow: "GOOGLE REVIEW AUTOMATION",
       title: "Reviews on autopilot.",
-      desc: "Right after the work is done, the customer gets a one-tap link to drop a Google review. We route the unhappy ones to a private form so you can fix things fast.",
+      desc: "Right after the work is done, the customer gets a one-tap link to drop a Google review. Everyone gets the same link, and anyone unhappy can write straight to you.",
       mock: <Mock.Reviews />,
       large: false,
     },

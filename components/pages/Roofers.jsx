@@ -66,7 +66,7 @@ const PILLARS = [
   },
   {
     title: "SEO That Works Everywhere",
-    line: "Ranked on Google and inside ChatGPT and AI search, where customers are starting to look.",
+    line: "Built to be found on Google, and in ChatGPT and AI search, where customers are starting to look.",
   },
   {
     title: "Google Ads While SEO Builds",

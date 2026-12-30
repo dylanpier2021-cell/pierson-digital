@@ -9,7 +9,7 @@ const FAQ_GROUPS = [
     cat: "Start here",
     items: [
       { q: "What does Pierson Digital do?", a: "Pierson Digital is a full-service digital marketing agency. We help businesses grow online with four core services — SEO, Meta Ads, custom websites, and a CRM with marketing automation. You can start with a single service or bundle everything into The Full Growth System." },
-      { q: "What services do you offer?", a: "Four core services: SEO (page-1 rankings plus a free custom website), Meta Ads (Facebook & Instagram campaigns that convert), custom websites (built to generate leads, live in 5–7 days), and CRM & Automation (missed-call text-back, AI chat, and review automation). Bundle all four in The Full Growth System. We go over pricing on a call." },
+      { q: "What services do you offer?", a: "Four core services: SEO (getting found on Google, plus a free custom website), Meta Ads (Facebook & Instagram campaigns that convert), custom websites (built to generate leads, live in 5–7 days), and CRM & Automation (missed-call text-back, AI chat, and review automation). Bundle all four in The Full Growth System. We go over pricing on a call." },
       { q: "Do you work with any type of business?", a: "Yes. We work with businesses of all sizes, from solo providers to multi-location companies, across the US, with a focus on home-service and local businesses. Every engagement is tailored to your specific industry and market." },
       { q: "Where is Pierson Digital based?", a: "We're based in Champaign, Illinois, and work with owners across the US. Everything runs remotely." },
     ],

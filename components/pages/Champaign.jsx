@@ -12,7 +12,7 @@ const { useState } = React;
 
 const SERVICES = [
   { icon: "search", title: "Local SEO", price: "Pricing in person", href: "/services#seo",
-    desc: "Rank in the Google map pack and on page 1 for searches like \"roofer Champaign IL\" or \"dentist Urbana.\" Google Business Profile, local pages for every town you serve, and a free custom website." },
+    desc: "Show up on Google and Maps for searches like \"roofer Champaign IL\" or \"dentist Urbana.\" Google Business Profile, local pages for every town you serve, and a free custom website." },
   { icon: "trending", title: "Meta Ads", price: "Pricing in person", href: "/services#meta-ads",
     desc: "Facebook & Instagram campaigns targeted to Champaign County zip codes, with creative that looks like it came from here — because it did." },
   { icon: "globe", title: "Custom Websites", price: "Pricing in person", href: "/services#websites",

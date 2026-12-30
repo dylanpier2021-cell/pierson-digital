@@ -20,7 +20,7 @@ const STEP_LABELS = [
   "SMS lands on customer's phone",
   "Customer taps the link",
   "Customer rates the job",
-  "Routed to Google",
+  "Opens Google",
   "Review submitted",
 ];
 const STEP_DURATIONS = [400, 900, 1500, 1500, 1100, 1300, 1100, 1800, 1300, 1500];
@@ -301,7 +301,7 @@ function OwnerAppView({ name, phone, sending, step }) {
       </button>
 
       <div style={{ marginTop: "auto", fontSize: 10, fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", letterSpacing: "0.06em", textAlign: "center", paddingTop: 4 }}>
-        We'll filter to Google or private feedback
+        Everyone gets the same Google link
       </div>
     </div>
   );
@@ -450,7 +450,7 @@ function ReviewLandingView({ rating, setRating, hover, setHover }) {
           color: "hsl(var(--subtle-foreground))",
           lineHeight: 1.5,
         }}>
-          Sorry to hear that — tell us what went wrong so we can fix it.
+          Sorry to hear that. Tell us and we'll put it right, or post it on Google.
         </div>
       )}
       {rating >= 4 && (
@@ -464,7 +464,7 @@ function ReviewLandingView({ rating, setRating, hover, setHover }) {
           lineHeight: 1.5,
           border: "1px solid hsl(142 50% 80%)",
         }}>
-          Thanks! Routing you to Google so it helps others find us…
+          Thanks! Opening Google so you can post it…
         </div>
       )}
     </div>
@@ -556,10 +556,10 @@ function SentimentBranches() {
     <section className="cc-section cc-section--card" id="branches">
       <div className="cc-container">
         <div style={{ textAlign: "center", marginBottom: 48 }}>
-          <div className="cc-eyebrow cc-eyebrow--muted" style={{ marginBottom: 12 }}>HOW THE FILTER WORKS</div>
-          <h2 className="cc-h2">Happy customers go public. Unhappy ones come to you.</h2>
+          <div className="cc-eyebrow cc-eyebrow--muted" style={{ marginBottom: 12 }}>ONE LINK, THE SAME FOR EVERYONE</div>
+          <h2 className="cc-h2">Everyone can post on Google. Anyone unhappy can reach you too.</h2>
           <p className="cc-lede" style={{ margin: "16px auto 0" }}>
-            One tap rates the job. Four or five stars routes them to Google. Three or below routes to a private form — you fix the issue before it becomes a 1-star review.
+            Every customer gets the Google link, whatever they thought of the job. Google doesn't allow asking only the happy ones. A private note to you sits right beside it, so you hear about a problem and can fix it.
           </p>
         </div>
 
@@ -567,18 +567,18 @@ function SentimentBranches() {
           <BranchCard
             kind="happy"
             stars={5}
-            label="HAPPY PATH · 4–5 ★"
-            title="Routed to Google."
-            body="Their rating is pre-baked, the destination is your Google Business Profile, and the prompt is ready to write. Most customers just hit post."
-            rate="Most replies"
+            label="EVERY CUSTOMER"
+            title="The Google link."
+            body="One tap opens your Google listing, ready to write. The same link goes to every customer, right after the job."
+            rate="Sent every time"
           />
           <BranchCard
             kind="unhappy"
             stars={2}
-            label="PRIVATE PATH · 1–3 ★"
-            title="Routed to your inbox."
-            body="They land on a private feedback form. You see it within minutes, you reach out, you fix it. Whatever happens next, it doesn't go on Google."
-            rate="The rest"
+            label="IF SOMETHING WENT WRONG"
+            title="A note straight to you."
+            body="A short private form sits beside the Google link. You see it, you call them, you put it right. They can still post on Google if they want to."
+            rate="Anyone who wants it"
           />
         </div>
       </div>
@@ -619,7 +619,7 @@ function BranchCard({ kind, stars, label, title, body, rate }) {
             ))}
           </div>
           <div style={{ fontSize: 12.5, fontWeight: 500, lineHeight: 1.4 }}>
-            {isHappy ? "Routing you to Google →" : "Tell us what we can do better →"}
+            {isHappy ? "Leave a review on Google →" : "Or tell the owner →"}
           </div>
         </div>
       </div>
@@ -654,7 +654,7 @@ function WebsiteIntegration() {
                 "Site-wide footer link to your review page",
                 "Dedicated review button on every service page",
                 "QR codes for invoices, business cards, receipts",
-                "All routes through the same sentiment filter",
+                "The same link for every customer",
               ].map((b, i) => (
                 <li key={i} style={{ display: "flex", gap: 12, fontSize: 14.5 }}>
                   <span style={{ color: "hsl(var(--accent))", marginTop: 3 }}><Icon.check size={14} stroke={2.4} /></span>
@@ -776,8 +776,8 @@ function ReviewEnginePage() {
     <Layout active="how-it-works">
       <PageHero
         eyebrow="REVIEW ENGINE · STEP-BY-STEP"
-        title={<>Job done → <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>5-star Google review.</span></>}
-        sub="The whole sequence runs from your phone in under a minute. Type the customer's name, hit send — the system handles the rest, including filtering unhappy customers away from Google."
+        title={<>Job done → <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>Google review.</span></>}
+        sub="The whole sequence runs from your phone in under a minute. Type the customer's name, hit send. They get your Google link, and a way to reach you if something went wrong."
         cta="Watch the demo below"
         ctaHref="#stage"
       />
@@ -789,7 +789,7 @@ function ReviewEnginePage() {
       <ReviewStats />
 
       <CTABlock
-        title="Want every job to end in a 5-star review?"
+        title="Want every customer asked for a review?"
         sub="The review engine is one part of Pierson Digital's CRM & Automation system. It also includes missed-call text-back, a 24/7 AI chat widget, and a full CRM on your phone — all working the same way: automated, on-brand, in your voice."
         cta="Book a free strategy call" href="/book-a-call"
       />

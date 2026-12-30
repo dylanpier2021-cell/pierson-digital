@@ -74,7 +74,7 @@ const HOW_DROPDOWN = {
     },
   ],
   items: [
-    { title: "SEO in 60–90 days", desc: "How we get you to page 1.", href: "/how-it-works", icon: "search" },
+    { title: "SEO in 60–90 days", desc: "How we get you found.", href: "/how-it-works", icon: "search" },
     { title: "Websites live in 5–7 days", desc: "From kickoff to launch.", href: "/how-it-works", icon: "calendar" },
     { title: "Why one team wins", desc: "SEO, ads, web & CRM together.", href: "/how-it-works", icon: "trending" },
     { title: "Free marketing audit", desc: "A short video of what we found.", href: "/marketing-audit", icon: "arrowUpRight" },
