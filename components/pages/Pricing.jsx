@@ -17,7 +17,7 @@ const BUNDLE_FEATURES = [
   "Google review automation",
   "Full CRM on your phone",
   "Dedicated account manager",
-  "3, 6 and 12-month plans",
+  "Paid one-month trial to start",
 ];
 
 const SERVICES = [
@@ -117,7 +117,7 @@ function BundleCard() {
         <div style={{ fontSize: 16, color: "hsla(0,0%,100%,0.75)", marginTop: 12, lineHeight: 1.5, maxWidth: 380 }}>
           Our best value. Book a call and we'll walk you through pricing, built around your business.
         </div>
-        <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: "hsl(var(--accent))", marginTop: 10, fontWeight: 600 }}>
+        <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: "hsla(0,0%,100%,0.9)", marginTop: 10, fontWeight: 600 }}>
           SEO + Meta Ads + Website + CRM
         </div>
         <a href="/book-a-call" className="cc-btn cc-btn--lg" style={{
@@ -139,7 +139,7 @@ function BundleCard() {
       }}>
         {BUNDLE_FEATURES.map((f, i) => (
           <li key={i} style={{ display: "flex", gap: 10, fontSize: 13.5, lineHeight: 1.45, color: "hsla(0,0%,100%,0.9)" }}>
-            <span style={{ flexShrink: 0, marginTop: 1, color: "hsl(var(--accent))" }}><Icon.check size={14} stroke={2.6} /></span>
+            <span style={{ flexShrink: 0, marginTop: 1, color: "hsla(0,0%,100%,0.75)" }}><Icon.check size={14} stroke={2.6} /></span>
             <span>{f}</span>
           </li>
         ))}
@@ -208,7 +208,7 @@ function PricingPage() {
       <PageHero
         eyebrow="PRICING"
         title={<>Let's talk pricing. <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>On a call.</span></>}
-        sub="Every business is different, so we go over pricing on a call. Tell us about your business and we'll build a plan that fits. We work on 3, 6 and 12-month plans."
+        sub="Every business is different, so we go over pricing on a call. Tell us about your business and we'll build a plan that fits. Month one is a paid trial. If it goes well, we keep going for 12 months."
       />
 
       {/* Featured bundle */}
@@ -245,7 +245,7 @@ function PricingPage() {
             textTransform: "uppercase",
             color: "hsl(var(--muted-foreground))",
           }}>
-            3, 6 and 12-month plans
+            Paid one-month trial to start
           </p>
         </div>
       </section>
@@ -257,7 +257,7 @@ function PricingPage() {
             {[
               { i: <Icon.sparkles size={22} />, t: "One full-service team", b: "SEO, paid ads, web design, and automation specialists — all under one roof, one point of contact, one bill." },
               { i: <Icon.bolt size={22} />, t: "Live in days, not months", b: "Most clients are live within 5–7 business days. We move fast because every day offline is revenue lost." },
-              { i: <Icon.refresh size={22} />, t: "Plans built to compound", b: "Pick 3, 6 or 12 months. Marketing takes time to build, so we plan the work across the whole term." },
+              { i: <Icon.refresh size={22} />, t: "Plans built to compound", b: "Month one is a paid trial. After that we go 12 months, because marketing takes time to build." },
             ].map((g) => (
               <div key={g.t} style={{
                 padding: 28,

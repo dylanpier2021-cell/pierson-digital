@@ -34,7 +34,7 @@ const FAQ_GROUPS = [
     cat: "Pricing & contracts",
     items: [
       { q: "Is there a setup fee?", a: "For SEO and Meta Ads, there's no setup fee. The CRM has a one-time startup fee that covers setup, onboarding, and configuration. We'll go over the details on a call." },
-            { q: "How long is the commitment?", a: "We work on 3, 6 and 12-month plans. Marketing takes a few months to compound, so we plan for that from day one." },
+            { q: "How long is the commitment?", a: "Month one is a paid trial. If it goes well, we keep going for 12 months, and we read those terms together before you sign." },
       { q: "What is The Full Growth System bundle?", a: "The Full Growth System is our all-in-one bundle — SEO, Meta Ads, a custom website, and the CRM — and it costs less than buying them separately. We'll walk you through pricing on a call. One team, one point of contact, one bill." },
     ],
   },

@@ -68,7 +68,7 @@ function ServicesPage() {
       eyebrow: "SEARCH ENGINE OPTIMIZATION",
       price: "Come in for pricing",
       title: "Rank on page 1 — and get a free website while you're at it.",
-      body: "We optimize your site and Google Business Profile to rank for the terms your customers are already searching. Every SEO plan includes a custom, SEO-optimized website — free. Available on 3, 6 and 12-month plans.",
+      body: "We optimize your site and Google Business Profile to rank for the terms your customers are already searching. Every SEO plan includes a custom, SEO-optimized website — free. It starts with a paid one-month trial.",
       bullets: [
         "Custom SEO-optimized website included — free",
         "On-page & technical SEO",
@@ -83,7 +83,7 @@ function ServicesPage() {
       eyebrow: "META ADS",
       price: "Come in for pricing",
       title: "Facebook & Instagram ads built to convert, not just get clicks.",
-      body: "Precise targeting, tested creative, and full campaign management across Facebook and Instagram — so your ad spend turns into booked leads instead of vanity metrics. Available on 3, 6 and 12-month plans.",
+      body: "Precise targeting, tested creative, and full campaign management across Facebook and Instagram — so your ad spend turns into booked leads instead of vanity metrics. It starts with a paid one-month trial.",
       bullets: [
         "Facebook & Instagram campaign management",
         "Audience research & targeting",

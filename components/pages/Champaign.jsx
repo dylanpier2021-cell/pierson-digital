@@ -55,7 +55,7 @@ const STEPS = [
   { t: "Free strategy call", d: "30 minutes on the phone or video. Tell us what you sell and which towns you serve." },
   { t: "Local market audit", d: "We search for you the way a Champaign County customer would, then show you where competitors are winning." },
   { t: "Build & launch", d: "Website live in 5–7 days. Google Business Profile, ads, and CRM set up alongside it." },
-  { t: "Grow every month", d: "Monthly rankings and lead reports in plain English. Clear plan lengths: 3, 6 or 12 months." },
+  { t: "Grow every month", d: "Monthly rankings and lead reports in plain English. Month one is a paid trial. Then 12 months, if it goes well." },
 ];
 
 function ServiceCard({ icon, title, desc, price, href }) {
@@ -128,7 +128,7 @@ function ChampaignPage() {
               <ul className="cu-list">
                 <li><span className="cu-list__icon"><Icon.mapPin size={15} /></span><span><strong>Local first.</strong> Champaign County businesses are our focus. Your campaigns are built by people who drive these streets.</span></li>
                 <li><span className="cu-list__icon"><Icon.user size={15} /></span><span><strong>One point of contact.</strong> SEO, ads, website, and CRM run by one team, billed once.</span></li>
-                <li><span className="cu-list__icon"><Icon.shield size={15} /></span><span><strong>Clear plan lengths.</strong> 3, 6 or 12 months, with a monthly report in plain English.</span></li>
+                <li><span className="cu-list__icon"><Icon.shield size={15} /></span><span><strong>Month one is a paid trial.</strong> Then 12 months if it goes well, with a monthly report in plain English.</span></li>
               </ul>
             </div>
           </div>

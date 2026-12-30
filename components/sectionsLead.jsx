@@ -253,7 +253,6 @@ export function ForNotFor({ trade = "home-service or local" }) {
     "You can give it a few months to compound.",
   ];
   const no = [
-    "You want a one-month test.",
     "Nobody will pick up the phone when leads call.",
     "You're shopping for the cheapest option.",
     "You want a logo and a business card. We're not that.",
@@ -296,7 +295,7 @@ export function Guarantee() {
 // 8. FAQ. Exported as data too, so pages can emit FAQPage schema.
 export const FAQS = [
   FILL_IN.priceRange && { q: "What does it cost?", a: FILL_IN.priceRange },
-  { q: "How long is the commitment?", a: "We work on 3, 6 and 12-month plans. Marketing takes a few months to compound, so we plan for that from day one." },
+  { q: "How long is the commitment?", a: "Month one is a paid trial. If it goes well, we keep going for 12 months, and we read those terms together before you sign." },
   { q: "How fast will I see results?", a: "A new website goes live in 5 to 7 days. Ads start once your accounts are approved. SEO is slower: rankings usually start to move in 60 to 90 days. Missed-call text-back works the day we turn it on." },
   { q: "What do you need from me?", a: `Access to your Google listing, ad accounts and website.${FILL_IN.weeklyMinutes ? ` About ${FILL_IN.weeklyMinutes} minutes a week.` : ""} Photos and short videos of real jobs. And someone who answers the leads.` },
   { q: "Do you only work in Illinois?", a: "No. We work with owners across the US. We're based in Champaign, IL, and everything runs remotely." },
