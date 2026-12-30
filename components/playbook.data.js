@@ -31,7 +31,7 @@ export const LEAKS = [
     t: "Reviews",
     why: "People compare your star count and how recent your reviews are before they call.",
     fix: [
-      "Ask every happy customer the day the job is done, by text, with a direct link.",
+      "Ask every customer the day the job is done, by text, with a direct link.",
       "Reply to every review, good or bad.",
       "Never buy reviews or write your own. It's against Google's rules and customers can tell.",
     ],
