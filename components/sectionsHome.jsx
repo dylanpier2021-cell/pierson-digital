@@ -146,7 +146,7 @@ export function FinalTap() {
 const RUN = [
   { t: "SEO and your Google Business Profile", href: "/services#seo", d: "We work on your listing, your reviews and your pages, to help you show up on Google and Google Maps when someone nearby searches for what you do." },
   { t: "Google Ads and Facebook ads", href: "/services#meta-ads", d: "Google Ads reach people looking right now. Facebook and Instagram ads reach the ones who will need you next. We write them, film them and watch the cost of every lead." },
-  { t: "Websites that get the call", href: "/services#websites", d: "Fast on a phone, with one clear next step on every page. Most go live in 5 to 7 days." },
+  { t: "Web design that gets the call", href: "/services#websites", d: "A custom website, fast on a phone, with one clear next step on every page. Most go live in 5 to 7 days." },
   { t: "Missed-call text-back and follow-up", href: "/services#crm", d: "Every missed call gets a text. Every quote gets a follow-up. It all sits in one CRM, on your phone." },
   { t: "Short videos of your real jobs", href: "/how-it-works", d: "Before, during and after. The same clips run as ads, posts and photos on your Google listing." },
 ];
@@ -166,7 +166,7 @@ export function WhatWeRun() {
       <div className="cc-container">
         <div className="tp-head">
           <h2 className="cc-h2">One team runs all of it.</h2>
-          <p>Local SEO, Google and Facebook ads, your website and the follow-up. You don't have to manage five companies.</p>
+          <p>We're a digital marketing agency for home-service and local businesses. Local SEO, Google and Facebook ads, web design and follow-up, without five companies to manage.</p>
         </div>
         <ul className="tp-run">
           {RUN.map((r) => (
@@ -191,7 +191,7 @@ export function TradesWeKnow() {
           ))}
         </ul>
         <p className="tp-fine">
-          HVAC, plumbing, electrical, pressure washing or something else? <a href="/book-a-call">Tell us what you do</a>. Around Champaign, we also work with owners in Urbana, Savoy, Mahomet and Rantoul: <a href="/champaign">marketing in Champaign County</a>.
+          HVAC, plumbing, electrical, pressure washing or something else? <a href="/book-a-call">Tell us what you do</a>. Around home, we work with owners in Champaign, Urbana, Savoy, Mahomet and Rantoul: <a href="/champaign">digital marketing in Champaign County</a>.
         </p>
       </div>
     </section>
