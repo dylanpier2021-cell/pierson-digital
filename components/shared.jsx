@@ -276,10 +276,8 @@ function Nav({ active }) {
 
 // Real business contact, surfaced in the footer.
 // No phone number on the site, on purpose (Dylan, December 30, 2026).
-// Booking and the form are the ways in. Keep phoneLabel empty.
+// Booking and the form are the ways in.
 const CONTACT = {
-  phoneLabel: "",
-  phoneHref: "",
   email: "hello@piersondigitalmarketing.com",
   location: "Offices in Champaign, Dallas and Nashville · Working with owners across the US",
 };
@@ -329,9 +327,6 @@ function Footer() {
 
             {/* Contact */}
             <div style={{ display: "flex", flexDirection: "column", gap: 8, margin: "20px 0 0", fontSize: 13.5 }}>
-              <a href={`tel:${CONTACT.phoneHref}`} style={{ display: CONTACT.phoneLabel ? "inline-flex" : "none", alignItems: "center", gap: 9, color: "hsl(var(--foreground))", textDecoration: "none", fontWeight: 500 }}>
-                <Icon.phone size={15} style={{ color: "hsl(var(--muted-foreground))", flexShrink: 0 }} /> {CONTACT.phoneLabel}
-              </a>
               <a href={`mailto:${CONTACT.email}`} style={{ display: "inline-flex", alignItems: "center", gap: 9, color: "hsl(var(--muted-foreground))", textDecoration: "none" }}>
                 <Icon.mail size={15} style={{ flexShrink: 0 }} /> Email us
               </a>
