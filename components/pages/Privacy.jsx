@@ -227,7 +227,7 @@ function PrivacyPage() {
         </div>
       </section>
 
-      <CTABlock title="Still have questions?" sub="If anything here isn't clear, reach out — we'll give you a straight answer." cta="Book a free strategy call" />
+      <CTABlock title="Still have questions?" sub="If anything here isn't clear, reach out — we'll give you a straight answer." cta="Book a free strategy call" href="/book-a-call" />
     </Layout>
   );
 }

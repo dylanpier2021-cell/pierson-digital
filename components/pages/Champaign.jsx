@@ -12,7 +12,7 @@ const { useState } = React;
 
 const SERVICES = [
   { icon: "search", title: "Local SEO", price: "Pricing in person", href: "/services#seo",
-    desc: "Rank in the Google map pack and on page 1 for searches like \"roofer Champaign IL\" or \"dentist Urbana.\" Google Business Profile, local pages for every town you serve, and a free custom website." },
+    desc: "Show up on Google and Maps for searches like \"roofer Champaign IL\" or \"dentist Urbana.\" Google Business Profile, local pages for every town you serve, and a free custom website." },
   { icon: "trending", title: "Meta Ads", price: "Pricing in person", href: "/services#meta-ads",
     desc: "Facebook & Instagram campaigns targeted to Champaign County zip codes, with creative that looks like it came from here — because it did." },
   { icon: "globe", title: "Custom Websites", price: "Pricing in person", href: "/services#websites",
@@ -55,7 +55,7 @@ const STEPS = [
   { t: "Free strategy call", d: "15 minutes on the phone or video. Tell us what you sell and which towns you serve." },
   { t: "Local market audit", d: "We search for you the way a Champaign County customer would, then show you where competitors are winning." },
   { t: "Build & launch", d: "Website live in 5–7 days. Google Business Profile, ads, and CRM set up alongside it." },
-  { t: "Grow every month", d: "Monthly rankings and lead reports in plain English. Clear plan lengths: 3, 6 or 12 months." },
+  { t: "Grow every month", d: "Monthly rankings and lead reports in plain English. Month one is a paid trial. Then 12 months, if it goes well." },
 ];
 
 function ServiceCard({ icon, title, desc, price, href }) {
@@ -128,7 +128,7 @@ function ChampaignPage() {
               <ul className="cu-list">
                 <li><span className="cu-list__icon"><Icon.mapPin size={15} /></span><span><strong>Local first.</strong> Champaign County businesses are our focus. Your campaigns are built by people who drive these streets.</span></li>
                 <li><span className="cu-list__icon"><Icon.user size={15} /></span><span><strong>One point of contact.</strong> SEO, ads, website, and CRM run by one team, billed once.</span></li>
-                <li><span className="cu-list__icon"><Icon.shield size={15} /></span><span><strong>Clear plan lengths.</strong> 3, 6 or 12 months, with a monthly report in plain English.</span></li>
+                <li><span className="cu-list__icon"><Icon.shield size={15} /></span><span><strong>Month one is a paid trial.</strong> Then 12 months if it goes well, with a monthly report in plain English.</span></li>
               </ul>
             </div>
           </div>
@@ -307,7 +307,7 @@ function ChampaignPage() {
       <CTABlock
         title="Ready to be the business Champaign County finds first?"
         sub="Book a free 15-minute strategy call. We'll look at how you show up in local searches today, point out quick wins, and show you exactly what we'd do to bring you more customers."
-        cta="Book a free strategy call"
+        cta="Book a free strategy call" href="/book-a-call"
       />
 
       <PhotoCredits />

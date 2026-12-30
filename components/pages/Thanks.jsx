@@ -35,33 +35,46 @@ function ThanksHero({ title, sub, children }) {
   );
 }
 
+function Leak({ l, n }) {
+  return (
+    <article className="pd-leak">
+      <div className="cc-eyebrow cc-eyebrow--muted">LEAK {n} OF {LEAKS.length}</div>
+      <h3>{l.t}</h3>
+      <p>{l.why}</p>
+      <strong>Fix it this week</strong>
+      <ul className="pd-list">
+        {l.fix.map((f) => <li key={f}><Icon.check size={16} style={{ color: "hsl(var(--accent))" }} /><span>{f}</span></li>)}
+      </ul>
+    </article>
+  );
+}
+
+// The free thing first, then the calendar while they're still here, then the
+// rest. It used to sit under all seven leaks, a long scroll on a phone.
 export function PlaybookThanks() {
+  const [first, ...rest] = LEAKS;
   return (
     <LandingShell logoLink>
       <ThanksHero
-        title="Your playbook is on its way."
-        sub="Check your email and your texts. It's also right here, so you can start now. Work through one leak a day and you'll have the basics covered in a week."
+        title="Here's your playbook."
+        sub="Keep this page open or save it. Work through one leak a day and you'll have the basics covered in a week."
       >
         <p style={{ marginTop: 22 }}><a href="#book" className="cc-btn cc-btn--lg">Or have us do it: book a call <Icon.arrowRight size={14} /></a></p>
       </ThanksHero>
       <section className="cc-section">
         <div className="cc-container" style={{ maxWidth: 820 }}>
+          <Leak l={first} n={1} />
+          <p style={{ margin: "18px 0 0", textAlign: "center" }}><a href="#leaks" className="cc-link">Keep reading: the other {rest.length}</a></p>
+        </div>
+      </section>
+      <BookNext line="Thirty minutes. We'll look at which of the seven leaks is costing you the most and what fixing it would take." />
+      <section className="cc-section" id="leaks">
+        <div className="cc-container" style={{ maxWidth: 820 }}>
           <div className="pd-grid">
-            {LEAKS.map((l, i) => (
-              <article className="pd-leak" key={l.t}>
-                <div className="cc-eyebrow cc-eyebrow--muted">LEAK {i + 1} OF 7</div>
-                <h3>{l.t}</h3>
-                <p>{l.why}</p>
-                <strong>Fix it this week</strong>
-                <ul className="pd-list">
-                  {l.fix.map((f) => <li key={f}><Icon.check size={16} style={{ color: "hsl(var(--accent))" }} /><span>{f}</span></li>)}
-                </ul>
-              </article>
-            ))}
+            {rest.map((l, i) => <Leak key={l.t} l={l} n={i + 2} />)}
           </div>
         </div>
       </section>
-      <BookNext line="Twenty minutes. We'll look at which of the seven leaks is costing you the most and what fixing it would take." />
     </LandingShell>
   );
 }

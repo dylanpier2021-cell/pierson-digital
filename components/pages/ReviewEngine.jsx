@@ -752,7 +752,7 @@ function ReviewStats() {
       <div className="cc-container">
         <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
           {[
-            { n: "3 · 6 · 12", l: "month plans" },
+            { n: "1", l: "paid trial month to start" },
             { n: "3", l: "offices: Champaign, Dallas, Nashville" },
             { n: "24/7", l: "AI chat + follow-up" },
             { n: "1:1", l: "pricing on a call" },
@@ -791,7 +791,7 @@ function ReviewEnginePage() {
       <CTABlock
         title="Want every job to end in a 5-star review?"
         sub="The review engine is one part of Pierson Digital's CRM & Automation system. It also includes missed-call text-back, a 24/7 AI chat widget, and a full CRM on your phone — all working the same way: automated, on-brand, in your voice."
-        cta="Book a free strategy call"
+        cta="Book a free strategy call" href="/book-a-call"
       />
     </Layout>
   );
