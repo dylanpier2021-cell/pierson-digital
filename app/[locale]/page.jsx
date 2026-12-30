@@ -18,7 +18,7 @@ export function generateMetadata({ params }) {
     title: { absolute: l.title },
     description: l.description,
     alternates: { canonical: `/${l.slug}` },
-    openGraph: {
+    openGraph: { images: [{ url: "/assets/share-card.jpg", width: 1200, height: 630, alt: "Pierson Digital. Be the company they call first." }],
       title: l.title,
       description: l.description,
       url: `/${l.slug}`,
