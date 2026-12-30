@@ -27,7 +27,7 @@ const FAQ_GROUPS = [
   {
     cat: "Timing & results",
     items: [
-      { q: "How long does it take to see results from SEO?", a: "Most clients see measurable ranking improvements within 60–90 days. SEO is a long-term investment — the results compound over time, and we send you a monthly rankings report so you always know where you stand." },
+      { q: "How long does it take to see results from SEO?", a: "Longer than ads. Google's own advice is to give SEO four months to a year. We send you a rankings report every month, so you see what moved and what didn't. Ads and missed-call text-back work while it builds." },
       { q: "How fast can my website go live?", a: "Most custom websites go live within 5–7 days. Every site is custom-designed, SEO-optimized, mobile-first, and built to generate leads." },
     ],
   },

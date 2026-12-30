@@ -76,7 +76,7 @@ function ServicesPage() {
         "On-page & technical SEO",
         "Local SEO & Google Business Profile optimization",
         "Monthly content strategy & backlink building",
-        "Monthly rankings report — results typically in 60–90 days",
+        "Monthly rankings report, so you see every move",
       ],
       mock: <Mock.Website />,
     },
