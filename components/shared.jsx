@@ -220,7 +220,7 @@ function Nav({ active }) {
   }, []);
   return (
     <>
-    {active !== "book" && active !== null && (
+    {active !== "book" && active !== "home" && active !== null && (
       <a href="/playbook" className="pd-announce">
         <span className="pd-announce__tag">FREE</span>
         <span><strong>The Lead Leak Playbook is live:</strong> 7 places you're losing customers.</span>
@@ -480,10 +480,25 @@ function CTABlock({ title = "Get the free Lead Leak Playbook.", sub = "The 7 pla
 // Fixed bottom bar on phones, on every page with the menu (not on the booking
 // page, where the calendar is the one thing to do).
 function MobileBar({ active }) {
-  if (active === "book" || active === null) return null;
+  // On the homepage the form is already the first screen, so the bar waits
+  // until it has scrolled away, and leads back up to it.
+  const home = active === "home";
+  const [past, setPast] = useStateL(!home);
+  useEffectL(() => {
+    if (!home) return;
+    const onScroll = () => {
+      const form = document.getElementById("get-it");
+      const last = document.getElementById("final");
+      setPast(!!form && form.getBoundingClientRect().bottom < 0 && !(last && last.getBoundingClientRect().top < window.innerHeight * 0.6));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [home]);
+  if (active === "book" || active === null || !past) return null;
   return (
     <div className="pd-mbar pd-only-mobile">
-      <a href="/playbook">Get the free playbook <Icon.arrowRight size={16} /></a>
+      <a href={home ? "#get-it" : "/playbook"}>Get the free playbook <Icon.arrowRight size={16} /></a>
     </div>
   );
 }

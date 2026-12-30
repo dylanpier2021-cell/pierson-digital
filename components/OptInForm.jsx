@@ -61,6 +61,7 @@ export default function OptInForm({
   extra = "",          // free text added to the CRM note (calculator inputs)
   onBeforeRedirect,    // called after a successful submit, before leaving the page
   compact = false,
+  known = null,        // { businessType, revenue } already picked by tapping (TapForm)
 }) {
   const m = MAGNETS[magnet];
   const uid = React.useId();
@@ -166,7 +167,8 @@ export default function OptInForm({
       </div>
       {field("email", "Email", { type: "email", autoComplete: "email", inputMode: "email", maxLength: 160 })}
       {needsSite && field("website", "Website address", { type: "text", autoComplete: "url", inputMode: "url", placeholder: "yourbusiness.com", maxLength: 200 })}
-      {needsBiz && (
+      {known && Object.entries(known).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+      {needsBiz && !known && (
         <div className="pd-form__grid">
           {select("businessType", "Business type", BUSINESS_TYPES, defaultBusinessType)}
           {select("revenue", "Monthly revenue", REVENUE_BANDS)}
