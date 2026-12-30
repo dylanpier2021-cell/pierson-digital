@@ -2,6 +2,7 @@
 import React from "react";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 import { RecentWork } from "@/components/caseStudies";
+import { useViewWidth } from "@/components/ClientOnly";
 const { useState, useEffect, useRef } = React;
 
 // ── Your client work. To add a site, drop an entry into this array. ───────────
@@ -89,7 +90,8 @@ function WorkCard({ name, trade, location, url, note }) {
 }
 
 function WorkPage() {
-  const twoCol = typeof window !== "undefined" && window.innerWidth >= 760;
+  const vw = useViewWidth();
+  const twoCol = vw >= 760;
   return (
     <Layout active="">
       <PageHero

@@ -2,6 +2,7 @@
 import React from "react";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 import { Icon } from "@/components/icons";
+import { useViewWidth } from "@/components/ClientOnly";
 const { useState: useStateR, useEffect: useEffectR, useRef: useRefR } = React;
 
 // ============================================================
@@ -48,6 +49,7 @@ function useTypingProgress(target, step, activeStep, durationMs) {
 }
 
 function ReviewFlowDemo() {
+  const vw = useViewWidth();
   const [step, setStep] = useStateR(0);
   const [playing, setPlaying] = useStateR(true);
   const [rating, setRating] = useStateR(0);
@@ -130,7 +132,7 @@ function ReviewFlowDemo() {
             <div className="cc-grid-bg" style={{ opacity: 0.5 }} />
             <div style={{
               display: "grid",
-              gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1fr",
+              gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1fr",
               gap: 32, position: "relative",
               alignItems: "center",
               maxWidth: 900, margin: "0 auto",
@@ -154,7 +156,7 @@ function ReviewFlowDemo() {
               </div>
 
               {/* Connecting arrow */}
-              {window.innerWidth >= 900 && (
+              {vw >= 900 && (
                 <FlightPath active={step === 4} />
               )}
 
@@ -552,6 +554,7 @@ function ReviewSubmittedView() {
 // BRANCH EXPLANATION — happy / unhappy paths
 // ============================================================
 function SentimentBranches() {
+  const vw = useViewWidth();
   return (
     <section className="cc-section cc-section--card" id="branches">
       <div className="cc-container">
@@ -563,7 +566,7 @@ function SentimentBranches() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1fr", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1fr", gap: 20 }}>
           <BranchCard
             kind="happy"
             stars={5}
@@ -638,11 +641,12 @@ function BranchCard({ kind, stars, label, title, body, rate }) {
 // WEBSITE INTEGRATION — same link lives on the site
 // ============================================================
 function WebsiteIntegration() {
+  const vw = useViewWidth();
   const [hovered, setHovered] = useStateR(false);
   return (
     <section className="cc-section cc-section--card">
       <div className="cc-container">
-        <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1.2fr", gap: 56, alignItems: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1.2fr", gap: 56, alignItems: "center" }}>
           <div className="cc-stack-md">
             <div className="cc-eyebrow">SAME LINK · TWO PLACES</div>
             <h2 className="cc-h2">It's on your website, too.</h2>
@@ -747,17 +751,18 @@ function WebsiteIntegration() {
 // STATS
 // ============================================================
 function ReviewStats() {
+  const vw = useViewWidth();
   return (
     <section className="cc-section cc-section--dark">
       <div className="cc-container">
-        <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: vw < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
           {[
             { n: "1", l: "paid trial month to start" },
             { n: "3", l: "offices: Champaign, Dallas, Nashville" },
             { n: "24/7", l: "AI chat + follow-up" },
             { n: "1:1", l: "pricing on a call" },
           ].map((s) => (
-            <div key={s.l} style={{ textAlign: window.innerWidth < 700 ? "left" : "center", padding: "20px 8px" }}>
+            <div key={s.l} style={{ textAlign: vw < 700 ? "left" : "center", padding: "20px 8px" }}>
               <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.n}</div>
               <div style={{ fontSize: 13, color: "hsl(var(--muted-foreground))", marginTop: 8, fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.04em" }}>{s.l}</div>
             </div>

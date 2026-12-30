@@ -2,8 +2,10 @@
 import { Sections2 } from "@/components/sections2";
 import { Sections3 } from "@/components/sections3";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
+import { useViewWidth } from "@/components/ClientOnly";
 
 function HowItWorksPage() {
+  const vw = useViewWidth();
   return (
     <Layout active="how-it-works">
       <PageHero
@@ -32,7 +34,7 @@ function HowItWorksPage() {
               A few short calls on your end. We handle everything else.
             </p>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr" : "repeat(4, 1fr)", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: vw < 700 ? "1fr" : "repeat(4, 1fr)", gap: 16 }}>
             {[
               { d: "Day 1", t: "Discovery call", b: "A free 30-minute strategy call. We learn your business and goals, then map which services fit — SEO, Meta Ads, website, CRM, or the full system." },
               { d: "Days 2–5", t: "Build & set up", b: "We design and build your custom, SEO-optimized website, configure your CRM and automations, and prepare your ad campaigns." },

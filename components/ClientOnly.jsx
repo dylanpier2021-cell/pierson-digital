@@ -1,12 +1,24 @@
 "use client";
-// Renders children only after mount. The ported pages compute layout from
-// window.innerWidth during render (the original was a client-only SPA), so we
-// keep that behavior and skip server rendering for the page body — while still
-// letting each route's server page export real SEO metadata.
-import { useState, useEffect } from "react";
+// These pages choose their layout from the window's width while they render.
+// The server has no window, so the first draw (server HTML and the browser's
+// matching first pass) uses a phone width. Right after, it switches to the
+// real width. That way the words are in the page's HTML, where Google and AI
+// search can read them without running any JavaScript.
+import { createContext, useContext, useState, useEffect, useLayoutEffect } from "react";
+
+const FIRST_WIDTH = 390;
+const WidthContext = createContext(FIRST_WIDTH);
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+export const useViewWidth = () => useContext(WidthContext);
 
 export default function ClientOnly({ children }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted ? children : null;
+  const [width, setWidth] = useState(FIRST_WIDTH);
+  useBeforePaint(() => {
+    const update = () => setWidth(window.innerWidth);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return <WidthContext.Provider value={width}>{children}</WidthContext.Provider>;
 }

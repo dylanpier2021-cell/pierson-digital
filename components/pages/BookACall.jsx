@@ -3,6 +3,7 @@ import React from "react";
 import { Layout, CTABlock } from "@/components/shared";
 import { Icon } from "@/components/icons";
 import MetaPixelEvents from "@/components/MetaPixelEvents";
+import { useViewWidth } from "@/components/ClientOnly";
 const { useEffect: useEffectB, useRef: useRefB } = React;
 
 // Embeds the Pierson Digital (GoHighLevel) booking widget.
@@ -45,6 +46,7 @@ function GHLBookingEmbed() {
 }
 
 function BookACallPage() {
+  const vw = useViewWidth();
   return (
     <Layout active="book">
       <MetaPixelEvents />
@@ -52,7 +54,7 @@ function BookACallPage() {
         <div className="cc-container">
           <div style={{
             display: "grid",
-            gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1.2fr",
+            gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1.2fr",
             gap: 56,
             alignItems: "start",
           }}>

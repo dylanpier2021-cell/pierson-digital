@@ -1,10 +1,12 @@
 "use client";
 import React from "react";
 import { Icon } from "@/components/icons";
+import { useViewWidth } from "@/components/ClientOnly";
 const { useState: useState3, useEffect: useEffect3, useRef: useRef3 } = React;
 
 // ===== Live Demo — interactive missed-call → text-back simulator =====
 function LiveDemo() {
+  const vw = useViewWidth();
   const [step, setStep] = useState3(0); // 0 idle, 1 ringing, 2 missed, 3 typing, 4 sent, 5 reply, 6 booked
   const [playing, setPlaying] = useState3(false);
 
@@ -35,10 +37,10 @@ function LiveDemo() {
           overflow: "hidden",
           padding: 0,
           display: "grid",
-          gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1fr",
+          gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1fr",
         }}>
           {/* Left copy */}
-          <div style={{ padding: window.innerWidth < 900 ? 32 : 56, display: "flex", flexDirection: "column", gap: 20, justifyContent: "center" }}>
+          <div style={{ padding: vw < 900 ? 32 : 56, display: "flex", flexDirection: "column", gap: 20, justifyContent: "center" }}>
             <div className="cc-eyebrow">
               <span className="cc-live-dot" />
               TRY IT LIVE · NO SIGN-UP
@@ -63,8 +65,8 @@ function LiveDemo() {
           {/* Right phone */}
           <div style={{
             background: "hsl(var(--page))",
-            borderLeft: window.innerWidth < 900 ? "none" : "1px solid hsl(var(--border))",
-            borderTop: window.innerWidth < 900 ? "1px solid hsl(var(--border))" : "none",
+            borderLeft: vw < 900 ? "none" : "1px solid hsl(var(--border))",
+            borderTop: vw < 900 ? "1px solid hsl(var(--border))" : "none",
             padding: 32, display: "grid", placeItems: "center",
             position: "relative",
             overflow: "hidden",

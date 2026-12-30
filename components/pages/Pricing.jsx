@@ -2,6 +2,7 @@
 import { Icon } from "@/components/icons";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 import React from "react";
+import { useViewWidth } from "@/components/ClientOnly";
 
 // ── Real packages from Pierson Digital's rate card ────────────────────────────
 const BUNDLE_FEATURES = [
@@ -77,6 +78,7 @@ const SERVICES = [
 
 // The featured all-in-one bundle.
 function BundleCard() {
+  const vw = useViewWidth();
   return (
     <div style={{
       position: "relative",
@@ -88,8 +90,8 @@ function BundleCard() {
       boxShadow: "var(--shadow-float)",
       overflow: "hidden",
       display: "grid",
-      gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "0.9fr 1.1fr",
-      gap: window.innerWidth < 900 ? 28 : 48,
+      gridTemplateColumns: vw < 900 ? "1fr" : "0.9fr 1.1fr",
+      gap: vw < 900 ? 28 : 48,
       alignItems: "center",
     }}>
       <div style={{
@@ -134,7 +136,7 @@ function BundleCard() {
         position: "relative", zIndex: 1,
         listStyle: "none", padding: 0, margin: 0,
         display: "grid",
-        gridTemplateColumns: window.innerWidth < 560 ? "1fr" : "1fr 1fr",
+        gridTemplateColumns: vw < 560 ? "1fr" : "1fr 1fr",
         gap: 12,
       }}>
         {BUNDLE_FEATURES.map((f, i) => (
@@ -203,6 +205,7 @@ function ServiceCard({ name, note, features, cta, href }) {
 }
 
 function PricingPage() {
+  const vw = useViewWidth();
   return (
     <Layout active="pricing">
       <PageHero
@@ -227,7 +230,7 @@ function PricingPage() {
           </div>
           <div style={{
             display: "grid",
-            gridTemplateColumns: window.innerWidth < 700 ? "1fr" : window.innerWidth < 1100 ? "1fr 1fr" : "repeat(4, 1fr)",
+            gridTemplateColumns: vw < 700 ? "1fr" : vw < 1100 ? "1fr 1fr" : "repeat(4, 1fr)",
             gap: 20,
             alignItems: "stretch",
           }}>
@@ -253,7 +256,7 @@ function PricingPage() {
       {/* Why work with us */}
       <section className="cc-section cc-section--dark" style={{ padding: "64px 0" }}>
         <div className="cc-container">
-          <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr" : "repeat(3, 1fr)", gap: 24 }}>
+          <div style={{ display: "grid", gridTemplateColumns: vw < 700 ? "1fr" : "repeat(3, 1fr)", gap: 24 }}>
             {[
               { i: <Icon.sparkles size={22} />, t: "One full-service team", b: "SEO, paid ads, web design, and automation specialists — all under one roof, one point of contact, one bill." },
               { i: <Icon.bolt size={22} />, t: "Live in days, not months", b: "Most clients are live within 5–7 business days. We move fast because every day offline is revenue lost." },
