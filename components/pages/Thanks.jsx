@@ -39,8 +39,8 @@ export function PlaybookThanks() {
   return (
     <LandingShell logoLink>
       <ThanksHero
-        title="Your playbook is on its way."
-        sub="Check your email and your texts. It's also right here, so you can start now. Work through one leak a day and you'll have the basics covered in a week."
+        title="Here's your playbook."
+        sub="Keep this page open or save it. Work through one leak a day and you'll have the basics covered in a week."
       >
         <p style={{ marginTop: 22 }}><a href="#book" className="cc-btn cc-btn--lg">Or have us do it: book a call <Icon.arrowRight size={14} /></a></p>
       </ThanksHero>
@@ -61,7 +61,7 @@ export function PlaybookThanks() {
           </div>
         </div>
       </section>
-      <BookNext line="Twenty minutes. We'll look at which of the seven leaks is costing you the most and what fixing it would take." />
+      <BookNext line="Thirty minutes. We'll look at which of the seven leaks is costing you the most and what fixing it would take." />
     </LandingShell>
   );
 }

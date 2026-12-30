@@ -60,13 +60,13 @@ function BookACallPage() {
             <div className="cc-stack-lg">
               <div className="cc-eyebrow">
                 <span style={{ display: "inline-block", width: 6, height: 6, borderRadius: "50%", background: "hsl(var(--accent))", marginRight: 8, verticalAlign: "middle" }} />
-                BOOK A FREE 15-MIN STRATEGY CALL
+                BOOK A FREE 30-MIN STRATEGY CALL
               </div>
               <h1 className="cc-h1" style={{ fontSize: "clamp(36px, 4vw, 52px)" }}>
                 We'll show you what's <span style={{ color: "hsl(var(--muted-foreground))" }}>actually possible</span> for your business online.
               </h1>
               <p className="cc-lede">
-                A free 15-minute strategy call, video. We look at your website, your search rankings, and your lead flow — then we tell you exactly what we'd fix and how we'd grow it. No pitch slides, no pressure. You walk away with a real plan.
+                A free 30-minute strategy call. We look at your website, your search rankings, and your lead flow — then we tell you exactly what we'd fix and how we'd grow it. No pitch slides, no pressure. You walk away with a real plan.
               </p>
 
               <div
@@ -118,7 +118,7 @@ function BookACallPage() {
               {/* Quick stats */}
               <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
                 {[
-                  { n: "15 min", l: "free strategy call" },
+                  { n: "30 min", l: "free strategy call" },
                   { n: "3", l: "offices" },
                 ].map((s) => (
                   <div key={s.l}>

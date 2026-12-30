@@ -22,7 +22,7 @@ export function LeadHero({ eyebrow, title, sub, ticks, magnet = "playbook", form
                 {ticks.map((t) => <li key={t}><Icon.check size={16} />{t}</li>)}
               </ul>
             )}
-            <p className="pd-hero__alt">Rather talk it through? <a href="/book-a-call">Book a free 15-minute call <Icon.arrowRight size={14} /></a></p>
+            <p className="pd-hero__alt">Rather talk it through? <a href="/book-a-call">Book a free 30-minute call <Icon.arrowRight size={14} /></a></p>
             {FILL_IN.heroVideo && (
               <div className="pd-hero__video">
                 <video src={FILL_IN.heroVideo} poster={FILL_IN.heroVideoPoster || undefined} controls playsInline preload="none" aria-label="Dylan from Pierson Digital explains how we work" />
@@ -300,7 +300,7 @@ export const FAQS = [
   { q: "How fast will I see results?", a: "A new website goes live in 5 to 7 days. Ads start once your accounts are approved. SEO is slower: rankings usually start to move in 60 to 90 days. Missed-call text-back works the day we turn it on." },
   { q: "What do you need from me?", a: `Access to your Google listing, ad accounts and website.${FILL_IN.weeklyMinutes ? ` About ${FILL_IN.weeklyMinutes} minutes a week.` : ""} Photos and short videos of real jobs. And someone who answers the leads.` },
   { q: "Do you only work in Illinois?", a: "No. We work with owners across the US. We're based in Champaign, IL, and everything runs remotely." },
-  { q: "Is the playbook really free?", a: "Yes. No card, no call required. We email and text it to you. If you want help after reading it, you can book a call. If not, keep the playbook." },
+  { q: "Is the playbook really free?", a: "Yes. No card, no call required. It opens as soon as you fill in the form. If you want help after reading it, you can book a call. If not, keep the playbook." },
 ].filter(Boolean);
 
 export function FaqSection({ extra = [] }) {

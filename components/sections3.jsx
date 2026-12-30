@@ -399,7 +399,7 @@ function FinalCTA() {
               Ready to grow your business online?
             </h2>
             <p className="cc-lede" style={{ margin: "16px auto 32px" }}>
-              Free 15-minute strategy call — no slideshow, no pressure. We'll map out exactly how to grow your traffic, leads, and revenue.
+              Free 30-minute strategy call — no slideshow, no pressure. We'll map out exactly how to grow your traffic, leads, and revenue.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button className="cc-btn cc-btn--lg">Book a Free Call <Icon.arrowUpRight size={14} /></button>

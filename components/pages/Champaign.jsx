@@ -52,7 +52,7 @@ const INDUSTRIES = [
 ];
 
 const STEPS = [
-  { t: "Free strategy call", d: "15 minutes on the phone or video. Tell us what you sell and which towns you serve." },
+  { t: "Free strategy call", d: "30 minutes on the phone or video. Tell us what you sell and which towns you serve." },
   { t: "Local market audit", d: "We search for you the way a Champaign County customer would, then show you where competitors are winning." },
   { t: "Build & launch", d: "Website live in 5–7 days. Google Business Profile, ads, and CRM set up alongside it." },
   { t: "Grow every month", d: "Monthly rankings and lead reports in plain English. Clear plan lengths: 3, 6 or 12 months." },
@@ -306,7 +306,7 @@ function ChampaignPage() {
 
       <CTABlock
         title="Ready to be the business Champaign County finds first?"
-        sub="Book a free 15-minute strategy call. We'll look at how you show up in local searches today, point out quick wins, and show you exactly what we'd do to bring you more customers."
+        sub="Book a free 30-minute strategy call. We'll look at how you show up in local searches today, point out quick wins, and show you exactly what we'd do to bring you more customers."
         cta="Book a free strategy call"
       />
 

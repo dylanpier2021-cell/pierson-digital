@@ -119,7 +119,7 @@ function LocalePage({ locale }) {
 
       <CTABlock
         title={`Ready to grow your ${label} business?`}
-        sub={`Book a free 15-minute strategy call. We'll review your ${label} market, spot quick wins, and outline exactly what we'd do to get you more customers.`}
+        sub={`Book a free 30-minute strategy call. We'll review your ${label} market, spot quick wins, and outline exactly what we'd do to get you more customers.`}
         cta="Book a free strategy call"
       />
     </Layout>

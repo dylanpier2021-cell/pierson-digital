@@ -540,8 +540,8 @@ function ReviewSubmittedView() {
         </div>
         <div style={{ fontWeight: 600, fontSize: 16, letterSpacing: "-0.01em" }}>Posted to Google ★★★★★</div>
         <div style={{ fontSize: 12, color: "hsl(var(--muted-foreground))", marginTop: 6, lineHeight: 1.5, padding: "0 12px" }}>
-          412 reviews · 4.9 avg<br />
-          Your business just moved up the local map pack.
+          Your new review is up.<br />
+          The next customer who looks you up sees it.
         </div>
       </div>
     </div>

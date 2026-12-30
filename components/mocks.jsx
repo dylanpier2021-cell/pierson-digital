@@ -118,7 +118,7 @@ function MockWebsite() {
             Trusted local service, done right.
           </div>
           <div style={{ fontSize: 10.5, color: "hsl(var(--muted-foreground))", marginBottom: 12, lineHeight: 1.4 }}>
-            Serving your area. 4.9 ★ from 412 reviews.
+            Serving your area. Your Google rating here.
           </div>
           <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
             <div style={{ flex: 1, height: 26, background: "hsl(var(--foreground))", borderRadius: 999, display: "grid", placeItems: "center", color: "hsl(var(--background))", fontSize: 10, fontWeight: 600 }}>

@@ -62,7 +62,7 @@ export const MAGNETS = {
     tag: "magnet: lead-leak-playbook",
     path: "/playbook",
     thanks: "/playbook/thanks",
-    cta: "Send me the playbook",
+    cta: "Show me the playbook",
   },
   audit: {
     key: "audit",

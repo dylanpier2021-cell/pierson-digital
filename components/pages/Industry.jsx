@@ -9,7 +9,7 @@ export default function IndustryPage({ industry: i }) {
         eyebrow={"MARKETING FOR " + i.label.toUpperCase() + " BUSINESSES"}
         title={i.h1}
         sub={i.sub}
-        ticks={["7 leaks, 3 fixes each, in plain English", "Emailed and texted to you right away", "Written for owners, not marketers"]}
+        ticks={["7 leaks, 3 fixes each, in plain English", "Opens on the next page, no waiting", "Written for owners, not marketers"]}
         defaultBusinessType={i.type}
       />
       <ProofBar />
