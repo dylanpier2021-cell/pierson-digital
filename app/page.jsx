@@ -1,5 +1,6 @@
 import Home from "@/components/pages/Home";
 import { FAQS, faqSchema } from "@/components/sectionsLead";
+import { HOME_FAQS } from "@/components/sectionsHome";
 
 export const metadata = {
   title: { absolute: "Marketing for Home-Service and Local Businesses | SEO, Ads, Websites and CRM | Pierson Digital" },
@@ -11,7 +12,7 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema([...FAQS, ...HOME_FAQS])) }} />
       <Home />
     </>
   );

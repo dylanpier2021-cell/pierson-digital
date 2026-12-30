@@ -14,7 +14,7 @@ const SERVICES = [
   { icon: "search", title: "Local SEO", price: "Pricing in person", href: "/services#seo",
     desc: "Show up on Google and Maps for searches like \"roofer Champaign IL\" or \"dentist Urbana.\" Google Business Profile, local pages for every town you serve, and a free custom website." },
   { icon: "trending", title: "Meta Ads", price: "Pricing in person", href: "/services#meta-ads",
-    desc: "Facebook & Instagram campaigns targeted to Champaign County zip codes, with creative that looks like it came from here — because it did." },
+    desc: "Facebook & Instagram campaigns targeted to Champaign County zip codes, with creative that looks like it came from here, because it did." },
   { icon: "globe", title: "Custom Websites", price: "Pricing in person", href: "/services#websites",
     desc: "Fast, mobile-first sites built to turn C-U searchers into calls and bookings. Live in 5–7 days." },
   { icon: "phoneMissed", title: "CRM & Automation", price: "Pricing in person", href: "/services#crm",
@@ -25,7 +25,7 @@ const INSIGHTS = [
   {
     photo: "stadium",
     eyebrow: "01 · THE CAMPUS CALENDAR",
-    title: "We plan your marketing around the C-U calendar.",
+    title: "We plan your marketing around the C‑U calendar.",
     body: "Champaign-Urbana's demand moves with the University of Illinois: the August move-in rush, football and basketball weekends, Parents Weekend, finals, May graduation, and the quieter summer. We schedule ads, offers, and content around it, so you spend more when people are in town and less when they've gone home.",
   },
   {
@@ -52,7 +52,7 @@ const INDUSTRIES = [
 ];
 
 const STEPS = [
-  { t: "Free strategy call", d: "15 minutes on the phone or video. Tell us what you sell and which towns you serve." },
+  { t: "Free strategy call", d: "30 minutes on the phone or video. Tell us what you sell and which towns you serve." },
   { t: "Local market audit", d: "We search for you the way a Champaign County customer would, then show you where competitors are winning." },
   { t: "Build & launch", d: "Website live in 5–7 days. Google Business Profile, ads, and CRM set up alongside it." },
   { t: "Grow every month", d: "Monthly rankings and lead reports in plain English. Month one is a paid trial. Then 12 months, if it goes well." },
@@ -306,7 +306,7 @@ function ChampaignPage() {
 
       <CTABlock
         title="Ready to be the business Champaign County finds first?"
-        sub="Book a free 15-minute strategy call. We'll look at how you show up in local searches today, point out quick wins, and show you exactly what we'd do to bring you more customers."
+        sub="Book a free 30-minute strategy call. We'll look at how you show up in local searches today, point out quick wins, and show you exactly what we'd do to bring you more customers."
         cta="Book a free strategy call" href="/book-a-call"
       />
 

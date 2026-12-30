@@ -1,7 +1,7 @@
 // Homepage. Server-rendered: every section is real HTML before any script runs.
 import { Layout } from "@/components/shared";
 import HomeHero from "@/components/HomeHero";
-import { MoneyInOut, LeakToFix, OpenSample, WhatYouSee, FinalTap } from "@/components/sectionsHome";
+import { MoneyInOut, LeakToFix, OpenSample, WhatYouSee, WhatWeRun, TradesWeKnow, HOME_FAQS, FinalTap } from "@/components/sectionsHome";
 import { ProofBar, ForNotFor, Locations, Guarantee, FaqSection } from "@/components/sectionsLead";
 
 export default function HomePage() {
@@ -19,9 +19,13 @@ export default function HomePage() {
       <WhatYouSee />
       <div className="tp-rest-of-home">
         <ForNotFor />
+      </div>
+      <WhatWeRun />
+      <TradesWeKnow />
+      <div className="tp-rest-of-home">
         <Locations />
         <Guarantee />
-        <FaqSection />
+        <FaqSection more={HOME_FAQS} />
       </div>
       <FinalTap />
     </Layout>

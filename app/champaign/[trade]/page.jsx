@@ -18,7 +18,7 @@ export function generateMetadata({ params }) {
     title: { absolute: t.title + " | Pierson Digital" },
     description: t.description,
     alternates: { canonical: url },
-    openGraph: { title: t.title, description: t.description, url },
+    openGraph: { images: [{ url: "/assets/share-card.jpg", width: 1200, height: 630, alt: "Pierson Digital. Be the company they call first." }], title: t.title, description: t.description, url },
   };
 }
 

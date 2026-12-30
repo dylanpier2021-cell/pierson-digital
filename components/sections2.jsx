@@ -2,6 +2,7 @@
 import React from "react";
 import { Icon } from "@/components/icons";
 import { Mock } from "@/components/mocks";
+import { useViewWidth } from "@/components/ClientOnly";
 const { useState: useState2, useEffect: useEffect2, useRef: useRef2 } = React;
 
 // ===== Features =====
@@ -31,7 +32,7 @@ function Features() {
     {
       eyebrow: "GOOGLE REVIEW AUTOMATION",
       title: "Reviews on autopilot.",
-      desc: "Right after the work is done, the customer gets a one-tap link to drop a Google review. We route the unhappy ones to a private form so you can fix things fast.",
+      desc: "Right after the work is done, the customer gets a one-tap link to drop a Google review. Everyone gets the same link, and anyone unhappy can write straight to you.",
       mock: <Mock.Reviews />,
       large: false,
     },
@@ -83,10 +84,11 @@ function FeatureCard({ eyebrow, title, desc, mock }) {
 
 // ===== Big numbered section (inspired by reference) =====
 function WorkforceSection() {
+  const vw = useViewWidth();
   return (
     <section className="cc-section cc-section--card" id="proof">
       <div className="cc-container">
-        <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1fr", gap: 64, alignItems: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1fr", gap: 64, alignItems: "center" }}>
           <div className="cc-stack-lg">
             <div className="cc-eyebrow">YOUR MARKETING TEAM</div>
             <h2 className="cc-h2">A full digital marketing team, working for you.</h2>
@@ -192,6 +194,7 @@ function ToolGrid() {
 
 // ===== How it works (interactive tabs) =====
 function HowItWorks() {
+  const vw = useViewWidth();
   const [active, setActive] = useState2(0);
 
   useEffect2(() => {
@@ -273,8 +276,8 @@ function HowItWorks() {
     },
     {
       num: "04",
-      title: "Work done → 5-star review",
-      body: "Project completion fires the review request. Happy customers go straight to Google.",
+      title: "Work done → review asked for",
+      body: "Project completion fires the review request. Every customer gets your Google link.",
       mock: (
         <div style={{ padding: 14, background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
@@ -304,7 +307,7 @@ function HowItWorks() {
 
         <div style={{
           display: "grid",
-          gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1.2fr",
+          gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1.2fr",
           gap: 48,
           alignItems: "start",
         }}>

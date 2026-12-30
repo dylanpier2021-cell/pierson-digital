@@ -3,18 +3,20 @@ import React from "react";
 import { Icon } from "@/components/icons";
 import { Mock } from "@/components/mocks";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
+import { useViewWidth } from "@/components/ClientOnly";
 
 function ServiceRow({ id, idx, eyebrow, price, title, body, bullets, mock, reverse }) {
+  const vw = useViewWidth();
   const rightOnLeft = reverse;
   return (
     <section id={id} className="cc-section cc-section--card" style={{ scrollMarginTop: 80 }}>
       <div className="cc-container">
         <div style={{
           display: "grid",
-          gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1fr",
+          gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1fr",
           gap: 56,
           alignItems: "center",
-          direction: rightOnLeft && window.innerWidth >= 900 ? "rtl" : "ltr",
+          direction: rightOnLeft && vw >= 900 ? "rtl" : "ltr",
         }}>
           <div style={{ direction: "ltr" }} className="cc-stack-md">
             <div className="cc-eyebrow">

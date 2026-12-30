@@ -139,3 +139,68 @@ export function FinalTap() {
     </section>
   );
 }
+
+// What we run and who we run it for, in the words owners type into Google.
+// Lower on the page on purpose: the top stays short. Every trade links to its
+// own page, so Google can walk from here to there.
+const RUN = [
+  { t: "SEO and your Google Business Profile", href: "/services#seo", d: "We work on your listing, your reviews and your pages, so you show up on Google and Google Maps when someone nearby searches for what you do." },
+  { t: "Google Ads and Facebook ads", href: "/services#meta-ads", d: "Google Ads reach people looking right now. Facebook and Instagram ads reach the ones who will need you next. We write them, film them and watch the cost of every lead." },
+  { t: "Websites that get the call", href: "/services#websites", d: "Fast on a phone, with one clear next step on every page. Most go live in 5 to 7 days." },
+  { t: "Missed-call text-back and follow-up", href: "/services#crm", d: "Every missed call gets a text. Every quote gets a follow-up. It all sits in one CRM, on your phone." },
+  { t: "Short videos of your real jobs", href: "/how-it-works", d: "Before, during and after. The same clips run as ads, posts and photos on your Google listing." },
+];
+const TRADES = [
+  { t: "Junk removal marketing", href: "/junk-removal", d: "It's a today job. Answer first and show up on the map." },
+  { t: "Landscaping and lawn care marketing", href: "/landscaping", d: "Book out the season before it starts." },
+  { t: "Cleaning company marketing", href: "/cleaning", d: "Turn one-time cleans into weekly clients." },
+  { t: "Roofing marketing", href: "/roofers", d: "Follow up on every inspection and every estimate." },
+  { t: "Remodeling marketing", href: "/remodeling", d: "Stay in touch while they think it over." },
+  { t: "Epoxy and flooring marketing", href: "/epoxy-flooring", d: "Finished floors that sell the next one on video." },
+  { t: "Window cleaning marketing", href: "/window-cleaning", d: "Get the same homes back every season." },
+  { t: "Auto detailing marketing", href: "/auto-detailing", d: "Fill the calendar from the leads you already get." },
+];
+export function WhatWeRun() {
+  return (
+    <section className="tp-sec tp-sec--gray" id="what-we-run">
+      <div className="cc-container">
+        <div className="tp-head">
+          <h2 className="cc-h2">One team runs all of it.</h2>
+          <p>Local SEO, Google and Facebook ads, your website and the follow-up. You don't have to manage five companies.</p>
+        </div>
+        <ul className="tp-run">
+          {RUN.map((r) => (
+            <li key={r.t}><h3><a href={r.href}>{r.t}</a></h3><p>{r.d}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+export function TradesWeKnow() {
+  return (
+    <section className="tp-sec" id="trades">
+      <div className="cc-container">
+        <div className="tp-head">
+          <h2 className="cc-h2">Marketing for your trade.</h2>
+          <p>Pick yours. Each page shows where that business loses customers and how to fix it.</p>
+        </div>
+        <ul className="tp-trades">
+          {TRADES.map((r) => (
+            <li key={r.t}><a href={r.href}><b>{r.t}</b><span>{r.d}</span><Icon.arrowRight size={20} /></a></li>
+          ))}
+        </ul>
+        <p className="tp-fine">
+          HVAC, plumbing, electrical, pressure washing or something else? <a href="/book-a-call">Tell us what you do</a>. Around Champaign, we also work with owners in Urbana, Savoy, Mahomet and Rantoul: <a href="/champaign">marketing in Champaign County</a>.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// Questions owners ask before they hire anyone. Homepage only.
+export const HOME_FAQS = [
+  { q: "How do home-service businesses get more leads?", a: "Start with the ones you already pay for or miss: answer every call, text back the ones you can't, and follow up on every quote. Then get found: a full Google listing, steady reviews and pages for each service. Ads work best once those are in place, because they send more people into the same phone." },
+  { q: "Should I start with SEO or ads?", a: "Ads bring calls sooner, and they stop when you stop paying. SEO takes months, and it keeps working. Most owners need ads for this season and SEO for the next one, so we run both and show you what each one brought in." },
+  { q: "What should I ask a marketing agency before I sign?", a: "Ask what gets done in the first 30 days, which numbers you'll see every week, whose accounts the ads run in, and what happens if the work isn't done. Ask us too." },
+];

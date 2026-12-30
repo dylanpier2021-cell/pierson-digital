@@ -46,8 +46,8 @@ export function PlaybookLanding() {
       eyebrow="FREE PLAYBOOK FOR LOCAL BUSINESS OWNERS"
       title="The 7 places local businesses lose customers."
       sub="The Lead Leak Playbook covers the seven spots where leads slip away: missed calls, slow replies, your Google listing, reviews, your website, follow-up and ads. For each one: why it costs you, and three fixes you can do yourself this week."
-      ticks={["A ten-minute read, written for owners", "7 leaks, each with 3 fixes you can do without us", "Emailed and texted to you right away", "No software to buy"]}
-      formTitle="Where should we send it?"
+      ticks={["A ten-minute read, written for owners", "7 leaks, each with 3 fixes you can do without us", "Opens on the next page, no waiting", "No software to buy"]}
+      formTitle="Get the playbook"
     />
   );
 }

@@ -2,6 +2,7 @@
 import React from "react";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 import { RecentWork } from "@/components/caseStudies";
+import { useViewWidth } from "@/components/ClientOnly";
 const { useState, useEffect, useRef } = React;
 
 // ── Your client work. To add a site, drop an entry into this array. ───────────
@@ -89,7 +90,8 @@ function WorkCard({ name, trade, location, url, note }) {
 }
 
 function WorkPage() {
-  const twoCol = typeof window !== "undefined" && window.innerWidth >= 760;
+  const vw = useViewWidth();
+  const twoCol = vw >= 760;
   return (
     <Layout active="">
       <PageHero
@@ -127,8 +129,8 @@ function WorkPage() {
 
       <CTABlock
         title="Want one built for your business?"
-        sub="A free 15-minute strategy call. We'll show you exactly what your site could look like — and how it'd fit alongside your SEO, Meta Ads, and CRM."
-        cta="Book a free 15-min call" href="/book-a-call"
+        sub="A free 30-minute strategy call. We'll show you exactly what your site could look like — and how it'd fit alongside your SEO, Meta Ads, and CRM."
+        cta="Book a free 30-min call" href="/book-a-call"
       />
     </Layout>
   );

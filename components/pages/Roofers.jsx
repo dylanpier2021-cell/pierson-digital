@@ -66,11 +66,11 @@ const PILLARS = [
   },
   {
     title: "SEO That Works Everywhere",
-    line: "Ranked on Google and inside ChatGPT and AI search, where customers are starting to look.",
+    line: "Built to be found on Google, and in ChatGPT and AI search, where customers are starting to look.",
   },
   {
-    title: "#1 on Google Maps — Today",
-    line: "SEO is the long game. Local Services Ads put you at the top of the map now, Google Guaranteed badge included.",
+    title: "Google Ads While SEO Builds",
+    line: "SEO is the long game. Google's Local Services Ads can show you to people searching for a roofer in the meantime.",
   },
   {
     title: "Your Own Lead System",
@@ -99,7 +99,7 @@ export default function Roofers() {
           Your Competitor Isn&rsquo;t Better Than You. <span className="rf-h1-accent">He&rsquo;s Just Easier To Find.</span>
         </h1>
         <p className="rf-sub">
-          We put roofing companies at <strong>#1 on Google Maps</strong>.
+          We help roofing companies <strong>get found on Google Maps</strong>.
         </p>
         <a className="rf-cta rf-cta--big" href="#rf-book">
           Get My Roofing Plan →
@@ -167,8 +167,8 @@ export default function Roofers() {
       <section id="rf-book" className="rf-section rf-section--center rf-book">
         <h2 className="rf-form-headline">Lock In Your Call.</h2>
         <p className="rf-form-subline">
-          Pick a time below. It&rsquo;s a 30-minute call — we&rsquo;ll show you exactly what your #1 spot on Google
-          Maps is worth. {QUALIFIER}
+          Pick a time below. It&rsquo;s a 30-minute call — we&rsquo;ll show you how you
+          look on Google Maps today, and what we&rsquo;d fix. {QUALIFIER}
         </p>
         <CalendarEmbed />
       </section>

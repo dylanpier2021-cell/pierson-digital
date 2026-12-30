@@ -117,7 +117,7 @@ export function CalculatorThanks() {
           <div className="pd-head">
             <div className="cc-eyebrow">NEXT STEP</div>
             <h2 className="cc-h2">Want that money back? Book a call.</h2>
-            <p className="cc-lede">Missed-call text-back replies to every missed caller in seconds. Twenty minutes and we'll show you how it would work on your phone line.</p>
+            <p className="cc-lede">Missed-call text-back replies to every missed caller in seconds. Thirty minutes and we'll show you how it would work on your phone line.</p>
           </div>
           <MetaPixelEvents event="Schedule" contentCategory="thank-you" />
           <CalendarEmbed />

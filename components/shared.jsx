@@ -122,7 +122,7 @@ function FeatureMock({ kind }) {
           ))}
         </div>
         <div style={{ fontSize: 11, fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", letterSpacing: "0.04em" }}>
-          4.9 · 412
+          Example
         </div>
       </div>
     );

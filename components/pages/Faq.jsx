@@ -2,6 +2,7 @@
 import { Icon } from "@/components/icons";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 import React from "react";
+import { useViewWidth } from "@/components/ClientOnly";
 const { useState: useStateF } = React;
 
 const FAQ_GROUPS = [
@@ -53,6 +54,7 @@ function FAQItem({ q, a, open, onClick }) {
 }
 
 function FAQPage() {
+  const vw = useViewWidth();
   const [openKey, setOpenKey] = useStateF("0-0");
   const [search, setSearch] = useStateF("");
   const [activeCat, setActiveCat] = useStateF("All");
@@ -71,15 +73,15 @@ function FAQPage() {
       <PageHero
         eyebrow="FAQ"
         title={<>Questions, answered.</>}
-        sub="If something isn't here, a free 15-minute strategy call covers it. No pitch, no slideshow — we just answer your questions."
+        sub="If something isn't here, a free 30-minute strategy call covers it. No pitch, no slideshow — we just answer your questions."
         cta="Ask us directly"
       />
 
       <section className="cc-section cc-section--card">
         <div className="cc-container">
-          <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "260px 1fr", gap: 48, alignItems: "start" }}>
+          <div style={{ display: "grid", gridTemplateColumns: vw < 900 ? "1fr" : "260px 1fr", gap: 48, alignItems: "start" }}>
             {/* Sidebar */}
-            <aside style={{ position: window.innerWidth < 900 ? "static" : "sticky", top: 96 }}>
+            <aside style={{ position: vw < 900 ? "static" : "sticky", top: 96 }}>
               {/* search */}
               <div style={{
                 display: "flex", alignItems: "center", gap: 10,
@@ -99,7 +101,7 @@ function FAQPage() {
               </div>
 
               <div className="cc-eyebrow cc-eyebrow--muted" style={{ marginBottom: 12 }}>CATEGORIES</div>
-              <div style={{ display: "flex", flexDirection: window.innerWidth < 900 ? "row" : "column", gap: 4, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", flexDirection: vw < 900 ? "row" : "column", gap: 4, flexWrap: "wrap" }}>
                 {["All", ...FAQ_GROUPS.map((g) => g.cat)].map((c) => (
                   <button key={c} onClick={() => setActiveCat(c)} style={{
                     padding: "8px 12px",
@@ -146,7 +148,7 @@ function FAQPage() {
         </div>
       </section>
 
-      <CTABlock title="Got a question we missed?" sub="We answer every email within a business day. Or jump on a free 15-minute strategy call." cta="Ask on a call" href="/book-a-call" />
+      <CTABlock title="Got a question we missed?" sub="We answer every email within a business day. Or jump on a free 30-minute strategy call." cta="Ask on a call" href="/book-a-call" />
     </Layout>
   );
 }

@@ -33,14 +33,13 @@ export const metadata = {
     icon: [{ url: "/assets/favicon-pd.svg", type: "image/svg+xml" }, { url: "/assets/favicon-pd.png", type: "image/png" }],
     apple: "/assets/favicon-pd.png",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/assets/share-card.jpg", width: 1200, height: 630, alt: "Pierson Digital. Be the company they call first." }],
     type: "website",
     siteName: "Pierson Digital",
     title: "Marketing for Home-Service and Local Businesses | Pierson Digital",
     description:
       "SEO, Google and Meta ads, short-form content, websites and CRM follow-up for home-service and local businesses across the US. Start with the free Lead Leak Playbook.",
     url: "https://piersondigitalmarketing.com",
-    images: ["/assets/favicon-pd.png"],
   },
 };
 

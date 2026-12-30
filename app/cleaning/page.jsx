@@ -8,7 +8,7 @@ export const metadata = {
   title: { absolute: industry.title + " | Pierson Digital" },
   description: industry.description,
   alternates: { canonical: "/cleaning" },
-  openGraph: { title: industry.title, description: industry.description, url: "/cleaning" },
+  openGraph: { images: [{ url: "/assets/share-card.jpg", width: 1200, height: 630, alt: "Pierson Digital. Be the company they call first." }], title: industry.title, description: industry.description, url: "/cleaning" },
 };
 
 const serviceSchema = {

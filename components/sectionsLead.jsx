@@ -22,7 +22,7 @@ export function LeadHero({ eyebrow, title, sub, ticks, magnet = "playbook", form
                 {ticks.map((t) => <li key={t}><Icon.check size={16} />{t}</li>)}
               </ul>
             )}
-            <p className="pd-hero__alt">Rather talk it through? <a href="/book-a-call">Book a free 15-minute call <Icon.arrowRight size={14} /></a></p>
+            <p className="pd-hero__alt">Rather talk it through? <a href="/book-a-call">Book a free 30-minute call <Icon.arrowRight size={14} /></a></p>
             {FILL_IN.heroVideo && (
               <div className="pd-hero__video">
                 <video src={FILL_IN.heroVideo} poster={FILL_IN.heroVideoPoster || undefined} controls playsInline preload="none" aria-label="Dylan from Pierson Digital explains how we work" />
@@ -302,8 +302,8 @@ export const FAQS = [
   { q: "Is the playbook really free?", a: "Yes. No card, no call required. It opens as soon as you fill in the form. If you want help after reading it, you can book a call. If not, keep the playbook." },
 ].filter(Boolean);
 
-export function FaqSection({ extra = [] }) {
-  const items = [...extra, ...FAQS];
+export function FaqSection({ extra = [], more = [] }) {
+  const items = [...extra, ...FAQS, ...more];
   return (
     <section className="cc-section cc-section--card" id="faq">
       <div className="cc-container">
@@ -332,7 +332,7 @@ export function FinalOptIn({ defaultBusinessType }) {
         <div className="pd-final">
           <div style={{ display: "grid", gap: 14 }}>
             <h2 className="cc-h2">Get the <span className="pd-hl">free</span> {PB}.</h2>
-            <p className="cc-lede">Seven leaks. Three fixes each. In your inbox and on your phone in a minute.</p>
+            <p className="cc-lede">Seven leaks. Three fixes each. Opens on the next page, no waiting.</p>
           </div>
           <OptInForm magnet="playbook" title="Yes, send me the free playbook" defaultBusinessType={defaultBusinessType} />
         </div>

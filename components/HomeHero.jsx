@@ -86,8 +86,8 @@ export default function HomeHero({ eyebrow, title, sub }) {
     <section className="tp-hero">
       <div className="cc-container tp-hero__grid">
         <div className="tp-hero__copy">
-          <div className="tp-hero__eyebrow">{eyebrow}</div>
-          <h1 className="cc-h1">{title}</h1>
+          {/* One heading for Google and screen readers: what we do, then the line. */}
+          <h1 className="tp-hero__h1"><span className="tp-hero__eyebrow">{eyebrow}<span className="tp-dot">: </span></span><span className="cc-h1">{title}</span></h1>
           <p className="tp-hero__sub">{sub}</p>
           <div id="get-it"><TapForm onTrade={(k) => { setTrade(k); setTab(0); setAuto(true); }} /></div>
         </div>

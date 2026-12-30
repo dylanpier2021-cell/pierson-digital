@@ -13,6 +13,8 @@ const nextConfig = {
       // Short, sayable aliases for ads and videos.
       { source: "/free-playbook", destination: "/playbook", permanent: true },
       { source: "/free-audit", destination: "/marketing-audit", permanent: true },
+      // The old audit page didn't save who wrote in. This one does. Not permanent, so it can come back.
+      { source: "/audit", destination: "/marketing-audit", permanent: false },
       { source: "/calculator", destination: "/missed-call-calculator", permanent: true },
       { source: "/epoxy", destination: "/epoxy-flooring", permanent: true },
       { source: "/flooring", destination: "/epoxy-flooring", permanent: true },
@@ -20,12 +22,6 @@ const nextConfig = {
       { source: "/cleaners", destination: "/cleaning", permanent: true },
       { source: "/landscapers", destination: "/landscaping", permanent: true },
       { source: "/remodelers", destination: "/remodeling", permanent: true },
-    ];
-  },
-  async rewrites() {
-    return [
-      // The audit video funnel is a standalone static page at public/audit/index.html.
-      { source: "/audit", destination: "/audit/index.html" },
     ];
   },
 };

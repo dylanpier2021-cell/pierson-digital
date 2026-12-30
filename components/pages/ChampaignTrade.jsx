@@ -13,7 +13,7 @@ export default function ChampaignTradePage({ t }) {
         eyebrow={"CHAMPAIGN, IL · MARKETING FOR " + t.label.toUpperCase()}
         title={t.h1}
         sub={t.sub}
-        ticks={["Free Lead Leak Playbook, emailed and texted to you", "Written for owners, not marketers", "Ten-minute read, no software to buy"]}
+        ticks={["Free Lead Leak Playbook, opens on the next page", "Written for owners, not marketers", "Ten-minute read, no software to buy"]}
         defaultBusinessType={t.type}
       />
       <TrustStrip />
@@ -63,7 +63,7 @@ export default function ChampaignTradePage({ t }) {
             ))}
           </div>
           <div className="pd-cta-row">
-            <a href="/book-a-call" className="cc-btn cc-btn--lg">Book a free 15-minute call <Icon.arrowRight size={16} /></a>
+            <a href="/book-a-call" className="cc-btn cc-btn--lg">Book a free 30-minute call <Icon.arrowRight size={16} /></a>
             <a href="/marketing-audit" className="cc-link">Or get a free audit on video <Icon.arrowRight size={14} /></a>
           </div>
         </div>

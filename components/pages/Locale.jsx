@@ -5,6 +5,7 @@
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 import { Sections3 } from "@/components/sections3";
 import { Icon } from "@/components/icons";
+import { useViewWidth } from "@/components/ClientOnly";
 
 const SERVICES = [
   { icon: "search", title: "SEO", desc: "Get found on Google. A free custom website comes with every plan.", price: "Pricing on a call", href: "/services#seo" },
@@ -39,12 +40,13 @@ function ServiceCard({ icon, title, desc, price, href }) {
 }
 
 function LocalePage({ locale }) {
+  const vw = useViewWidth();
   const { label, region, cities = [] } = locale;
   const hasCities = cities.length > 0;
   const cityList = hasCities
     ? cities.slice(0, -1).join(", ") + (cities.length > 1 ? `, and ${cities[cities.length - 1]}` : cities[0])
     : region;
-  const twoCol = typeof window !== "undefined" && window.innerWidth >= 900;
+  const twoCol = vw >= 900;
 
   return (
     <Layout active="">
@@ -119,7 +121,7 @@ function LocalePage({ locale }) {
 
       <CTABlock
         title={`Ready to grow your ${label} business?`}
-        sub={`Book a free 15-minute strategy call. We'll review your ${label} market, spot quick wins, and outline exactly what we'd do to get you more customers.`}
+        sub={`Book a free 30-minute strategy call. We'll review your ${label} market, spot quick wins, and outline exactly what we'd do to get you more customers.`}
         cta="Book a free strategy call" href="/book-a-call"
       />
     </Layout>

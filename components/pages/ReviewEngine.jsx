@@ -2,6 +2,7 @@
 import React from "react";
 import { Layout, PageHero, CTABlock } from "@/components/shared";
 import { Icon } from "@/components/icons";
+import { useViewWidth } from "@/components/ClientOnly";
 const { useState: useStateR, useEffect: useEffectR, useRef: useRefR } = React;
 
 // ============================================================
@@ -20,7 +21,7 @@ const STEP_LABELS = [
   "SMS lands on customer's phone",
   "Customer taps the link",
   "Customer rates the job",
-  "Routed to Google",
+  "Opens Google",
   "Review submitted",
 ];
 const STEP_DURATIONS = [400, 900, 1500, 1500, 1100, 1300, 1100, 1800, 1300, 1500];
@@ -48,6 +49,7 @@ function useTypingProgress(target, step, activeStep, durationMs) {
 }
 
 function ReviewFlowDemo() {
+  const vw = useViewWidth();
   const [step, setStep] = useStateR(0);
   const [playing, setPlaying] = useStateR(true);
   const [rating, setRating] = useStateR(0);
@@ -130,7 +132,7 @@ function ReviewFlowDemo() {
             <div className="cc-grid-bg" style={{ opacity: 0.5 }} />
             <div style={{
               display: "grid",
-              gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1fr",
+              gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1fr",
               gap: 32, position: "relative",
               alignItems: "center",
               maxWidth: 900, margin: "0 auto",
@@ -154,7 +156,7 @@ function ReviewFlowDemo() {
               </div>
 
               {/* Connecting arrow */}
-              {window.innerWidth >= 900 && (
+              {vw >= 900 && (
                 <FlightPath active={step === 4} />
               )}
 
@@ -301,7 +303,7 @@ function OwnerAppView({ name, phone, sending, step }) {
       </button>
 
       <div style={{ marginTop: "auto", fontSize: 10, fontFamily: "var(--font-mono)", color: "hsl(var(--muted-foreground))", letterSpacing: "0.06em", textAlign: "center", paddingTop: 4 }}>
-        We'll filter to Google or private feedback
+        Everyone gets the same Google link
       </div>
     </div>
   );
@@ -450,7 +452,7 @@ function ReviewLandingView({ rating, setRating, hover, setHover }) {
           color: "hsl(var(--subtle-foreground))",
           lineHeight: 1.5,
         }}>
-          Sorry to hear that — tell us what went wrong so we can fix it.
+          Sorry to hear that. Tell us and we'll put it right, or post it on Google.
         </div>
       )}
       {rating >= 4 && (
@@ -464,7 +466,7 @@ function ReviewLandingView({ rating, setRating, hover, setHover }) {
           lineHeight: 1.5,
           border: "1px solid hsl(142 50% 80%)",
         }}>
-          Thanks! Routing you to Google so it helps others find us…
+          Thanks! Opening Google so you can post it…
         </div>
       )}
     </div>
@@ -540,8 +542,8 @@ function ReviewSubmittedView() {
         </div>
         <div style={{ fontWeight: 600, fontSize: 16, letterSpacing: "-0.01em" }}>Posted to Google ★★★★★</div>
         <div style={{ fontSize: 12, color: "hsl(var(--muted-foreground))", marginTop: 6, lineHeight: 1.5, padding: "0 12px" }}>
-          412 reviews · 4.9 avg<br />
-          Your business just moved up the local map pack.
+          Your new review is up.<br />
+          The next customer who looks you up sees it.
         </div>
       </div>
     </div>
@@ -552,33 +554,34 @@ function ReviewSubmittedView() {
 // BRANCH EXPLANATION — happy / unhappy paths
 // ============================================================
 function SentimentBranches() {
+  const vw = useViewWidth();
   return (
     <section className="cc-section cc-section--card" id="branches">
       <div className="cc-container">
         <div style={{ textAlign: "center", marginBottom: 48 }}>
-          <div className="cc-eyebrow cc-eyebrow--muted" style={{ marginBottom: 12 }}>HOW THE FILTER WORKS</div>
-          <h2 className="cc-h2">Happy customers go public. Unhappy ones come to you.</h2>
+          <div className="cc-eyebrow cc-eyebrow--muted" style={{ marginBottom: 12 }}>ONE LINK, THE SAME FOR EVERYONE</div>
+          <h2 className="cc-h2">Everyone can post on Google. Anyone unhappy can reach you too.</h2>
           <p className="cc-lede" style={{ margin: "16px auto 0" }}>
-            One tap rates the job. Four or five stars routes them to Google. Three or below routes to a private form — you fix the issue before it becomes a 1-star review.
+            Every customer gets the Google link, whatever they thought of the job. Google doesn't allow asking only the happy ones. A private note to you sits right beside it, so you hear about a problem and can fix it.
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1fr", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1fr", gap: 20 }}>
           <BranchCard
             kind="happy"
             stars={5}
-            label="HAPPY PATH · 4–5 ★"
-            title="Routed to Google."
-            body="Their rating is pre-baked, the destination is your Google Business Profile, and the prompt is ready to write. Most customers just hit post."
-            rate="Most replies"
+            label="EVERY CUSTOMER"
+            title="The Google link."
+            body="One tap opens your Google listing, ready to write. The same link goes to every customer, right after the job."
+            rate="Sent every time"
           />
           <BranchCard
             kind="unhappy"
             stars={2}
-            label="PRIVATE PATH · 1–3 ★"
-            title="Routed to your inbox."
-            body="They land on a private feedback form. You see it within minutes, you reach out, you fix it. Whatever happens next, it doesn't go on Google."
-            rate="The rest"
+            label="IF SOMETHING WENT WRONG"
+            title="A note straight to you."
+            body="A short private form sits beside the Google link. You see it, you call them, you put it right. They can still post on Google if they want to."
+            rate="Anyone who wants it"
           />
         </div>
       </div>
@@ -619,7 +622,7 @@ function BranchCard({ kind, stars, label, title, body, rate }) {
             ))}
           </div>
           <div style={{ fontSize: 12.5, fontWeight: 500, lineHeight: 1.4 }}>
-            {isHappy ? "Routing you to Google →" : "Tell us what we can do better →"}
+            {isHappy ? "Leave a review on Google →" : "Or tell the owner →"}
           </div>
         </div>
       </div>
@@ -638,11 +641,12 @@ function BranchCard({ kind, stars, label, title, body, rate }) {
 // WEBSITE INTEGRATION — same link lives on the site
 // ============================================================
 function WebsiteIntegration() {
+  const vw = useViewWidth();
   const [hovered, setHovered] = useStateR(false);
   return (
     <section className="cc-section cc-section--card">
       <div className="cc-container">
-        <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 900 ? "1fr" : "1fr 1.2fr", gap: 56, alignItems: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: vw < 900 ? "1fr" : "1fr 1.2fr", gap: 56, alignItems: "center" }}>
           <div className="cc-stack-md">
             <div className="cc-eyebrow">SAME LINK · TWO PLACES</div>
             <h2 className="cc-h2">It's on your website, too.</h2>
@@ -654,7 +658,7 @@ function WebsiteIntegration() {
                 "Site-wide footer link to your review page",
                 "Dedicated review button on every service page",
                 "QR codes for invoices, business cards, receipts",
-                "All routes through the same sentiment filter",
+                "The same link for every customer",
               ].map((b, i) => (
                 <li key={i} style={{ display: "flex", gap: 12, fontSize: 14.5 }}>
                   <span style={{ color: "hsl(var(--accent))", marginTop: 3 }}><Icon.check size={14} stroke={2.4} /></span>
@@ -747,17 +751,18 @@ function WebsiteIntegration() {
 // STATS
 // ============================================================
 function ReviewStats() {
+  const vw = useViewWidth();
   return (
     <section className="cc-section cc-section--dark">
       <div className="cc-container">
-        <div style={{ display: "grid", gridTemplateColumns: window.innerWidth < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: vw < 700 ? "1fr 1fr" : "repeat(4, 1fr)", gap: 24 }}>
           {[
             { n: "1", l: "paid trial month to start" },
             { n: "3", l: "offices: Champaign, Dallas, Nashville" },
             { n: "24/7", l: "AI chat + follow-up" },
             { n: "1:1", l: "pricing on a call" },
           ].map((s) => (
-            <div key={s.l} style={{ textAlign: window.innerWidth < 700 ? "left" : "center", padding: "20px 8px" }}>
+            <div key={s.l} style={{ textAlign: vw < 700 ? "left" : "center", padding: "20px 8px" }}>
               <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.n}</div>
               <div style={{ fontSize: 13, color: "hsl(var(--muted-foreground))", marginTop: 8, fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.04em" }}>{s.l}</div>
             </div>
@@ -776,8 +781,8 @@ function ReviewEnginePage() {
     <Layout active="how-it-works">
       <PageHero
         eyebrow="REVIEW ENGINE · STEP-BY-STEP"
-        title={<>Job done → <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>5-star Google review.</span></>}
-        sub="The whole sequence runs from your phone in under a minute. Type the customer's name, hit send — the system handles the rest, including filtering unhappy customers away from Google."
+        title={<>Job done → <br /><span style={{ color: "hsl(var(--muted-foreground))" }}>Google review.</span></>}
+        sub="The whole sequence runs from your phone in under a minute. Type the customer's name, hit send. They get your Google link, and a way to reach you if something went wrong."
         cta="Watch the demo below"
         ctaHref="#stage"
       />
@@ -789,7 +794,7 @@ function ReviewEnginePage() {
       <ReviewStats />
 
       <CTABlock
-        title="Want every job to end in a 5-star review?"
+        title="Want every customer asked for a review?"
         sub="The review engine is one part of Pierson Digital's CRM & Automation system. It also includes missed-call text-back, a 24/7 AI chat widget, and a full CRM on your phone — all working the same way: automated, on-brand, in your voice."
         cta="Book a free strategy call" href="/book-a-call"
       />
