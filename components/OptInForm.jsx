@@ -6,6 +6,9 @@ import React from "react";
 import { MAGNETS, BUSINESS_TYPES, REVENUE_BANDS, CONSENT } from "@/components/site.config";
 
 export const OPTED_IN_KEY = "pd-opted-in";
+// Kept for this tab only, so the calendar on the next page can fill in what the
+// visitor just typed. Never put in the page's own address.
+export const VISITOR_KEY = "pd-visitor";
 
 // Safety net. If the server can't reach GoHighLevel (token not set yet, or the
 // CRM is down), the visitor gets GoHighLevel's own embedded form instead of an
@@ -111,6 +114,9 @@ export default function OptInForm({
       }
       if (res.status === 503 || res.status === 502) { setBusy(false); setFallback(true); return; }
       if (!res.ok || !json.ok) throw new Error(json.error || "failed");
+      try {
+        sessionStorage.setItem(VISITOR_KEY, JSON.stringify({ first_name: body.firstName, email: body.email, phone: body.phone }));
+      } catch (err) {}
       finish();
     } catch (err) {
       setBusy(false);
