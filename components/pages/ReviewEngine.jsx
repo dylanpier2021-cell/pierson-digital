@@ -791,7 +791,7 @@ function ReviewEnginePage() {
       <CTABlock
         title="Want every job to end in a 5-star review?"
         sub="The review engine is one part of Pierson Digital's CRM & Automation system. It also includes missed-call text-back, a 24/7 AI chat widget, and a full CRM on your phone — all working the same way: automated, on-brand, in your voice."
-        cta="Book a free strategy call"
+        cta="Book a free strategy call" href="/book-a-call"
       />
     </Layout>
   );

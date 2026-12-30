@@ -170,7 +170,7 @@ function TermsPage() {
         </div>
       </section>
 
-      <CTABlock title="Ready to talk?" sub="Book a free 30-minute call — no slideshow, no pressure." cta="Book a free strategy call" />
+      <CTABlock title="Ready to talk?" sub="Book a free 30-minute call — no slideshow, no pressure." cta="Book a free strategy call" href="/book-a-call" />
     </Layout>
   );
 }

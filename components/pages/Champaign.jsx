@@ -307,7 +307,7 @@ function ChampaignPage() {
       <CTABlock
         title="Ready to be the business Champaign County finds first?"
         sub="Book a free 30-minute strategy call. We'll look at how you show up in local searches today, point out quick wins, and show you exactly what we'd do to bring you more customers."
-        cta="Book a free strategy call"
+        cta="Book a free strategy call" href="/book-a-call"
       />
 
       <PhotoCredits />

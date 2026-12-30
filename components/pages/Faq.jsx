@@ -146,7 +146,7 @@ function FAQPage() {
         </div>
       </section>
 
-      <CTABlock title="Got a question we missed?" sub="We answer every email within a business day. Or jump on a free 30-minute strategy call." cta="Ask on a call" />
+      <CTABlock title="Got a question we missed?" sub="We answer every email within a business day. Or jump on a free 30-minute strategy call." cta="Ask on a call" href="/book-a-call" />
     </Layout>
   );
 }

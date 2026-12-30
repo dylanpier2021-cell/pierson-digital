@@ -128,7 +128,7 @@ function WorkPage() {
       <CTABlock
         title="Want one built for your business?"
         sub="A free 30-minute strategy call. We'll show you exactly what your site could look like — and how it'd fit alongside your SEO, Meta Ads, and CRM."
-        cta="Book a free 30-min call"
+        cta="Book a free 30-min call" href="/book-a-call"
       />
     </Layout>
   );
