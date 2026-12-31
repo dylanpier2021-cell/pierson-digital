@@ -150,7 +150,7 @@ const RUN = [
   { t: "Missed-call text-back and follow-up", href: "/services#crm", d: "Every missed call gets a text. Every quote gets a follow-up. It all sits in one CRM, on your phone." },
   { t: "Short videos of your real jobs", href: "/how-it-works", d: "Before, during and after. The same clips run as ads, posts and photos on your Google listing." },
 ];
-const TRADES = [
+export const TRADES = [
   { t: "Junk removal marketing", href: "/junk-removal", d: "It's a today job. Answer first and show up on the map." },
   { t: "Landscaping and lawn care marketing", href: "/landscaping", d: "Book out the season before it starts." },
   { t: "Cleaning company marketing", href: "/cleaning", d: "Turn one-time cleans into weekly clients." },

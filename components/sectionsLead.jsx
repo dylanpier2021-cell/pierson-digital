@@ -302,8 +302,8 @@ export const FAQS = [
   { q: "Is the playbook really free?", a: "Yes. No card, no call required. It opens as soon as you fill in the form. If you want help after reading it, you can book a call. If not, keep the playbook." },
 ].filter(Boolean);
 
-export function FaqSection({ extra = [], more = [] }) {
-  const items = [...extra, ...FAQS, ...more];
+export function FaqSection({ extra = [], more = [], only = false }) {
+  const items = only ? extra : [...extra, ...FAQS, ...more];
   return (
     <section className="cc-section cc-section--card" id="faq">
       <div className="cc-container">

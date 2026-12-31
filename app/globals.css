@@ -2625,3 +2625,25 @@ html, body { background: #fff; color: var(--pd-black); }
   .tp-run li, .tp-trades { grid-template-columns: minmax(0, 1fr); }
   .tp-run li { padding: 20px 0; }
 }
+
+/* State pages with their own story: /texas, /illinois, /tennessee */
+.st-hero__in { display: grid; gap: 20px; }
+.st-hero .cc-h1 { max-width: 15ch; }
+.st-hero__cta { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-top: 8px; }
+.st-btn, .st-btn:hover { background: #fff; color: var(--pd-black); }
+.st-season { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--pd-black); }
+.st-season li { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px clamp(20px, 3.5vw, 52px); padding: 24px 0; border-bottom: 1px solid var(--pd-line); }
+.st-season h3 { margin: 0; font-size: clamp(19px, 1.7vw, 24px); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+.st-season p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--pd-muted); }
+.st-season b { font-size: 17px; line-height: 1.5; font-weight: 600; }
+.st-rules { list-style: none; margin: 0; padding: 0; }
+.st-rules li { padding: 22px 0; border-top: 1px solid #333; }
+.st-rules h3 { margin: 0 0 6px; color: #fff; font-size: clamp(19px, 1.7vw, 24px); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+.st-rules p { margin: 0; font-size: 17px; line-height: 1.55; color: #d4d4d8; }
+.st-rules a { color: #fff; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.st-note { margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: #a1a1aa; }
+@media (max-width: 900px) { .st-season li { grid-template-columns: minmax(0, 1fr); padding: 20px 0; } .st-hero .cc-h1 { max-width: none; } }
+.st-trades h2 { margin: 0 0 18px; font-size: 24px; font-weight: 700; letter-spacing: -.03em; }
+.st-trades ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.st-trades li a { display: inline-block; padding: 12px 18px; border: 1px solid #a1a1aa; border-radius: 999px; color: inherit; text-decoration: none; font-weight: 600; font-size: 16px; }
+.st-trades li a:hover { border-color: var(--pd-green); color: var(--pd-green); }

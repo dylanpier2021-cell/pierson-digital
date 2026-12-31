@@ -2,6 +2,9 @@ import ClientOnly from "@/components/ClientOnly";
 import LocalePage from "@/components/pages/Locale";
 import { LOCALES, LOCALE_MAP } from "@/components/locales.data";
 import { notFound } from "next/navigation";
+import StatePage from "@/components/pages/StatePage";
+import { STATE_PAGES } from "@/components/statePages.data";
+import { faqSchema } from "@/components/sectionsLead";
 
 // Only the ported locale slugs are valid; anything else 404s.
 // Champaign has its own dedicated page at app/champaign, so it's skipped here.
@@ -43,6 +46,16 @@ export default function Page({ params }) {
       addressCountry: "US",
     },
   };
+
+  const state = STATE_PAGES[params.locale];
+  if (state) {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, faqSchema(state.faq)]) }} />
+        <StatePage s={state} slug={params.locale} />
+      </>
+    );
+  }
 
   return (
     <>
